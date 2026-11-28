@@ -3,7 +3,7 @@
 Site vitrine de HOOD, publié automatiquement par GitHub Pages à chaque envoi sur la branche `main`.
 
 - `index.html` : page d'accueil
-- `maquette.html` : questionnaire « Montrez-moi mon site », avec aperçu en direct, affinage, choix du nom de domaine et du titulaire, paiement (Stripe en mode essai tant que le paiement réel n'est pas branché)
+- `maquette.html` : questionnaire « Voir mon futur site », avec aperçu en direct, affinage, choix du nom de domaine et du titulaire, paiement (Stripe en mode essai tant que le paiement réel n'est pas branché)
 - `espace.html` : espace client (mon site en cours, mes factures), connexion par lien magique
 - `suivi-tests.js` : enregistrement des visites des testeurs (PostHog, serveurs en Europe), seulement avec un lien `?test=1&testeur=T01` ; rien pour les autres visiteurs, rien sans clé PostHog
 - `compte.js` : comptes clients, branchés sur la base Supabase de HOOD depuis le 12 nov. 2026 : le projet est enregistré dès que le visiteur donne son email. La base et ses fonctions sont dans le dépôt Swoo22/Hood

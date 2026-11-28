@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Montrez-moi mon site, HOOD</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="HOOD"><meta property="og:title" content="Montrez-moi mon site, HOOD"><meta property="og:description" content="Répondez à quelques questions et voyez tout de suite le site de votre commerce. Gratuit et sans engagement."><meta property="og:url" content="https://hood-web.com/maquette"><meta property="og:image" content="https://hood-web.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<title>Voir mon futur site, HOOD</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="HOOD"><meta property="og:title" content="Voir mon futur site, HOOD"><meta property="og:description" content="Répondez à quelques questions et voyez tout de suite le site de votre commerce. Gratuit et sans engagement."><meta property="og:url" content="https://hood-web.com/maquette"><meta property="og:image" content="https://hood-web.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Répondez à quelques questions et voyez tout de suite le site de votre commerce. Une seule offre : 290 €, premier mois compris, puis 10 € par mois.">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1528,7 +1528,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     $("meta").textContent=n<=TOTAL?`Étape ${n} sur ${TOTAL}${n<=2?" · environ 2 minutes":""}`:n===6?"Votre site":n===7?"Finalisation":n===9?"C'est validé":"Dernière étape";
     const end=n>TOTAL;$("wrap").classList.toggle("final",end);$("nav").hidden=end;$("reassure").hidden=end;
     $("back").hidden=n===1;$("skip").hidden=!(n===3||n===5);
-    $("next").innerHTML=n===TOTAL?"Montrez-moi mon site":"Continuer";
+    $("next").innerHTML=n===TOTAL?"Voir mon futur site":"Continuer";
     $("err").textContent="";$("side-title").textContent=end?"Votre site":"Votre futur site";
     const nom=txt("nom");
     $("reveal-cta").hidden=n!==6;
