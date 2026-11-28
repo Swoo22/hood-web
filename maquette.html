@@ -736,7 +736,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
      À passer à true dans la même modification que le branchement du paiement réel. */
   const PAIEMENT_REEL=false;
   /* HOO-147 : version des CGV acceptées, envoyée au serveur qui refuse le paiement sans elle (même valeur que paiement-creer). */
-  const CGV_VERSION="v1-2026-11-25";
+  const CGV_VERSION="v2-2026-11-28";
   const ESSAI=(()=>{const q=/[?&]essai=1\b/.test(location.search);try{if(q)sessionStorage.setItem("hood_essai","1");return q||sessionStorage.getItem("hood_essai")==="1"}catch(e){return q}})();
   /* Demande de Steve (12 Nov. 2026) : le client paie dès que son site est fait, sans attendre.
      Tant que le paiement réel n'est pas branché, tout le monde passe par le paiement d'essai (rien n'est débité). */
@@ -1786,7 +1786,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(!txt("domaine"))$("domaine").value=(slug(txt("nom")).slice(0,63).replace(/-+$/,""))||"votrecommerce";
     domVerifier();titInit();
     const dev=devChecked();
-    $("sum").innerHTML=`<div><span>Création du site, L'Essentiel</span><b>290 €</b></div><div><span>Puis chaque mois, à partir du 2e mois : le 1er mois est compris dans les 290 €<br><small class="hint">Hébergement, domaine, sécurité. Sans engagement.</small></span><b>10 € / mois</b></div>`+
+    const pr=window.HOOD_PARRAIN?window.HOOD_PARRAIN():"";
+    $("sum").innerHTML=(pr?`<div><span>Lien de parrainage<br><small class="hint">50 € de remise appliqués sur la page de paiement si le parrainage est valable (CGV, article 17).</small></span><b>− 50 €</b></div>`:"")+`<div><span>Création du site, L'Essentiel</span><b>290 €</b></div><div><span>Puis chaque mois, à partir du 2e mois : le 1er mois est compris dans les 290 €<br><small class="hint">Hébergement, domaine, sécurité. Sans engagement.</small></span><b>10 € / mois</b></div>`+
       `<div><small class="hint">Prix nets. TVA non applicable, article 293 B du CGI.</small></div>`+
       `<div><small class="hint"><b>Vous avez un code promo ?</b> Vous le saisirez à la page suivante, sur la page de paiement sécurisée Stripe (lien « Ajouter un code promotionnel »).</small></div>`;payPret()}
 
