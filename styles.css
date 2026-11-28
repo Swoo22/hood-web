@@ -87,3 +87,5 @@ h1,h2{line-height:1.1!important}
 .step-number{font-size:56px!important}
 /* HOO-203 (28 nov. 2026) : lien « Espace client » visible sur ordinateur et sur téléphone */
 .nav-right{display:flex;align-items:center;gap:22px}.nav-account{font-size:13px;font-weight:700;color:var(--black);border-bottom:1px solid #c9ced8;padding-bottom:2px;white-space:nowrap}.nav-account:hover{color:var(--blue);border-color:var(--blue)}@media(max-width:760px){.nav-right{gap:6px;margin-left:auto}.nav-account{font-size:12px}}
+/* HOO-214 — « Nous, non. » ne doit plus ressembler au bouton bleu : texte blanc souligné en bleu, sans fond. */
+.hero.hero-photo h1>.hero-punch,.hero-punch{background:none!important;padding:0 0 4px!important;border-radius:0!important;border-bottom:6px solid var(--blue);margin-top:10px}
