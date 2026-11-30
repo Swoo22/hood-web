@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cookies — HOOD</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="styles.css"><style>main{max-width:760px;margin:auto;padding:48px 24px 80px;font-size:15px;line-height:1.7}main h1{font-size:40px;letter-spacing:-2px;line-height:1.1;margin:0 0 28px;font-weight:900}main h2{font-size:22px;letter-spacing:-.5px;margin:34px 0 8px;line-height:1.3;font-weight:800}main p,main li{margin:0 0 10px;color:#3b4150}main a{text-decoration:underline}main table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}main th,main td{border:1px solid #e3e5ea;padding:8px 10px;text-align:left;vertical-align:top}main th{background:#f6f7f9}.choix{display:inline-block;margin-top:6px;padding:11px 22px;font:600 15px Inter,Arial,sans-serif;border:2px solid #111;border-radius:8px;background:#111;color:#fff;cursor:pointer}</style><script>if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)</script>
+<script src="suivi-tests.js?v=20261130a"></script>
+</head>
+<body><main><a class="logo" href="/" style="text-decoration:none">HOOD<span>.</span></a>
+<!-- HOO-216 (30 Nov. 2026), politique cookies déléguée à Aymeric, carte blanche, validé par Steve. À faire relire par Simone. -->
+<h1 style="margin-top:32px">Cookies</h1>
+<p>Cette page explique ce que hood-web.com garde dans votre navigateur (cookies et stockage local), pourquoi, et comment changer d'avis.</p>
+
+<h2>Votre choix</h2>
+<p>À votre première visite, un bandeau vous propose « Accepter » ou « Refuser ». Refuser est aussi simple qu'accepter et ne change rien à l'usage du site. Votre choix est gardé 6 mois, puis le bandeau revient. Vous pouvez le changer à tout moment :</p>
+<p><button type="button" class="choix" onclick="window.HOOD_COOKIES&&window.HOOD_COOKIES()">Gérer mes cookies</button></p>
+
+<h2>Mesure d'audience sans cookie</h2>
+<p>Tant que vous n'avez pas choisi, nous comptons les pages vues avec PostHog (serveurs dans l'Union européenne, à Francfort), sans cookie et sans identifiant gardé dans votre navigateur. Nous savons combien de pages sont vues, pas qui les voit. Si vous refusez, ce comptage s'arrête aussi.</p>
+
+<h2>Si vous acceptez</h2>
+<p>PostHog enregistre en plus votre navigation (mouvements de la souris, clics, défilement, étapes du questionnaire) pour que nous voyions où le parcours bloque. Ce que vous tapez dans les champs n'est jamais enregistré, ni les textes qui affichent votre email ou votre entreprise. PostHog dépose alors un cookie (nom commençant par « ph_ ») pour relier les pages d'une même visite. Ces enregistrements sont effacés au plus tard 30 jours après. Les personnes qui testent le site à notre demande, prévenues à l'avance, sont dans ce cas, identifiées par un simple code.</p>
+
+<h2>Ce qui est gardé dans votre navigateur</h2>
+<table>
+<tr><th>Nom</th><th>À quoi ça sert</th><th>Durée</th><th>Accord demandé</th></tr>
+<tr><td>hood_cookies</td><td>Retenir votre choix sur les cookies.</td><td>6 mois</td><td>Non, nécessaire</td></tr>
+<tr><td>hood_jeton, hood_jeton_email, hood_visite</td><td>Vous garder connecté à votre espace client (compte sans mot de passe).</td><td>Jusqu'à la déconnexion ou la fin de la visite</td><td>Non, nécessaire</td></tr>
+<tr><td>hood_parcours, hood_essai, hood_valide</td><td>Garder vos réponses au questionnaire pendant la visite et après un rechargement de la page.</td><td>La visite (hood_valide : jusqu'à ce que vous changiez de projet)</td><td>Non, nécessaire</td></tr>
+<tr><td>hood_ref</td><td>Retenir le code de la personne qui vous a recommandé HOOD (lien de parrainage). Le prix ne change pas.</td><td>30 jours</td><td>Non</td></tr>
+<tr><td>hood_test</td><td>Mode test, uniquement pour les testeurs prévenus.</td><td>7 jours</td><td>Accord donné à l'avance par le testeur</td></tr>
+<tr><td>ph_… (PostHog)</td><td>Relier les pages d'une visite enregistrée.</td><td>1 an au plus</td><td>Oui, seulement si vous acceptez</td></tr>
+</table>
+
+<h2>Services d'autres sociétés</h2>
+<p>Le paiement se fait sur la page de Stripe (buy.stripe.com), qui dépose ses propres cookies, nécessaires au paiement et à la lutte contre la fraude. La demande de lien de connexion est protégée contre les robots par Cloudflare Turnstile. Les polices du site viennent de Google Fonts, ce qui transmet votre adresse IP à Google, sans cookie. Certaines pages proposent, si vous cliquez, une carte Google Maps ou un lien vers Instagram ou Planity : ces services appliquent alors leurs propres règles.</p>
+
+<h2>Pour en savoir plus</h2>
+<p>Vos autres droits et les traitements de vos données : <a href="/mentions-legales#donnees">mentions légales et confidentialité</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+<p><a href="/">Retour au site</a></p>
+</main></body></html>
