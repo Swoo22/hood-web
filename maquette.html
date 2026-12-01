@@ -927,7 +927,17 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     sv.forEach((s,i)=>{R["service_"+(i+1)]=s;R["description_service_"+(i+1)]=""});
     html=html.replace(/, visible jusqu'au \[date_fin\]\./g,".");html=html.replace(/\[([a-zé_0-9]+)\]/g,(a,v)=>v in R?esc(R[v]):a);
     html=html.replace(/Exemple de prestation ([1-4])/g,(a,d)=>esc(sv[+d-1]));
-    return html.replace(/À fournir \(David\)(, selon le métier)?\./g,"");
+    html=html.replace(/À fournir \(David\)(, selon le métier)?\./g,"");
+    return carteAuClic(html,[txt("adresse"),txt("ville")].filter(Boolean).join(", "));
+  }
+  /* HOO-88 : « Afficher la carte » charge la vraie carte Google, et seulement après le clic (aucune requête vers Google avant).
+     Sans adresse ni ville saisies, le bouton est retiré plutôt que de montrer une carte au hasard. */
+  const CARTE_JS='<script>document.querySelectorAll("[data-carte=google]").forEach(function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.google.com/maps?q="+encodeURIComponent(b.getAttribute("data-lieu")||"")+"&output=embed";f.title="Carte Google";f.setAttribute("data-carte-chargee","");f.style.cssText="display:block;width:100%;height:320px;border:0;margin-top:12px";var p=b.parentNode;p.parentNode.insertBefore(f,p.nextSibling);b.remove()})})<\/script>';
+  function carteAuClic(html,lieu){
+    if(!html.includes('data-carte="google"'))return html;
+    if(!lieu)return html.replace(/<button class="btn l carte" type="button" data-carte="google">Afficher la carte<\/button> ?/g,"");
+    html=html.replace(/data-carte="google"/g,'data-carte="google" data-lieu="'+esc(lieu)+'"');
+    const j=html.lastIndexOf("</body>");return j>=0?html.slice(0,j)+CARTE_JS+html.slice(j):html+CARTE_JS;
   }
   const variants=s=>{const a=[s,s.replace(/&/g,"&amp;"),s.replace(/'/g,"’"),s.replace(/'/g,"&#39;"),s.replace(/&/g,"&amp;").replace(/'/g,"’")];return [...new Set(a)]};
   /* HOO-189 : la spécialité du modèle se lit dans son titre (« Maison Kumo · Ramen & gyoza · Lyon 7e »), avant tout remplacement. */
