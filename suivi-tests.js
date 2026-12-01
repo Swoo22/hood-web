@@ -11,6 +11,8 @@
      « Gérer mes cookies » (bas de page, page /cookies) rouvre le bandeau à tout moment.
    - Tous les champs de saisie sont masqués (on voit qu'on tape, jamais ce qu'on tape),
      ainsi que les textes qui affichent l'email, l'entreprise titulaire ou le compte.
+   - L'aperçu du futur site n'est jamais enregistré (cadre vide), et l'outil de livraison
+     (/maquette?livrer=1) n'est jamais enregistré du tout (HOO-222, 1er déc. 2026).
    - Hors hood-web.com (copie locale, tests automatiques, autre domaine) : rien n'est chargé.
    - La clé PostHog « phc_… » est une clé publique de navigateur, faite pour être visible.
    Utilisation dans les pages : window.HOOD_SUIVI("nom_evenement", {propriétés}). */
@@ -22,7 +24,13 @@
   var SITE = /^(www\.)?hood-web\.com$/.test(location.hostname);
   var MEMO = "hood_test", DUREE = 7 * 24 * 3600 * 1000;
   var CHOIX = "hood_cookies", SIX_MOIS = 182 * 24 * 3600 * 1000;
-  var MASQUE = "#tit-ok,#tit-res,#tit-contact,#bonjour,#factures,[data-masque]";
+  /* HOO-222 : + adresses proposées à partir du nom de l'entreprise (#dom-sugg, #dom-chips, #dom-etat, #ok-dom) */
+  var MASQUE = "#tit-ok,#tit-res,#tit-contact,#bonjour,#factures,#dom-sugg,#dom-chips,#dom-etat,#ok-dom,[data-masque]";
+  /* HOO-222 : l'aperçu du futur site (#browser : barre d'adresse et iframe#frame) montre le nom, le téléphone, l'adresse et
+     les textes du client. Il est exclu de l'enregistrement : PostHog n'en garde qu'un cadre vide. */
+  var BLOQUE = "#browser,#frame,.ph-no-capture,[data-bloque]";
+  /* Outil de livraison (/maquette?livrer=1) : réponses réelles d'un client, jamais enregistré. */
+  var LIVRER = /[?&]livrer(=|&|$)/.test(location.search);
   var file = [];
   window.HOOD_SUIVI = function (nom, props) { file.push([nom, props || {}]); };
 
@@ -129,8 +137,8 @@
     } else {
       reglages = {
         person_profiles: "identified_only", autocapture: true, capture_pageview: true, capture_pageleave: true,
-        disable_session_recording: false,
-        session_recording: { maskAllInputs: true, maskTextSelector: MASQUE },
+        disable_session_recording: LIVRER,
+        session_recording: { maskAllInputs: true, maskTextSelector: MASQUE, blockSelector: BLOQUE },
         loaded: function (p) {
           if (testeur) { p.identify(testeur.testeur); p.register({ testeur: testeur.testeur }); brancher(p, "test_utilisateur"); }
           else brancher(p, "visiteur_consenti");
