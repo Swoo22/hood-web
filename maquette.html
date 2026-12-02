@@ -1704,8 +1704,15 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     .then(r=>r.status===404?true:r.status===200?false:null).catch(()=>null);return domCache[k]}
   function domEtat(t,c){const E=$("dom-etat");E.textContent=t&&domNote?t+" "+domNote:t;E.className="dom-etat"+(c?" "+c:"")}
   /* Audit d'Aymeric (13 Nov. 2026) : l'aperçu n'affiche jamais une adresse déjà prise. */
+  /* HOO-148 : sans adresse saisie, l'adresse tirée du nom n'est montrée qu'une fois le registre l'a dite libre
+     (sinon « google.fr » s'affichait). En attendant, ou si elle est prise ou invérifiable : « votre-adresse.fr ». */
+  const domDefautEtat={};let domDefautTimer=0;
   function urlApercu(){const d=txt("domaine");if(d)return $("af-dom-dispo").value==="pris"||!domValide(d)?"votre-adresse."+domExt():domFull();
-    return (slug(txt("nom"))||"votrecommerce").slice(0,63)+".fr"}
+    const n=slug(txt("nom")).slice(0,63).replace(/-+$/,"");if(!domValide(n))return "votre-adresse.fr";
+    if(domDefautEtat[n]===true)return n+".fr";
+    if(!(n in domDefautEtat)){clearTimeout(domDefautTimer);domDefautTimer=setTimeout(()=>{if(n in domDefautEtat)return;domDefautEtat[n]=null;
+      domLibre(n,"fr").then(ok=>{domDefautEtat[n]=ok;if(slug(txt("nom")).slice(0,63).replace(/-+$/,"")===n&&!txt("domaine"))domUrl()})},600)}
+    return "votre-adresse.fr"}
   function domUrl(){$("p-url").textContent=urlApercu()}
   /* Le bouton Payer n'est utilisable que lorsque tout est prêt : adresse valide et libre, titulaire complet, CGV acceptées. */
   function payPret(){const n=txt("domaine"),d=$("af-dom-dispo").value;
