@@ -1350,6 +1350,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* Audit d'Aymeric (13 Nov. 2026) : les prix de l'exemple ne restent jamais. Vos prix, s'il y en a, arrivent par « Vos tarifs ». */
     sansPrix(doc);
     sansInventions(doc);
+    sansHoraires(doc);
     optionSections(doc,svc);
     affinageVisible(doc);
     boutonsDuSite(doc);
@@ -1374,6 +1375,29 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* « Autre métier » sans aucun service rempli : pas d'exemples propres au métier, donc pas de « Service 1 » à « Service 4 » :
        la partie « Nos prestations » est retirée. Pour un métier de la liste, les exemples du métier restent (règle HOO-191). */
     else if(val("metier")==="autre"){const c=doc.querySelector(".carte-s3");const sec=c&&c.closest("section");if(sec)sec.remove()}
+  }
+  /* HOO-153 : « Pas d'horaires sur le site » est respecté sur tous les modèles (comme HOO-192 pour le modèle vitrine).
+     La partie « Horaires » du modèle est retirée, puis chaque ligne qui ne contenait qu'un horaire de l'exemple
+     (devenu « Vos horaires » à compléter, ex. : « Mar. – sam. Vos horaires ») disparaît. Rien ne change si le client a donné ses horaires. */
+  function sansHoraires(doc){
+    if(afVal("horaires")!=="none")return;
+    const BLOC="section,header,footer,main,nav,body,article,[data-hood]";
+    const court=x=>x.textContent.replace(/\s+/g," ").trim().length;
+    /* Ce que le client a donné (adresse, téléphone) et les boutons restent toujours. */
+    const garde=[txt("adresse"),txt("tel"),txt("nom")].filter(v=>v&&v.length>2);
+    const aGarder=x=>!!x.querySelector("a,button,img,iframe,svg,form,input,[data-carte]")||garde.some(v=>x.textContent.includes(v));
+    const vider=el=>{let p=el.parentElement;el.remove();while(p&&!p.matches(BLOC)&&!court(p)&&!aGarder(p)){const q=p.parentElement;p.remove();p=q}};
+    /* Modèles de l'équipe : la liste ul.horaires, et sa partie si elle ne contient rien d'autre */
+    doc.querySelectorAll("ul.horaires").forEach(u=>{const sec=u.closest("section");if(sec&&!aGarder(sec)&&court(sec)-court(u)<60)sec.remove();else vider(u)});
+    /* Le titre « Horaires » et la liste qui le suit */
+    [...doc.querySelectorAll("h2,h3,h4,.lbl,dt,strong")].filter(x=>/^\s*(nos\s+)?horaires/i.test(x.textContent)&&court(x)<40&&!x.closest("nav,[data-hood]")).forEach(h=>{
+      if(!h.isConnected)return;const n=h.nextElementSibling;
+      if(n&&!aGarder(n)&&!/^H[1-6]$/.test(n.tagName))n.remove();vider(h)});
+    /* Chaque ligne qui ne contenait qu'un horaire de l'exemple */
+    doc.querySelectorAll('[data-hood-a-completer="vos horaires"]').forEach(s=>{
+      if(!s.isConnected)return;let el=s;
+      while(el.parentElement&&!el.parentElement.matches(BLOC)&&court(el.parentElement)<=60&&!aGarder(el.parentElement))el=el.parentElement;
+      vider(el)});
   }
   /* ---- Rien d'inventé sur le site d'un client (audit d'Aymeric, 13 Nov. 2026 ; décision d'Octave, 17 Nov. 2026) ----
      Les notes Google, le nombre d'avis, les témoignages, les horaires, le téléphone et l'année de l'exemple
