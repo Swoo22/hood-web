@@ -1392,9 +1392,17 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     doc.querySelectorAll("blockquote").forEach(b=>{if(b.closest("[data-hood]"))return;const t=b.textContent.trim();
       if(/^«|avis|google/i.test(t)){b.textContent="";b.append(caseACompleter(doc,"vos avis clients","Vos vrais avis clients s'afficheront ici."))}});
     /* Zone d'intervention de l'exemple (ex. : « Lyon, Villeurbanne et Ouest lyonnais ») : celle du client, ou à compléter */
+    const zoneEx=new Set(),zoneTexte=()=>zoneLib()+(liste(txt("af-communes")).length?" : "+liste(txt("af-communes")).join(", "):"");
     [...doc.querySelectorAll("div,span,p,h2,h3,h4,dt,strong,b")].filter(x=>/^\s*zone d['’]intervention\s*$/i.test(x.textContent)&&!x.closest("[data-hood]")).forEach(x=>{
-      const v=x.nextElementSibling;if(!v||v.closest("[data-hood]"))return;v.textContent="";
-      if(zoneLib())v.textContent=zoneLib()+(liste(txt("af-communes")).length?" : "+liste(txt("af-communes")).join(", "):"");else v.append(caseACompleter(doc,"votre zone d'intervention"))});
+      const v=x.nextElementSibling;if(!v||v.closest("[data-hood]"))return;
+      [...v.childNodes].forEach(c=>{const t=c.textContent.replace(/\s+/g," ").trim();if(t.length>3&&t!==txt("ville")&&!/\bvotre\b/i.test(t)&&!(txt("adresse")&&t.includes(txt("adresse"))))zoneEx.add(t)});v.textContent="";
+      if(zoneLib())v.textContent=zoneTexte();else v.append(caseACompleter(doc,"votre zone d'intervention"))});
+    /* HOO-153 : la même zone de l'exemple, recopiée ailleurs (pied de page : « Lyon, Blagnac, Colomiers · et 30 km autour »), suit la même règle */
+    if(zoneEx.size){const alt=[...zoneEx].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")).join("|");
+      const re=new RegExp("(?:"+alt+")(?:\\s*[·,]\\s*(?:"+alt+"))*","g");
+      const w0=doc.createTreeWalker(doc.body,4);const z0=[];let n0;
+      while((n0=w0.nextNode())){const p=n0.parentElement;if(!p||/^(SCRIPT|STYLE|TITLE)$/.test(p.tagName)||p.closest("[data-hood],[data-hood-a-completer]"))continue;z0.push(n0)}
+      z0.forEach(n=>remplacerDans(doc,n,re,()=>zoneLib()?zoneTexte():caseACompleter(doc,"votre zone d'intervention")))}
     const T="(?:\\d{1,2}\\s?h(?:\\s?\\d{2})?|minuit|midi)",H=T+"\\s?[–-]\\s?"+T;
     const R=[
       [/(?:★\s*){1,5}(?:Vos avis Google)?(?:\d[,.]\d)?(?:\s*(?:\/\s*5|sur\s*5))?(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*sur\s*Google(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis)?|\b\d[\d\s]{0,6}\s+avis(?:\s+(?:Google|clients|vérifiés))?\b/g,()=>caseACompleter(doc,"vos avis Google")],
