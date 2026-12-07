@@ -1432,6 +1432,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function sansInventions(doc){
     /* HOO-153 (Justine, 7 déc.) : le titre de l'onglet, lu aussi par Google, reprend seulement ce que le client a donné (« Dépannage plomberie 24 h/24 » restait sur B14). */
     {const me=metier(),mt=me&&(me.id!=="autre"||txt("metierAutre"))?me.lab:"";const t=[txt("nom")||"Votre commerce",mt,txt("ville")].filter(Boolean).join(" · ");if(doc.querySelector("title"))doc.title=t}
+    /* HOO-153, décision d'Aymeric du 7 déc. (choix 3) : dans les pastilles d'engagements de l'exemple (<span class="tag">), on garde
+       les génériques (« Devis gratuit », « Conseil », « Travail soigné »…) et on retire celles qui engagent le client : assurance,
+       garantie, paiement, délais, quantités, labels, provenance, offres. Une rangée vide disparaît. */
+    {const ENGAGE=/assur|garanti|paiement|\bfois\b|sans frais|financement|prêt|livr|jour même|délai|urgence|\b24\s?h|7\s?j|\d|élève|maximum|minimum|certifi|agréé|label|\brge\b|qualibat|qualifi|diplôm|bio\b|français|locaux|local|écolog|offert|remboursé|stock|toutes marques|syndic|aides?\b|crédit|prime|subvention|contrat|prix ferme|prix fixé|rembours|mutuelle|pesticide|sans cage|sans casse|hygiène|click|en ligne|carte vtc|haut de gamme|suivi des vols|étranger|cultivé|sans engagement/i;
+     doc.querySelectorAll("span.tag").forEach(t=>{if(t.closest("[data-hood],[data-hood-a-completer]"))return;const x=t.textContent.replace(/\s+/g," ").trim();
+       if(/^devis gratuit$/i.test(x))return;if(ENGAGE.test(x))t.remove()});
+     doc.querySelectorAll(".tags").forEach(g=>{if(!g.querySelector(".tag")&&!g.textContent.trim())g.remove()})}
     const an=/^(1[89]\d{2}|20\d{2})$/.test(txt("annee"))&&+txt("annee")<=new Date().getFullYear()?txt("annee"):"";
     /* Témoignages de l'exemple : remplacés en entier */
     doc.querySelectorAll("blockquote").forEach(b=>{if(b.closest("[data-hood]"))return;const t=b.textContent.trim();
@@ -1458,6 +1465,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       z0.forEach(n=>remplacerDans(doc,n,re,()=>zoneLib()?zoneTexte():caseACompleter(doc,"votre zone d'intervention")))}
     const T="(?:\\d{1,2}\\s?h(?:\\s?\\d{2})?|minuit|midi)",H=T+"\\s?[–-]\\s?"+T;
     const R=[
+      /* HOO-153 (choix 3) : phrases d'accroche de l'exemple qui affirment un fait sur le commerce (« de père en fils », « 12 élèves maximum », « 1 200 jeux ») */
+      [/[^.·!?\n\uE000\uE001]*?(?:de père en fils|entreprise familiale|contrat syndic|\d+\s+élèves|petits groupes de \d+|\d[\d\s]{2,}\s+jeux)[^.·!?\n\uE000\uE001]*[.!]?/giu,()=>""],
       [/(?:★\s*){1,5}(?:Vos avis Google)?(?:\d[,.]\d)?(?:\s*(?:\/\s*5|sur\s*5))?(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*sur\s*Google(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis)?|\b\d[\d\s]{0,6}\s+avis(?:\s+(?:Google|clients|vérifiés))?\b/g,()=>caseACompleter(doc,"vos avis Google")],
       [new RegExp(H+"(?:\\s*(?:[·,/]|et)\\s*"+H+")*","gi"),()=>caseACompleter(doc,"vos horaires")],
       [/Fermée?(?!\p{L})/gu,()=>caseACompleter(doc,"vos horaires")],
