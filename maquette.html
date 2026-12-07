@@ -1427,16 +1427,24 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     doc.querySelectorAll("blockquote").forEach(b=>{if(b.closest("[data-hood]"))return;const t=b.textContent.trim();
       if(/^«|avis|google/i.test(t)){b.textContent="";b.append(caseACompleter(doc,"vos avis clients","Vos vrais avis clients s'afficheront ici."))}});
     /* Zone d'intervention de l'exemple (ex. : « Lyon, Villeurbanne et Ouest lyonnais ») : celle du client, ou à compléter */
-    const zoneEx=new Set(),zoneTexte=()=>zoneLib()+(liste(txt("af-communes")).length?" : "+liste(txt("af-communes")).join(", "):"");
+    /* Second contrôle de Justine (17 Nov. 2026) : ce que le client a tapé (nom, ville, adresse, téléphone, services, métier)
+       est mis à l'abri avant le nettoyage, puis remis tel quel : « 38200 Vienne », « Café de la Gare Saint-Jean » restent intacts.
+       HOO-232 : la mise à l'abri vaut aussi pour le remplacement de la zone de l'exemple ci-dessous. */
+    const PROT=[...new Set(["nom","ville","adresse","tel","metierAutre","s1","s2","s3","s4"].map(id=>txt(id)).filter(v=>v&&v.length>1))].sort((a,b)=>b.length-a.length);
+    const abriter=(x,sauf)=>{let v=x.nodeValue;PROT.forEach((p,i)=>{if(p!==sauf&&v.includes(p))v=v.split(p).join("\uE000"+String.fromCharCode(0xE010+i)+"\uE001")});if(v!==x.nodeValue)x.nodeValue=v};
+    const zoneEx=new Set(),zoneV=[],zoneTexte=()=>zoneLib()+(liste(txt("af-communes")).length?" : "+liste(txt("af-communes")).join(", "):"");
     [...doc.querySelectorAll("div,span,p,h2,h3,h4,dt,strong,b")].filter(x=>/^\s*zone d['’]intervention\s*$/i.test(x.textContent)&&!x.closest("[data-hood]")).forEach(x=>{
       const v=x.nextElementSibling;if(!v||v.closest("[data-hood]"))return;
       [...v.childNodes].forEach(c=>{const t=c.textContent.replace(/\s+/g," ").trim();if(t.length>3&&t!==txt("ville")&&!/\bvotre\b/i.test(t)&&!(txt("adresse")&&t.includes(txt("adresse"))))zoneEx.add(t)});v.textContent="";
-      if(zoneLib())v.textContent=zoneTexte();else v.append(caseACompleter(doc,"votre zone d'intervention"))});
-    /* HOO-153 : la même zone de l'exemple, recopiée ailleurs (pied de page : « Lyon, Blagnac, Colomiers · et 30 km autour »), suit la même règle */
+      if(zoneLib())v.textContent=zoneTexte();else v.append(caseACompleter(doc,"votre zone d'intervention"));zoneV.push(v)});
+    /* HOO-153 : la même zone de l'exemple, recopiée ailleurs (pied de page : « Lyon, Blagnac, Colomiers · et 30 km autour »), suit la même règle.
+       HOO-232 : on ne relit pas le bloc zone déjà réécrit, le texte du client est mis à l'abri (sauf sa ville, qui fait partie de la zone
+       de l'exemple une fois le modèle rempli : « Nantes et 20 km autour »), et un morceau n'est trouvé que s'il forme des mots entiers. */
     if(zoneEx.size){const alt=[...zoneEx].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")).join("|");
-      const re=new RegExp("(?:"+alt+")(?:\\s*[·,]\\s*(?:"+alt+"))*","g");
+      const re=new RegExp("(?<![\\p{L}\\p{N}])(?:"+alt+")(?:\\s*[·,]\\s*(?:"+alt+"))*(?![\\p{L}\\p{N}])","gu");
       const w0=doc.createTreeWalker(doc.body,4);const z0=[];let n0;
-      while((n0=w0.nextNode())){const p=n0.parentElement;if(!p||/^(SCRIPT|STYLE|TITLE)$/.test(p.tagName)||p.closest("[data-hood],[data-hood-a-completer]"))continue;z0.push(n0)}
+      while((n0=w0.nextNode())){const p=n0.parentElement;if(!p||/^(SCRIPT|STYLE|TITLE)$/.test(p.tagName)||p.closest("[data-hood],[data-hood-a-completer]")||zoneV.some(v=>v.contains(n0)))continue;z0.push(n0)}
+      z0.forEach(x=>abriter(x,txt("ville")));
       z0.forEach(n=>remplacerDans(doc,n,re,()=>zoneLib()?zoneTexte():caseACompleter(doc,"votre zone d'intervention")))}
     const T="(?:\\d{1,2}\\s?h(?:\\s?\\d{2})?|minuit|midi)",H=T+"\\s?[–-]\\s?"+T;
     const R=[
@@ -1453,11 +1461,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     ];
     const w=doc.createTreeWalker(doc.body,4);const ns=[];let n;
     while((n=w.nextNode())){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TITLE)$/.test(p.tagName)||p.closest("[data-hood],[data-hood-a-completer]"))continue;ns.push(n)}
-    /* Second contrôle de Justine (17 Nov. 2026) : ce que le client a tapé (nom, ville, adresse, téléphone, services, métier)
-       est mis à l'abri avant le nettoyage, puis remis tel quel : « 38200 Vienne », « Café de la Gare Saint-Jean » restent intacts. */
-    const PROT=[...new Set(["nom","ville","adresse","tel","metierAutre","s1","s2","s3","s4"].map(id=>txt(id)).filter(v=>v&&v.length>1))].sort((a,b)=>b.length-a.length);
     const abri=v=>v.replace(/[\uE000-\uE0FF]/g,"");
-    ns.forEach(x=>{let v=x.nodeValue;PROT.forEach((p,i)=>{if(v.includes(p))v=v.split(p).join("\uE000"+String.fromCharCode(0xE010+i)+"\uE001")});if(v!==x.nodeValue)x.nodeValue=v});
+    ns.forEach(x=>abriter(x));
     ns.forEach(node=>{let cur=[node];R.forEach(([re,fait])=>{const next=[];cur.forEach(x=>{if(!x.isConnected){return}
       const parent=x.parentNode,avant=x.previousSibling,apres=x.nextSibling;
       if(remplacerDans(doc,x,re,fait)){let y=avant?avant.nextSibling:parent.firstChild;while(y&&y!==apres){if(y.nodeType===3)next.push(y);y=y.nextSibling}}else next.push(x)});cur=next})});

@@ -23,5 +23,6 @@ jobs:
           python -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
           python tests/parcours_metiers.py
+          python tests/zone_intervention.py
           # HOO-235 : le fichier téléchargé par l'outil de livraison est le site de l'aperçu
           python tests/livraison_comme_apercu.py
