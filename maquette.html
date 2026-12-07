@@ -2175,17 +2175,55 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   /* HOO-206 (25 nov. 2026) : outil de livraison de l'équipe, pour le lancement assisté.
      /maquette?livrer=1 : on colle la colonne « reponses » d'un projet (lue dans Supabase), le site se construit
      comme le client l'a vu, et un bouton le télécharge en un fichier index.html. Rien n'est envoyé ni enregistré. */
+  /* HOO-164 (7 déc. 2026) : contrôle du fichier final, après l'étape 5 de HOOD_LIVRAISON.md (complété à la main).
+     Bloque si le site garde une case « à compléter », un texte d'attente, une variable du modèle, un numéro fictif,
+     ou un avis, une note, un témoignage, un prix ou une année recopiés du modèle d'exemple (et non fournis par le client). */
+  let lvChamps=null;
+  async function controleLivraison(html){
+    const pb=[],norm=t=>t.replace(/\s+/g," ").trim();
+    const texteDe=d=>{const b=d.body?d.body.cloneNode(true):d.createElement("body");b.querySelectorAll("script,style,template,noscript").forEach(x=>x.remove());return norm(b.textContent)};
+    const d=new DOMParser().parseFromString(html,"text/html"),T=texteDe(d);
+    const client=norm(Object.values(lvChamps||{}).filter(v=>typeof v==="string").join(" · "));
+    const cases=[...new Set([...d.querySelectorAll("[data-hood-a-completer]")].map(x=>x.getAttribute("data-hood-a-completer")))];
+    if(cases.length)pb.push("cases « à compléter » encore présentes : "+cases.join(", "));
+    const attente=[...new Set(TEMOINS.flatMap(([re])=>(T.match(new RegExp(re.source,re.flags.includes("g")?re.flags:re.flags+"g"))||[])))].filter(m=>!client.includes(m));
+    if(attente.length)pb.push("textes d'attente : « "+attente.join(" », « ")+" »");
+    const vars=[...new Set(T.match(/\[[a-zéèêàç_]+(?:_[a-zéèêàç]+)*\]/gi)||[])];
+    if(vars.length)pb.push("variables du modèle non remplacées : "+vars.join(", "));
+    const tels=[...new Set(T.match(/\b0[1-9](?:[\s.]?00){4}\b/g)||[])];
+    if(tels.length)pb.push("numéro fictif : "+tels.join(", "));
+    /* Une note ou un nombre d'avis écrit en dur n'est jamais fourni par le client (le questionnaire ne le demande pas)
+       et vieillit aussitôt : on passe par l'option « Vos avis Google », affichés par Google. */
+    const notes=[...new Set((T.match(/\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)|\d[,.]\d\s*sur\s*Google(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis)?|\b\d[\d\s]{0,6}\s+avis\s+(?:Google|clients|vérifiés)|\b\d[\d\s]{0,6}\s+avis(?=\s*(?:sur\s+Google|$|[·•|)]))/gi)||[]).map(norm))];
+    if(notes.length)pb.push("note ou nombre d'avis écrit à la main : « "+notes.join(" », « ")+" » (à retirer : les avis passent par l'option « Vos avis Google »)");
+    const k=tplKey();if(!k)throw new Error("modele");
+    const r=new DOMParser().parseFromString(await getRaw(k),"text/html"),RT=texteDe(r),ex=new Set();
+    const garder=m=>{m=norm(m);if(m.length>2&&T.includes(m)&&!client.includes(m))ex.add(m)};
+    r.querySelectorAll("blockquote").forEach(b=>{const t=norm(b.textContent);if(t.length>20)garder(t)});
+    (RT.match(/«[^»]{20,400}»/g)||[]).forEach(garder);
+    (RT.match(/\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)|\d[,.]\d\s*sur\s*Google|\b\d[\d\s]{0,6}\s+avis(?:\s+(?:Google|clients|vérifiés))?/gi)||[]).forEach(garder);
+    (RT.match(/\d{1,4}(?:[ .,]\d{1,3})*(?:[.,]\d{1,2})?\s?(?:€|euros?\b)/gi)||[]).forEach(garder);
+    (RT.match(/\b(?:[Dd]epuis|[Ff]ondée?\s+en|[Cc]réée?\s+en|[Oo]uverte?\s+en|[Ee]st\.)\s+(?:1[5-9]\d{2}|20[0-2]\d)\b/g)||[]).forEach(garder);
+    [...ex].forEach(a=>{if([...ex].some(b=>b!==a&&b.includes(a)))ex.delete(a)});
+    if(ex.size)pb.push("recopié du modèle d'exemple, pas fourni par le client : « "+[...ex].map(x=>x.length>90?x.slice(0,87)+"…":x).join(" », « ")+" »");
+    return pb}
   if(new URLSearchParams(location.search).has("livrer")){
     const lv=document.createElement("div");lv.id="livrer";
     lv.style.cssText="position:fixed;z-index:9999;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 32px);background:#fff;color:#101114;border:2px solid #0047ff;border-radius:12px;padding:14px;font:14px/1.45 Inter,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)";
-    lv.innerHTML='<b>Livraison (équipe HOOD)</b><p style="margin:6px 0">Collez le contenu de la colonne « reponses » du projet, copié dans Supabase.</p><textarea id="lv-json" rows="5" style="width:100%;font:12px monospace" aria-label="Réponses du projet"></textarea><p style="margin:8px 0 0"><button type="button" id="lv-ok">Construire le site</button> <button type="button" id="lv-dl" disabled>Télécharger index.html</button></p><p id="lv-msg" role="status" style="margin:8px 0 0;color:#5d6272"></p>';
+    lv.innerHTML='<b>Livraison (équipe HOOD)</b><p style="margin:6px 0">Collez le contenu de la colonne « reponses » du projet, copié dans Supabase.</p><textarea id="lv-json" rows="5" style="width:100%;font:12px monospace" aria-label="Réponses du projet"></textarea><p style="margin:8px 0 0"><button type="button" id="lv-ok">Construire le site</button> <button type="button" id="lv-dl" disabled>Télécharger index.html</button></p><p id="lv-msg" role="status" style="margin:8px 0 0;color:#5d6272"></p><p style="margin:10px 0 0;border-top:1px solid #dfe3ec;padding-top:8px"><b>Avant la mise en ligne</b> : déposez ici le index.html complété, pour le contrôler.<br><input type="file" id="lv-ctl-f" accept=".html,text/html" aria-label="Fichier index.html complété" disabled></p><p id="lv-ctl" role="status" style="margin:6px 0 0;white-space:pre-line"></p>';
     document.body.appendChild(lv);
     $("lv-ok").addEventListener("click",async()=>{
       try{const j=JSON.parse($("lv-json").value);const c=(j&&j.champs)||(j&&j.reponses&&j.reponses.champs)||j;
         if(!c||typeof c!=="object"||!(c._metier||c.metier))throw new Error("champs");
-        remplir(c);await render();show(6);oublierLocal();$("lv-dl").disabled=false;
+        remplir(c);lvChamps=c;await render();show(6);oublierLocal();$("lv-dl").disabled=false;$("lv-ctl-f").disabled=false;$("lv-ctl").textContent="";
         $("lv-msg").textContent="Modèle : "+tplKey()+". Métier : "+val("metier")+". Vérifiez l'aperçu, puis téléchargez."}
       catch(e){console.warn("HOOD livraison :",e);$("lv-dl").disabled=true;$("lv-msg").textContent="Réponses illisibles : collez le contenu exact de la colonne « reponses »."}});
+    $("lv-ctl-f").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const out=$("lv-ctl");
+      try{const pb=await controleLivraison(await f.text());
+        out.style.color=pb.length?"#b00020":"#137a3b";
+        out.textContent=pb.length?"⛔ Ne pas mettre en ligne. À corriger dans le fichier :\n• "+pb.join("\n• "):"✅ Rien d'inventé ni d'attente trouvé. Vérifiez encore le site à l'œil, puis mettez-le en ligne."}
+      catch(x){console.warn("HOOD contrôle :",x);out.style.color="#b00020";out.textContent="⛔ Le fichier n'a pas pu être contrôlé. Reconstruisez le site, puis recommencez."}
+      e.target.value=""});
     $("lv-dl").addEventListener("click",async()=>{
       let html;try{html=await htmlLivre()}catch(e){console.warn("HOOD livraison :",e);$("lv-msg").textContent="Le site n'a pas pu être construit. Rechargez la page et recommencez.";return}
       const a=document.createElement("a");
