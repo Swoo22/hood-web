@@ -1054,7 +1054,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       if(o==="apropos"){if(histoireTexte()){const p=[...m.sec.querySelectorAll("p")].filter(x=>!x.closest("[data-hood-a-completer]"));if(p[0]){p[0].textContent=histoireTexte();p.slice(1).forEach(x=>x.remove())}}m.sec.setAttribute("data-hood","apropos");return true}
       return true};
     const aDejaRdv=[...doc.querySelectorAll("a,button")].some(a=>!a.closest(".hood-opt,footer")&&/réserv|rendez-vous|\brdv\b|commander/i.test(a.textContent));
-    opts.filter(o=>!((o==="rdv"||o==="resa")&&aDejaRdv)).filter(o=>S[o]&&!(o==="apropos"&&$("af-pas-histoire").checked)&&!dejaLa(o)).forEach(o=>{
+    opts.filter(o=>!((o==="rdv"||o==="resa")&&aDejaRdv)).filter(o=>S[o]&&!(o==="apropos"&&($("af-pas-histoire").checked||!histoireTexte()))&&!(o==="marques"&&!liste(txt("af-marques")).length)&&!dejaLa(o)).forEach(o=>{
       const sec=doc.createElement("section");sec.className="hood-opt";sec.dataset.hood=o;
       sec.innerHTML=`<div style="max-width:1100px;margin:0 auto"><h2>${S[o][0]}</h2>${S[o][1]}</div>`;parent.insertBefore(sec,ref);
       const cs=doc.defaultView.getComputedStyle(sec);
