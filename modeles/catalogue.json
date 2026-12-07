@@ -16,7 +16,9 @@
    "#F7F0E3",
    "#FFFBF4",
    "#1D1A16",
-   "#6F665B"
+   "#6F665B",
+   "#22382C",
+   "#C2502B"
   ],
   "exemples": [
    "Cacio e pepe",
@@ -39,10 +41,12 @@
   "cp_ville": "75002 Paris",
   "logo": "Le Comptoir",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4EDE1",
+   "#FBF7F0",
+   "#231815",
+   "#6E6159",
+   "#4A1620",
+   "#A8803A"
   ],
   "exemples": [
    "Entrecôte, frites maison",
@@ -65,10 +69,12 @@
   "cp_ville": "69007 Lyon",
   "logo": "KUMO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FAF8F5",
+   "#111111",
+   "#5E5A55",
+   "#111111",
+   "#E0412B"
   ],
   "exemples": [
    "Tonkotsu ramen",
@@ -91,10 +97,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "SMASH",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#FFF6E2",
+   "#FFFBF1",
+   "#151311",
+   "#5D564C",
+   "#151311",
+   "#E23B2E"
   ],
   "exemples": [
    "Le Classic",
@@ -117,10 +125,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "matin",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5EEDF",
+   "#FBF7EE",
+   "#20251F",
+   "#626A5F",
+   "#56705A",
+   "#E07A5F"
   ],
   "exemples": [
    "Œuf mollet & levain",
@@ -143,10 +153,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "Fournil",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3E9D8",
+   "#FAF4E9",
+   "#2A1D14",
+   "#6E5B4B",
+   "#6B4226",
+   "#B5772B"
   ],
   "exemples": [
    "Croissant pur beurre",
@@ -169,10 +181,12 @@
   "cp_ville": "75016 Paris",
   "logo": "Maison",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F1EA",
+   "#FBF9F5",
+   "#151413",
+   "#6B655E",
+   "#151413",
+   "#A88A55"
   ],
   "exemples": [
    "Coupe & brushing",
@@ -195,10 +209,12 @@
   "cp_ville": "69001 Lyon",
   "logo": "atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4ECE2",
+   "#FBF6F0",
+   "#2B1E18",
+   "#6E5E54",
+   "#9C4A2F",
+   "#C2643F"
   ],
   "exemples": [
    "Balayage lumière",
@@ -221,10 +237,12 @@
   "cp_ville": "75010 Paris",
   "logo": "BARBIER",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFE8DC",
+   "#F7F2EA",
+   "#141210",
+   "#5E574E",
+   "#141210",
+   "#B88A4A"
   ],
   "exemples": [
    "Coupe homme",
@@ -247,10 +265,12 @@
   "cp_ville": "13006 Marseille",
   "logo": "STUDIO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE5",
+   "#FAF7F2",
+   "#2A1A12",
+   "#6A5A50",
+   "#3B2418",
+   "#E8A33D"
   ],
   "exemples": [
    "Coupe femme ou homme",
@@ -273,10 +293,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "Salon",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EEE6",
+   "#FAF8F3",
+   "#22302A",
+   "#5D6862",
+   "#5B7A68",
+   "#D98C8C"
   ],
   "exemples": [
    "Coupe femme",
@@ -299,10 +321,12 @@
   "cp_ville": null,
   "logo": "DUVAL",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F3F6",
+   "#FAFBFC",
+   "#0E1B2C",
+   "#55606E",
+   "#0E1B2C",
+   "#F2B705"
   ],
   "exemples": [
    "Recherche de fuite",
@@ -325,10 +349,12 @@
   "cp_ville": null,
   "logo": "aqua",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF2F0",
+   "#F8FAF9",
+   "#13302D",
+   "#55665F",
+   "#1F4D47",
+   "#2E8C7E"
   ],
   "exemples": [
    "Salle de bain clé en main",
@@ -351,10 +377,12 @@
   "cp_ville": null,
   "logo": "Martin",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EBE1",
+   "#FAF6F0",
+   "#2A1C14",
+   "#6B5A4E",
+   "#7A3B1E",
+   "#B5562B"
   ],
   "exemples": [
    "Fuite & dégât des eaux",
@@ -377,10 +405,12 @@
   "cp_ville": null,
   "logo": "SOS",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EE",
+   "#FBFAF8",
+   "#141414",
+   "#5C5752",
+   "#141414",
+   "#E3262E"
   ],
   "exemples": [
    "Fuite d'eau",
@@ -403,10 +433,12 @@
   "cp_ville": null,
   "logo": "VOLTA",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F2EE",
+   "#FAFAF7",
+   "#111111",
+   "#5A5A55",
+   "#111111",
+   "#FFD400"
   ],
   "exemples": [
    "Dépannage électrique",
@@ -429,10 +461,12 @@
   "cp_ville": null,
   "logo": "lumen",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF1F6",
+   "#F8FAFC",
+   "#0D1830",
+   "#56607A",
+   "#0D1830",
+   "#2F7DF6"
   ],
   "exemples": [
    "Rénovation complète",
@@ -455,10 +489,12 @@
   "cp_ville": null,
   "logo": "Ohm",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0E8",
+   "#F8F9F4",
+   "#1D2A20",
+   "#5C665D",
+   "#2F4A36",
+   "#D9832B"
   ],
   "exemples": [
    "Dépannage",
@@ -481,10 +517,12 @@
   "cp_ville": null,
   "logo": "THERMIA",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EFEA",
+   "#FAF8F5",
+   "#1E2226",
+   "#5F6368",
+   "#1E2226",
+   "#F06C2C"
   ],
   "exemples": [
    "Pompe à chaleur air-eau",
@@ -507,10 +545,12 @@
   "cp_ville": null,
   "logo": "Chaleur",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3ECE6",
+   "#FAF6F2",
+   "#2B1A17",
+   "#6B5650",
+   "#8E2F25",
+   "#C2452F"
   ],
   "exemples": [
    "Chaudière gaz à condensation",
@@ -533,10 +573,12 @@
   "cp_ville": null,
   "logo": "LEBRUN",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF2F6",
+   "#F8FAFC",
+   "#10223A",
+   "#566275",
+   "#10223A",
+   "#F28C28"
   ],
   "exemples": [
    "Entretien chaudière gaz",
@@ -559,10 +601,12 @@
   "cp_ville": "75011 Paris",
   "logo": "Atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3E5B3A",
+   "#C8577A"
   ],
   "exemples": [
    "Bouquet du moment",
@@ -585,10 +629,12 @@
   "cp_ville": "69004 Lyon",
   "logo": "FLEURS",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3E5B3A",
+   "#C8577A"
   ],
   "exemples": [
    "Bouquet du moment",
@@ -611,10 +657,12 @@
   "cp_ville": "59000 Lille",
   "logo": "bouquet",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3E5B3A",
+   "#C8577A"
   ],
   "exemples": [
    "Bouquet du moment",
@@ -637,10 +685,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "Maison",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4ECE4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#5A1414",
+   "#B3262A"
   ],
   "exemples": [
    "Côte de bœuf maturée",
@@ -663,10 +713,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "BOUCHERIE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4ECE4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#5A1414",
+   "#B3262A"
   ],
   "exemples": [
    "Côte de bœuf maturée",
@@ -689,10 +741,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "le billot",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4ECE4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#5A1414",
+   "#B3262A"
   ],
   "exemples": [
    "Côte de bœuf maturée",
@@ -715,10 +769,12 @@
   "cp_ville": "67000 Strasbourg",
   "logo": "La Cloche",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6F0E2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4B3A1E",
+   "#D69A2D"
   ],
   "exemples": [
    "Plateau de fromages",
@@ -741,10 +797,12 @@
   "cp_ville": "21000 Dijon",
   "logo": "COMPTOIR",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6F0E2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4B3A1E",
+   "#D69A2D"
   ],
   "exemples": [
    "Plateau de fromages",
@@ -767,10 +825,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "petit lait",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6F0E2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4B3A1E",
+   "#D69A2D"
   ],
   "exemples": [
    "Plateau de fromages",
@@ -793,10 +853,12 @@
   "cp_ville": "69005 Lyon",
   "logo": "Le Cellier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A1626",
+   "#8E2C48"
   ],
   "exemples": [
    "Sélection du mois",
@@ -819,10 +881,12 @@
   "cp_ville": "13001 Marseille",
   "logo": "CAVE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A1626",
+   "#8E2C48"
   ],
   "exemples": [
    "Sélection du mois",
@@ -845,10 +909,12 @@
   "cp_ville": "75018 Paris",
   "logo": "bouteille",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A1626",
+   "#8E2C48"
   ],
   "exemples": [
    "Sélection du mois",
@@ -871,10 +937,12 @@
   "cp_ville": "06000 Nice",
   "logo": "Saveurs",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E3A2F",
+   "#B8862F"
   ],
   "exemples": [
    "Cocktail dînatoire",
@@ -897,10 +965,12 @@
   "cp_ville": "59000 Lille",
   "logo": "GRAND",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E3A2F",
+   "#B8862F"
   ],
   "exemples": [
    "Cocktail dînatoire",
@@ -923,10 +993,12 @@
   "cp_ville": "34000 Montpellier",
   "logo": "table ronde",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E3A2F",
+   "#B8862F"
   ],
   "exemples": [
    "Cocktail dînatoire",
@@ -949,10 +1021,12 @@
   "cp_ville": "13100 Aix-en-Provence",
   "logo": "Institut",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F0EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#5B3A4A",
+   "#C77E8E"
   ],
   "exemples": [
    "Soin du visage",
@@ -975,10 +1049,12 @@
   "cp_ville": "76000 Rouen",
   "logo": "NAIL",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F0EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#5B3A4A",
+   "#C77E8E"
   ],
   "exemples": [
    "Soin du visage",
@@ -1001,10 +1077,12 @@
   "cp_ville": "37000 Tours",
   "logo": "belle heure",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F0EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#5B3A4A",
+   "#C77E8E"
   ],
   "exemples": [
    "Soin du visage",
@@ -1027,10 +1105,12 @@
   "cp_ville": "45000 Orléans",
   "logo": "GARAGE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF1F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1C2430",
+   "#E4572E"
   ],
   "exemples": [
    "Vidange & révision",
@@ -1053,10 +1133,12 @@
   "cp_ville": "63000 Clermont-Ferrand",
   "logo": "Atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF1F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1C2430",
+   "#E4572E"
   ],
   "exemples": [
    "Vidange & révision",
@@ -1079,10 +1161,12 @@
   "cp_ville": "72000 Le Mans",
   "logo": "auto express",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF1F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1C2430",
+   "#E4572E"
   ],
   "exemples": [
    "Vidange & révision",
@@ -1105,10 +1189,12 @@
   "cp_ville": "75004 Paris",
   "logo": "Cordonnerie",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B2A1A",
+   "#B07A3B"
   ],
   "exemples": [
    "Ressemelage",
@@ -1131,10 +1217,12 @@
   "cp_ville": "38000 Grenoble",
   "logo": "TALON",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B2A1A",
+   "#B07A3B"
   ],
   "exemples": [
    "Ressemelage",
@@ -1157,10 +1245,12 @@
   "cp_ville": "17000 La Rochelle",
   "logo": "atelier du cuir",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3EDE3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B2A1A",
+   "#B07A3B"
   ],
   "exemples": [
    "Ressemelage",
@@ -1183,10 +1273,12 @@
   "cp_ville": "57000 Metz",
   "logo": "Fil",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3346",
+   "#4F8FBF"
   ],
   "exemples": [
    "Ourlet pantalon",
@@ -1209,10 +1301,12 @@
   "cp_ville": "49000 Angers",
   "logo": "PRESSING",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3346",
+   "#4F8FBF"
   ],
   "exemples": [
    "Ourlet pantalon",
@@ -1235,10 +1329,12 @@
   "cp_ville": "80000 Amiens",
   "logo": "atelier couture",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3346",
+   "#4F8FBF"
   ],
   "exemples": [
    "Ourlet pantalon",
@@ -1261,10 +1357,12 @@
   "cp_ville": "75015 Paris",
   "logo": "Clé",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14202E",
+   "#E0A31B"
   ],
   "exemples": [
    "Ouverture de porte",
@@ -1287,10 +1385,12 @@
   "cp_ville": "69003 Lyon",
   "logo": "SERRURIER",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14202E",
+   "#E0A31B"
   ],
   "exemples": [
    "Ouverture de porte",
@@ -1313,10 +1413,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "verrou",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14202E",
+   "#E0A31B"
   ],
   "exemples": [
    "Ouverture de porte",
@@ -1339,10 +1441,12 @@
   "cp_ville": "92100 Boulogne",
   "logo": "Couleurs",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#203A3A",
+   "#E26D3D"
   ],
   "exemples": [
    "Peinture intérieure",
@@ -1365,10 +1469,12 @@
   "cp_ville": "59800 Lille",
   "logo": "PINCEAU",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#203A3A",
+   "#E26D3D"
   ],
   "exemples": [
    "Peinture intérieure",
@@ -1391,10 +1497,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "atelier teinte",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#203A3A",
+   "#E26D3D"
   ],
   "exemples": [
    "Peinture intérieure",
@@ -1417,10 +1525,12 @@
   "cp_ville": "87000 Limoges",
   "logo": "Atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3ECE2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2A1C",
+   "#A8692E"
   ],
   "exemples": [
    "Dressing sur mesure",
@@ -1443,10 +1553,12 @@
   "cp_ville": "74000 Annecy",
   "logo": "BOIS",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3ECE2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2A1C",
+   "#A8692E"
   ],
   "exemples": [
    "Dressing sur mesure",
@@ -1469,10 +1581,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "copeau",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3ECE2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2A1C",
+   "#A8692E"
   ],
   "exemples": [
    "Dressing sur mesure",
@@ -1495,10 +1609,12 @@
   "cp_ville": "34000 Montpellier",
   "logo": "Jardins",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF2EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#24402B",
+   "#7FA84B"
   ],
   "exemples": [
    "Entretien annuel",
@@ -1521,10 +1637,12 @@
   "cp_ville": "33700 Mérignac",
   "logo": "VERT",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF2EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#24402B",
+   "#7FA84B"
   ],
   "exemples": [
    "Entretien annuel",
@@ -1547,10 +1665,12 @@
   "cp_ville": "06400 Cannes",
   "logo": "feuillage",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF2EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#24402B",
+   "#7FA84B"
   ],
   "exemples": [
    "Entretien annuel",
@@ -1573,10 +1693,12 @@
   "cp_ville": "29000 Quimper",
   "logo": "Toitures",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFEFEC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A2F36",
+   "#C0582F"
   ],
   "exemples": [
    "Recherche de fuite",
@@ -1599,10 +1721,12 @@
   "cp_ville": "69100 Villeurbanne",
   "logo": "COUVERTURE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFEFEC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A2F36",
+   "#C0582F"
   ],
   "exemples": [
    "Recherche de fuite",
@@ -1625,10 +1749,12 @@
   "cp_ville": "64100 Bayonne",
   "logo": "au-dessus",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFEFEC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A2F36",
+   "#C0582F"
   ],
   "exemples": [
    "Recherche de fuite",
@@ -1651,10 +1777,12 @@
   "cp_ville": "67000 Strasbourg",
   "logo": "Poils",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2F3E5C",
+   "#F28C6B"
   ],
   "exemples": [
    "Bain & brushing",
@@ -1677,10 +1805,12 @@
   "cp_ville": "13008 Marseille",
   "logo": "DOG",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2F3E5C",
+   "#F28C6B"
   ],
   "exemples": [
    "Bain & brushing",
@@ -1703,10 +1833,12 @@
   "cp_ville": "86000 Poitiers",
   "logo": "câlin canin",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2F3E5C",
+   "#F28C6B"
   ],
   "exemples": [
    "Bain & brushing",
@@ -1729,10 +1861,12 @@
   "cp_ville": "75010 Paris",
   "logo": "STUDIO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF1EF",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121417",
+   "#2FD38E"
   ],
   "exemples": [
    "Séance d'essai",
@@ -1755,10 +1889,12 @@
   "cp_ville": "69007 Lyon",
   "logo": "IRON",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF1EF",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121417",
+   "#2FD38E"
   ],
   "exemples": [
    "Séance d'essai",
@@ -1781,10 +1917,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "mouv",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF1EF",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121417",
+   "#2FD38E"
   ],
   "exemples": [
    "Séance d'essai",
@@ -1807,10 +1945,12 @@
   "cp_ville": "42000 Saint-Étienne",
   "logo": "Maçonnerie",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EDE7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B2522",
+   "#C2552B"
   ],
   "exemples": [
    "Extension de maison",
@@ -1833,10 +1973,12 @@
   "cp_ville": "86000 Poitiers",
   "logo": "BÂTI",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EDE7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B2522",
+   "#C2552B"
   ],
   "exemples": [
    "Extension de maison",
@@ -1859,10 +2001,12 @@
   "cp_ville": "24000 Périgueux",
   "logo": "mortier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EDE7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B2522",
+   "#C2552B"
   ],
   "exemples": [
    "Extension de maison",
@@ -1885,10 +2029,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "Maison",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E2B33",
+   "#D08A3C"
   ],
   "exemples": [
    "Rénovation complète",
@@ -1911,10 +2057,12 @@
   "cp_ville": "67000 Strasbourg",
   "logo": "RÉNOV",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E2B33",
+   "#D08A3C"
   ],
   "exemples": [
    "Rénovation complète",
@@ -1937,10 +2085,12 @@
   "cp_ville": "06000 Nice",
   "logo": "atelier neuf",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E2B33",
+   "#D08A3C"
   ],
   "exemples": [
    "Rénovation complète",
@@ -1963,10 +2113,12 @@
   "cp_ville": "30000 Nîmes",
   "logo": "Carrelages",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F0EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#22333B",
+   "#3E8E8A"
   ],
   "exemples": [
    "Carrelage de sol",
@@ -1989,10 +2141,12 @@
   "cp_ville": "51100 Reims",
   "logo": "POSE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F0EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#22333B",
+   "#3E8E8A"
   ],
   "exemples": [
    "Carrelage de sol",
@@ -2015,10 +2169,12 @@
   "cp_ville": "64000 Pau",
   "logo": "joint parfait",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F0EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#22333B",
+   "#3E8E8A"
   ],
   "exemples": [
    "Carrelage de sol",
@@ -2041,10 +2197,12 @@
   "cp_ville": "84000 Avignon",
   "logo": "Air",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF3F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#13283A",
+   "#2E9BD6"
   ],
   "exemples": [
    "Climatisation monosplit",
@@ -2067,10 +2225,12 @@
   "cp_ville": "34000 Montpellier",
   "logo": "CLIM",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF3F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#13283A",
+   "#2E9BD6"
   ],
   "exemples": [
    "Climatisation monosplit",
@@ -2093,10 +2253,12 @@
   "cp_ville": "13008 Marseille",
   "logo": "brise",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF3F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#13283A",
+   "#2E9BD6"
   ],
   "exemples": [
    "Climatisation monosplit",
@@ -2119,10 +2281,12 @@
   "cp_ville": "47000 Agen",
   "logo": "Soleil",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14261C",
+   "#E8A317"
   ],
   "exemples": [
    "Autoconsommation 3 à 9 kWc",
@@ -2145,10 +2309,12 @@
   "cp_ville": "37000 Tours",
   "logo": "SOLAIRE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14261C",
+   "#E8A317"
   ],
   "exemples": [
    "Autoconsommation 3 à 9 kWc",
@@ -2171,10 +2337,12 @@
   "cp_ville": "38000 Grenoble",
   "logo": "photon",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14261C",
+   "#E8A317"
   ],
   "exemples": [
    "Autoconsommation 3 à 9 kWc",
@@ -2197,10 +2365,12 @@
   "cp_ville": "75017 Paris",
   "logo": "Maison",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF4F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#123A45",
+   "#2BB3A3"
   ],
   "exemples": [
    "Ménage régulier",
@@ -2223,10 +2393,12 @@
   "cp_ville": "69002 Lyon",
   "logo": "NET",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF4F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#123A45",
+   "#2BB3A3"
   ],
   "exemples": [
    "Ménage régulier",
@@ -2249,10 +2421,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "éclat",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF4F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#123A45",
+   "#2BB3A3"
   ],
   "exemples": [
    "Ménage régulier",
@@ -2275,10 +2449,12 @@
   "cp_ville": "75006 Paris",
   "logo": "Atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3D3330",
+   "#B88A6B"
   ],
   "exemples": [
    "Soin du visage signature",
@@ -2301,10 +2477,12 @@
   "cp_ville": "59000 Lille",
   "logo": "STUDIO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3D3330",
+   "#B88A6B"
   ],
   "exemples": [
    "Soin du visage signature",
@@ -2327,10 +2505,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "lumière",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3D3330",
+   "#B88A6B"
   ],
   "exemples": [
    "Soin du visage signature",
@@ -2353,10 +2533,12 @@
   "cp_ville": "13001 Marseille",
   "logo": "Studio",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F8F0F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A1F35",
+   "#D2588F"
   ],
   "exemples": [
    "Semi-permanent",
@@ -2379,10 +2561,12 @@
   "cp_ville": "75009 Paris",
   "logo": "NAIL",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F8F0F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A1F35",
+   "#D2588F"
   ],
   "exemples": [
    "Semi-permanent",
@@ -2405,10 +2589,12 @@
   "cp_ville": "21000 Dijon",
   "logo": "doigts de fée",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F8F0F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A1F35",
+   "#D2588F"
   ],
   "exemples": [
    "Semi-permanent",
@@ -2431,10 +2617,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "Encre",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFECE8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121212",
+   "#C23B22"
   ],
   "exemples": [
    "Flash",
@@ -2457,10 +2645,12 @@
   "cp_ville": "69001 Lyon",
   "logo": "BLACK",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFECE8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121212",
+   "#C23B22"
   ],
   "exemples": [
    "Flash",
@@ -2483,10 +2673,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "trait",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFECE8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121212",
+   "#C23B22"
   ],
   "exemples": [
    "Flash",
@@ -2509,10 +2701,12 @@
   "cp_ville": "57000 Metz",
   "logo": "Carrosserie",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#16191E",
+   "#D9302C"
   ],
   "exemples": [
    "Réparation de carrosserie",
@@ -2535,10 +2729,12 @@
   "cp_ville": "06400 Cannes",
   "logo": "SHINE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#16191E",
+   "#D9302C"
   ],
   "exemples": [
    "Réparation de carrosserie",
@@ -2561,10 +2757,12 @@
   "cp_ville": "76000 Rouen",
   "logo": "carbone",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#16191E",
+   "#D9302C"
   ],
   "exemples": [
    "Réparation de carrosserie",
@@ -2587,10 +2785,12 @@
   "cp_ville": "78000 Versailles",
   "logo": "Coup",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3A2E",
+   "#E07A3F"
   ],
   "exemples": [
    "Montage de meubles",
@@ -2613,10 +2813,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "DOM",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3A2E",
+   "#E07A3F"
   ],
   "exemples": [
    "Montage de meubles",
@@ -2639,10 +2841,12 @@
   "cp_ville": "49000 Angers",
   "logo": "allô lucas",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3A2E",
+   "#E07A3F"
   ],
   "exemples": [
    "Montage de meubles",
@@ -2665,10 +2869,12 @@
   "cp_ville": "83000 Toulon",
   "logo": "Bleu",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF5F7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#0E2F44",
+   "#1BA3C6"
   ],
   "exemples": [
    "Construction de piscine",
@@ -2691,10 +2897,12 @@
   "cp_ville": "33700 Mérignac",
   "logo": "PISCINES",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF5F7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#0E2F44",
+   "#1BA3C6"
   ],
   "exemples": [
    "Construction de piscine",
@@ -2717,10 +2925,12 @@
   "cp_ville": "30000 Nîmes",
   "logo": "clair",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF5F7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#0E2F44",
+   "#1BA3C6"
   ],
   "exemples": [
    "Construction de piscine",
@@ -2743,10 +2953,12 @@
   "cp_ville": "74000 Annecy",
   "logo": "Cime",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F2EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1C2E1A",
+   "#7FA834"
   ],
   "exemples": [
    "Élagage",
@@ -2769,10 +2981,12 @@
   "cp_ville": "45000 Orléans",
   "logo": "JARDIN",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F2EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1C2E1A",
+   "#7FA834"
   ],
   "exemples": [
    "Élagage",
@@ -2795,10 +3009,12 @@
   "cp_ville": "29200 Brest",
   "logo": "branche",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F2EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1C2E1A",
+   "#7FA834"
   ],
   "exemples": [
    "Élagage",
@@ -2821,10 +3037,12 @@
   "cp_ville": "92100 Boulogne",
   "logo": "Patte",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A1F",
+   "#E39B2E"
   ],
   "exemples": [
    "Promenade",
@@ -2847,10 +3065,12 @@
   "cp_ville": "69006 Lyon",
   "logo": "DOG",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A1F",
+   "#E39B2E"
   ],
   "exemples": [
    "Promenade",
@@ -2873,10 +3093,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "moustache",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A1F",
+   "#E39B2E"
   ],
   "exemples": [
    "Promenade",
@@ -2899,10 +3121,12 @@
   "cp_ville": "60200 Compiègne",
   "logo": "Bon",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F0E7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#22301F",
+   "#C8642F"
   ],
   "exemples": [
    "École du chiot",
@@ -2925,10 +3149,12 @@
   "cp_ville": "13090 Aix-en-Provence",
   "logo": "CANIN",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F0E7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#22301F",
+   "#C8642F"
   ],
   "exemples": [
    "École du chiot",
@@ -2951,10 +3177,12 @@
   "cp_ville": "87000 Limoges",
   "logo": "laisse libre",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F0E7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#22301F",
+   "#C8642F"
   ],
   "exemples": [
    "École du chiot",
@@ -2977,10 +3205,12 @@
   "cp_ville": "21000 Dijon",
   "logo": "Roux",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF1F4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1A2638",
+   "#F06A2A"
   ],
   "exemples": [
    "Déménagement local",
@@ -3003,10 +3233,12 @@
   "cp_ville": "59000 Lille",
   "logo": "MOVE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF1F4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1A2638",
+   "#F06A2A"
   ],
   "exemples": [
    "Déménagement local",
@@ -3029,10 +3261,12 @@
   "cp_ville": "37000 Tours",
   "logo": "carton plein",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EFF1F4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1A2638",
+   "#F06A2A"
   ],
   "exemples": [
    "Déménagement local",
@@ -3055,10 +3289,12 @@
   "cp_ville": "06000 Nice",
   "logo": "Prestige",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#111318",
+   "#C9A24B"
   ],
   "exemples": [
    "Transfert aéroport & gare",
@@ -3081,10 +3317,12 @@
   "cp_ville": "69003 Lyon",
   "logo": "VTC",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#111318",
+   "#C9A24B"
   ],
   "exemples": [
    "Transfert aéroport & gare",
@@ -3107,10 +3345,12 @@
   "cp_ville": "67000 Strasbourg",
   "logo": "trajet",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#111318",
+   "#C9A24B"
   ],
   "exemples": [
    "Transfert aéroport & gare",
@@ -3133,10 +3373,12 @@
   "cp_ville": "49250 Beaufort-en-Anjou",
   "logo": "Ferme",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F1E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B3A1E",
+   "#C4682B"
   ],
   "exemples": [
    "Panier de la semaine",
@@ -3159,10 +3401,12 @@
   "cp_ville": "26000 Valence",
   "logo": "PANIER",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F1E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B3A1E",
+   "#C4682B"
   ],
   "exemples": [
    "Panier de la semaine",
@@ -3185,10 +3429,12 @@
   "cp_ville": "46000 Cahors",
   "logo": "rucher",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F1E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B3A1E",
+   "#C4682B"
   ],
   "exemples": [
    "Panier de la semaine",
@@ -3211,10 +3457,12 @@
   "cp_ville": "84220 Gordes",
   "logo": "Mas",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6F1E9",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2E22",
+   "#9C6B3C"
   ],
   "exemples": [
    "Chambres d'hôtes",
@@ -3237,10 +3485,12 @@
   "cp_ville": "24620 Les Eyzies",
   "logo": "GÎTE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6F1E9",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2E22",
+   "#9C6B3C"
   ],
   "exemples": [
    "Chambres d'hôtes",
@@ -3263,10 +3513,12 @@
   "cp_ville": "56340 Carnac",
   "logo": "volets bleus",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F6F1E9",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2E22",
+   "#9C6B3C"
   ],
   "exemples": [
    "Chambres d'hôtes",
@@ -3289,10 +3541,12 @@
   "cp_ville": "78000 Versailles",
   "logo": "Cours",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F2EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1D2B4A",
+   "#E5683B"
   ],
   "exemples": [
    "Maths & sciences",
@@ -3315,10 +3569,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "PRÉPA",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F2EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1D2B4A",
+   "#E5683B"
   ],
   "exemples": [
    "Maths & sciences",
@@ -3341,10 +3597,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "méthode",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F2EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1D2B4A",
+   "#E5683B"
   ],
   "exemples": [
    "Maths & sciences",
@@ -3367,10 +3625,12 @@
   "cp_ville": "67000 Strasbourg",
   "logo": "Clé",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#231B2E",
+   "#C7913A"
   ],
   "exemples": [
    "Piano",
@@ -3393,10 +3653,12 @@
   "cp_ville": "13006 Marseille",
   "logo": "STUDIO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#231B2E",
+   "#C7913A"
   ],
   "exemples": [
    "Piano",
@@ -3419,10 +3681,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "note bleue",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#231B2E",
+   "#C7913A"
   ],
   "exemples": [
    "Piano",
@@ -3445,10 +3709,12 @@
   "cp_ville": "75016 Paris",
   "logo": "Table",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E9",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E1E1C",
+   "#B5763A"
   ],
   "exemples": [
    "Dîner à domicile",
@@ -3471,10 +3737,12 @@
   "cp_ville": "69006 Lyon",
   "logo": "CHEF",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E9",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E1E1C",
+   "#B5763A"
   ],
   "exemples": [
    "Dîner à domicile",
@@ -3497,10 +3765,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "assiette",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F0E9",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E1E1C",
+   "#B5763A"
   ],
   "exemples": [
    "Dîner à domicile",
@@ -3523,10 +3793,12 @@
   "cp_ville": "06000 Nice",
   "logo": "Maison",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F8F1EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B2430",
+   "#D9839B"
   ],
   "exemples": [
    "Wedding cake",
@@ -3549,10 +3821,12 @@
   "cp_ville": "59000 Lille",
   "logo": "CAKE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F8F1EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B2430",
+   "#D9839B"
   ],
   "exemples": [
    "Wedding cake",
@@ -3575,10 +3849,12 @@
   "cp_ville": "21000 Dijon",
   "logo": "fournil doux",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F8F1EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B2430",
+   "#D9839B"
   ],
   "exemples": [
    "Wedding cake",
@@ -3601,10 +3877,12 @@
   "cp_ville": "37000 Tours",
   "logo": "Librairie",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F0E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A2620",
+   "#A6452E"
   ],
   "exemples": [
    "Coups de cœur",
@@ -3627,10 +3905,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "BULLES",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F0E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A2620",
+   "#A6452E"
   ],
   "exemples": [
    "Coups de cœur",
@@ -3653,10 +3933,12 @@
   "cp_ville": "29000 Quimper",
   "logo": "page blanche",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F0E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A2620",
+   "#A6452E"
   ],
   "exemples": [
    "Coups de cœur",
@@ -3679,10 +3961,12 @@
   "cp_ville": "38000 Grenoble",
   "logo": "Le",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F0EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1B2A3A",
+   "#E8B23A"
   ],
   "exemples": [
    "Jeux de société",
@@ -3705,10 +3989,12 @@
   "cp_ville": "34000 Montpellier",
   "logo": "DÉ",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F0EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1B2A3A",
+   "#E8B23A"
   ],
   "exemples": [
    "Jeux de société",
@@ -3731,10 +4017,12 @@
   "cp_ville": "80000 Amiens",
   "logo": "meeple",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F0EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1B2A3A",
+   "#E8B23A"
   ],
   "exemples": [
    "Jeux de société",
@@ -3757,10 +4045,12 @@
   "cp_ville": "25000 Besançon",
   "logo": "Mécanique",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#15191E",
+   "#E0752A"
   ],
   "exemples": [
    "Usinage CNC",
@@ -3783,10 +4073,12 @@
   "cp_ville": "42000 Saint-Étienne",
   "logo": "MÉTAL",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#15191E",
+   "#E0752A"
   ],
   "exemples": [
    "Usinage CNC",
@@ -3809,10 +4101,12 @@
   "cp_ville": "68100 Mulhouse",
   "logo": "acier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#15191E",
+   "#E0752A"
   ],
   "exemples": [
    "Usinage CNC",
@@ -3835,10 +4129,12 @@
   "cp_ville": "59100 Roubaix",
   "logo": "Fil",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1F4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F1A2E",
+   "#E0475B"
   ],
   "exemples": [
    "Broderie",
@@ -3861,10 +4157,12 @@
   "cp_ville": "49000 Angers",
   "logo": "BROD'",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1F4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F1A2E",
+   "#E0475B"
   ],
   "exemples": [
    "Broderie",
@@ -3887,10 +4185,12 @@
   "cp_ville": "69007 Lyon",
   "logo": "trame",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1F4",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F1A2E",
+   "#E0475B"
   ],
   "exemples": [
    "Broderie",
@@ -3913,10 +4213,12 @@
   "cp_ville": "75011 Paris",
   "logo": "Studio",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F2EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A3330",
+   "#B98B5E"
   ],
   "exemples": [
    "Hatha yoga",
@@ -3939,10 +4241,12 @@
   "cp_ville": "06400 Cannes",
   "logo": "PILATES",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F2EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A3330",
+   "#B98B5E"
   ],
   "exemples": [
    "Hatha yoga",
@@ -3965,10 +4269,12 @@
   "cp_ville": "64200 Biarritz",
   "logo": "souffle",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F5F2EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2A3330",
+   "#B98B5E"
   ],
   "exemples": [
    "Hatha yoga",
@@ -3991,10 +4297,12 @@
   "cp_ville": "75018 Paris",
   "logo": "Lumière",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#161616",
+   "#C9A27A"
   ],
   "exemples": [
    "Séance portrait",
@@ -4017,10 +4325,12 @@
   "cp_ville": "69004 Lyon",
   "logo": "STUDIO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#161616",
+   "#C9A27A"
   ],
   "exemples": [
    "Séance portrait",
@@ -4043,10 +4353,12 @@
   "cp_ville": "13007 Marseille",
   "logo": "instant",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F1EE",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#161616",
+   "#C9A27A"
   ],
   "exemples": [
    "Séance portrait",
@@ -4069,10 +4381,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "Maison",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A26",
+   "#B58B6B"
   ],
   "exemples": [
    "Organisation complète",
@@ -4095,10 +4409,12 @@
   "cp_ville": "84000 Avignon",
   "logo": "LE GRAND",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A26",
+   "#B58B6B"
   ],
   "exemples": [
    "Organisation complète",
@@ -4121,10 +4437,12 @@
   "cp_ville": "74000 Annecy",
   "logo": "cortège",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F7F2EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A26",
+   "#B58B6B"
   ],
   "exemples": [
    "Organisation complète",
@@ -4147,10 +4465,12 @@
   "cp_ville": "75011 Paris",
   "logo": "Atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EB",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B2B27",
+   "#A4805A"
   ],
   "exemples": [
    "Conseil déco à domicile",
@@ -4173,10 +4493,12 @@
   "cp_ville": "06000 Nice",
   "logo": "CASA",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EB",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B2B27",
+   "#A4805A"
   ],
   "exemples": [
    "Conseil déco à domicile",
@@ -4199,10 +4521,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "matière",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F1EB",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2B2B27",
+   "#A4805A"
   ],
   "exemples": [
    "Conseil déco à domicile",
@@ -4225,10 +4549,12 @@
   "cp_ville": "24000 Périgueux",
   "logo": "Atelier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4EFE7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2F2A25",
+   "#B5653A"
   ],
   "exemples": [
    "Pièces uniques",
@@ -4251,10 +4577,12 @@
   "cp_ville": "84000 Avignon",
   "logo": "TERRE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4EFE7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2F2A25",
+   "#B5653A"
   ],
   "exemples": [
    "Pièces uniques",
@@ -4277,10 +4605,12 @@
   "cp_ville": "22000 Saint-Brieuc",
   "logo": "émail",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4EFE7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2F2A25",
+   "#B5653A"
   ],
   "exemples": [
    "Pièces uniques",
@@ -4303,10 +4633,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "Plan",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#101318",
+   "#E24A3B"
   ],
   "exemples": [
    "Film d'entreprise",
@@ -4329,10 +4661,12 @@
   "cp_ville": "59000 Lille",
   "logo": "REC",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#101318",
+   "#E24A3B"
   ],
   "exemples": [
    "Film d'entreprise",
@@ -4355,10 +4689,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "séquence",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#EEF0F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#101318",
+   "#E24A3B"
   ],
   "exemples": [
    "Film d'entreprise",
@@ -4381,10 +4717,12 @@
   "cp_ville": "67000 Strasbourg",
   "logo": "Studio",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14141A",
+   "#5A54E8"
   ],
   "exemples": [
    "Logo & identité",
@@ -4407,10 +4745,12 @@
   "cp_ville": "59000 Lille",
   "logo": "PIXEL",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14141A",
+   "#5A54E8"
   ],
   "exemples": [
    "Logo & identité",
@@ -4433,10 +4773,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "ligne",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F2F2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#14141A",
+   "#5A54E8"
   ],
   "exemples": [
    "Logo & identité",
@@ -4459,10 +4801,12 @@
   "cp_ville": "69002 Lyon",
   "logo": "Swing",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F0EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1A1426",
+   "#E0A23B"
   ],
   "exemples": [
    "Cérémonie",
@@ -4485,10 +4829,12 @@
   "cp_ville": "75010 Paris",
   "logo": "LIVE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F0EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1A1426",
+   "#E0A23B"
   ],
   "exemples": [
    "Cérémonie",
@@ -4511,10 +4857,12 @@
   "cp_ville": "35000 Rennes",
   "logo": "accord",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F3F0EA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1A1426",
+   "#E0A23B"
   ],
   "exemples": [
    "Cérémonie",
@@ -4537,10 +4885,12 @@
   "cp_ville": "69003 Lyon",
   "logo": "Cap",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F0F2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#16243A",
+   "#3E7CC4"
   ],
   "exemples": [
    "Diagnostic 360",
@@ -4563,10 +4913,12 @@
   "cp_ville": "44000 Nantes",
   "logo": "BOUSSOLE",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F0F2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#16243A",
+   "#3E7CC4"
   ],
   "exemples": [
    "Diagnostic 360",
@@ -4589,10 +4941,12 @@
   "cp_ville": "31000 Toulouse",
   "logo": "levier",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F0F2F5",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#16243A",
+   "#3E7CC4"
   ],
   "exemples": [
    "Diagnostic 360",
@@ -4615,10 +4969,12 @@
   "cp_ville": "92100 Boulogne",
   "logo": "Cabinet",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F4F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E3A3A",
+   "#4E9C8F"
   ],
   "exemples": [
    "Consultation adulte",
@@ -4641,10 +4997,12 @@
   "cp_ville": "75011 Paris",
   "logo": "OSTÉO",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F4F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E3A3A",
+   "#4E9C8F"
   ],
   "exemples": [
    "Consultation adulte",
@@ -4667,10 +5025,12 @@
   "cp_ville": "17000 La Rochelle",
   "logo": "rive",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F1F4F2",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1E3A3A",
+   "#4E9C8F"
   ],
   "exemples": [
    "Consultation adulte",
@@ -4693,10 +5053,12 @@
   "cp_ville": "69006 Lyon",
   "logo": "Cabinet",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F4EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2C3B23",
+   "#7FA347"
   ],
   "exemples": [
    "Bilan diététique",
@@ -4719,10 +5081,12 @@
   "cp_ville": "33000 Bordeaux",
   "logo": "NUTRI",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F4EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2C3B23",
+   "#7FA347"
   ],
   "exemples": [
    "Bilan diététique",
@@ -4745,10 +5109,12 @@
   "cp_ville": "59000 Lille",
   "logo": "assiette juste",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F4F4EC",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2C3B23",
+   "#7FA347"
   ],
   "exemples": [
    "Bilan diététique",
@@ -4771,10 +5137,12 @@
   "cp_ville": "37000 Tours",
   "logo": "Vitrine",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F0F3F8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121826",
+   "#2D6CF0"
   ],
   "exemples": [
    "Site vitrine",
@@ -4797,10 +5165,12 @@
   "cp_ville": "76000 Rouen",
   "logo": "CLIC",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F0F3F8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121826",
+   "#2D6CF0"
   ],
   "exemples": [
    "Site vitrine",
@@ -4823,10 +5193,12 @@
   "cp_ville": "38000 Grenoble",
   "logo": "signal",
   "couleurs": [
-   "#F7F0E3",
-   "#FFFBF4",
-   "#1D1A16",
-   "#6F665B"
+   "#F0F3F8",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#121826",
+   "#2D6CF0"
   ],
   "exemples": [
    "Site vitrine",

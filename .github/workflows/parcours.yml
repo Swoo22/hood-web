@@ -22,6 +22,8 @@ jobs:
       - run: |
           python -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
+          # HOO-168 : le catalogue des modèles (vraies couleurs, villes complètes), sans navigateur
+          python tests/catalogue_modeles.py
           python tests/parcours_metiers.py
           python tests/zone_intervention.py
           # HOO-235 : le fichier téléchargé par l'outil de livraison est le site de l'aperçu
