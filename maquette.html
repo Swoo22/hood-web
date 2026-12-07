@@ -774,7 +774,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     creatifs:{lab:"Créatifs et événements",
       inc:[["galerie","Galerie de vos réalisations","",1]],dev:[["rdv","Bouton de prise de rendez-vous","Vers l'outil que vous utilisez déjà (Planity, Calendly…)"]]},
     /* Audit d'Aymeric (13 Nov. 2026) ; décision d'Octave (17 Nov. 2026) : ostéopathe et diététicienne (règles de publicité des métiers de santé) et agence web (concurrents) retirés au lancement. */
-    sante:{lab:"Conseil et services aux entreprises",noavis:1,
+    /* HOO-169 (7 déc. 2026) : Aymeric les remet au catalogue, puisque leurs modèles existent (V53, V54, V55). */
+    sante:{lab:"Santé, conseil et services aux entreprises",noavis:1,
       inc:[["zone","Votre zone d'intervention","Les communes où vous intervenez",0]],dev:[["rdv","Bouton de prise de rendez-vous","Vers l'outil que vous utilisez déjà (Planity, Calendly…)"]]},
     autre:{lab:"Modèles polyvalents",
       inc:[["marques","Les marques que vous proposez","Ou que vous entretenez",0],["galerie","Photos de vos réalisations","",0]],dev:[]}
@@ -838,7 +839,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     ["musiciens","Musiciens pour événements","groupe de musique","creatifs",e=>e.v==="Musiciens pour événements"],
     ["consultant","Conseil aux dirigeants","cabinet de conseil","sante",e=>e.v==="Conseil aux dirigeants de PME"],
     ["usinage","Usinage et métallerie","atelier d'usinage","sante",e=>e.v==="Usinage & métallerie"],
-    ["marquage","Marquage textile","atelier de marquage textile","sante",e=>e.v==="Atelier de marquage textile"]
+    ["marquage","Marquage textile","atelier de marquage textile","sante",e=>e.v==="Atelier de marquage textile"],
+    /* HOO-169 (7 déc. 2026, décision d'Aymeric) : les métiers qui ont leurs modèles reviennent au catalogue. */
+    ["osteo","Ostéopathe","cabinet d'ostéopathie","sante",e=>e.v==="Ostéopathe D.O."],
+    ["dieteticienne","Diététicienne-nutritionniste","cabinet de diététique","sante",e=>e.v==="Diététicienne-nutritionniste"],
+    ["agenceweb","Agence web et marketing local","agence web","sante",e=>e.v==="Agence web & marketing local"]
   ];
   const METIERS=MDEF.map(([id,lab,m,f,flt])=>{const tpl=CAT.filter(flt).map(e=>e.f);return {id,lab,m,f,tpl,s:(CATI[tpl[0]]||{ex:[]}).ex.slice(0,4)}}).filter(m=>m.tpl.length);
   const isEquipe=k=>!!T[k];
