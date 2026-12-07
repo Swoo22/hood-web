@@ -25,7 +25,8 @@
   var MEMO = "hood_test", DUREE = 7 * 24 * 3600 * 1000;
   var CHOIX = "hood_cookies", SIX_MOIS = 182 * 24 * 3600 * 1000;
   /* HOO-222 : + adresses proposées à partir du nom de l'entreprise (#dom-sugg, #dom-chips, #dom-etat, #ok-dom) */
-  var MASQUE = "#tit-ok,#tit-res,#tit-contact,#bonjour,#factures,#dom-sugg,#dom-chips,#dom-etat,#ok-dom,[data-masque]";
+  /* HOO-222, 7 déc. : + exemples de ton (« Bienvenue chez <nom> … à <ville> »), « Le site de <nom> » et l'alerte du titulaire */
+  var MASQUE = "#tit-ok,#tit-res,#tit-contact,#bonjour,#factures,#dom-sugg,#dom-chips,#dom-etat,#ok-dom,#ready-lead,#tit-alerte,[id^='af-ex-'],[data-masque]";
   /* HOO-222 : l'aperçu du futur site (#browser : barre d'adresse et iframe#frame) montre le nom, le téléphone, l'adresse et
      les textes du client. Il est exclu de l'enregistrement : PostHog n'en garde qu'un cadre vide. */
   var BLOQUE = "#browser,#frame,.ph-no-capture,[data-bloque]";
