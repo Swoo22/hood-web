@@ -966,6 +966,17 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const SIGNATURE='<p data-hood-signature style="margin:14px 0 0;font-size:12px;line-height:1.4;opacity:.75;color:inherit;text-align:inherit"><a href="https://hood-web.com/?utm_source=site-client&amp;utm_medium=referral&amp;utm_campaign=footer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Site réalisé par HOOD</a></p>';
   function signer(html){if(html.includes("data-hood-signature"))return html;let i=html.lastIndexOf("</footer>");if(i>=0){const d=html.lastIndexOf("</div>",i);if(d>=0&&!html.slice(d+6,i).trim())i=d;return html.slice(0,i)+SIGNATURE+html.slice(i)}const j=html.lastIndexOf("</body>");return j>=0?html.slice(0,j)+'<footer style="padding:16px 20px">'+SIGNATURE+'</footer>'+html.slice(j):html}
   async function buildHTML(){const k=tplKey();const raw=await getRaw(k);return signer(isEquipe(k)?htmlEquipe(raw):htmlAymeric(raw,CATI[k]))}
+  /* HOO-235 : le fichier livré par l'outil de livraison est le site tel que le client l'a vu, pas le modèle brut.
+     On le construit dans un cadre caché sans scripts (ceux du modèle tourneront chez le client, pas ici), on lui
+     applique les mêmes étapes que l'aperçu (services, prix, options, textes inventés retirés, retouches), hors mode
+     retouche, puis on l'enregistre tel quel. */
+  function htmlLivre(){return buildHTML().then(html=>new Promise((ok,ko)=>{
+    const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.className="ph-no-capture";
+    f.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
+    f.addEventListener("load",()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
+      d.querySelectorAll("#hood-toast").forEach(x=>x.remove());
+      ok("<!DOCTYPE html>\n"+d.documentElement.outerHTML)}catch(e){ko(e)}finally{retouche=r;f.remove()}},{once:true});
+    f.srcdoc=html;document.body.appendChild(f)}))}
   function servicesGroup(doc){
     const groups=new Map();
     doc.querySelectorAll("h3").forEach(h=>{let card=h;while(card.parentElement&&card.parentElement!==doc.body&&card.parentElement.querySelectorAll("h3").length<2)card=card.parentElement;const g=card.parentElement;if(!g||g===doc.body)return;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(card)});
@@ -2152,7 +2163,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         $("lv-msg").textContent="Modèle : "+tplKey()+". Métier : "+val("metier")+". Vérifiez l'aperçu, puis téléchargez."}
       catch(e){console.warn("HOOD livraison :",e);$("lv-dl").disabled=true;$("lv-msg").textContent="Réponses illisibles : collez le contenu exact de la colonne « reponses »."}});
     $("lv-dl").addEventListener("click",async()=>{
-      const html=await buildHTML();const a=document.createElement("a");
+      let html;try{html=await htmlLivre()}catch(e){console.warn("HOOD livraison :",e);$("lv-msg").textContent="Le site n'a pas pu être construit. Rechargez la page et recommencez.";return}
+      const a=document.createElement("a");
       a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));a.download="index.html";
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
   }
