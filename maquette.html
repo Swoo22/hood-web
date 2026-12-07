@@ -1425,6 +1425,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     while((m=re.exec(v))){frag.append(v.slice(last,m.index));const r=fait(m);frag.append(typeof r==="string"?doc.createTextNode(r):r);last=m.index+m[0].length;if(!m[0].length)re.lastIndex++}
     frag.append(v.slice(last));node.replaceWith(frag);return true}
   function sansInventions(doc){
+    /* HOO-153 (Justine, 7 déc.) : le titre de l'onglet, lu aussi par Google, reprend seulement ce que le client a donné (« Dépannage plomberie 24 h/24 » restait sur B14). */
+    {const me=metier(),mt=me&&(me.id!=="autre"||txt("metierAutre"))?me.lab:"";const t=[txt("nom")||"Votre commerce",mt,txt("ville")].filter(Boolean).join(" · ");if(doc.querySelector("title"))doc.title=t}
     const an=/^(1[89]\d{2}|20\d{2})$/.test(txt("annee"))&&+txt("annee")<=new Date().getFullYear()?txt("annee"):"";
     /* Témoignages de l'exemple : remplacés en entier */
     doc.querySelectorAll("blockquote").forEach(b=>{if(b.closest("[data-hood]"))return;const t=b.textContent.trim();
