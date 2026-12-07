@@ -1178,9 +1178,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const ficheOk=u=>/^https?:\/\/(?:www\.)?(?:google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps|g\.page|g\.co\/kgs|share\.google)\b/i.test(u||"");
   const ficheGoogle=()=>ficheOk(txt("af-fiche-google"))?txt("af-fiche-google"):ficheOk(txt("lien"))?txt("lien"):"";
   const instaNom=()=>{const v=txt("af-insta").replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[/?#].*$/,"");return /^[A-Za-z0-9._]{1,30}$/.test(v)?v:""};
-  const CTA_RE=[["tel",/appel|téléphon/i],["rdv",/rendez-vous|\brdv\b|réserv|prendre (un )?créneau|commander|passer commande/i],["itin",/itinéraire|y aller|nous trouver|plan d'accès/i],
-    ["avis",/avis/i],["insta",/instagram/i],["facebook",/facebook/i],["contact",/devis|écrire|nous contacter|contactez|envoyer un message/i]];
-  const CTA_LAB={tel:"Appeler",rdv:"Réserver, prendre rendez-vous",itin:"Itinéraire",avis:"Voir les avis",insta:"Instagram",facebook:"Facebook",contact:"Contact, devis"};
+  const CTA_RE=[["tel",/appel|téléphon/i],["rdv",/rendez-vous|\brdv\b|réserv|prendre (un )?créneau|commander|passer commande|(cours|séance) d.essai|vérifier une date|à emporter/i],["itin",/itinéraire|y aller|nous trouver|plan d'accès/i],
+    ["avis",/avis/i],["insta",/instagram/i],["facebook",/facebook/i],["contact",/devis|écrire|nous contacter|contactez|envoyer un message|demander un menu|démarrer un projet|étude gratuite|envoyer un plan/i],
+    /* HOO-182 : « Voir le stock », « Voir les pièces » mènent à la partie de la page qui les montre */
+    ["voir",/^voir (le stock|les pièces)$/i]];
+  const CTA_LAB={tel:"Appeler",rdv:"Réserver, prendre rendez-vous",itin:"Itinéraire",avis:"Voir les avis",insta:"Instagram",facebook:"Facebook",contact:"Contact, devis",voir:"Voir le stock, les pièces"};
   function ctaType(a){
     if(a.closest(".demo"))return "";
     if(a.hasAttribute("data-hood-cta"))return a.getAttribute("data-hood-cta");
@@ -1203,12 +1205,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       case "avis":return fiche?{href:fiche,desc:"ouvre vos avis sur votre fiche Google"}:{href:"#",desc:"ouvrira vos avis Google : donnez le lien de votre fiche Google (question « Vos horaires » ou étape 2)",manque:1};
       case "insta":return ig?{href:"https://www.instagram.com/"+ig+"/",desc:"ouvre votre compte Instagram @"+ig}:{href:"#",desc:"ouvrira votre compte Instagram : donnez-le ci-dessous",manque:1};
       case "facebook":return /facebook\.com/i.test(txt("lien"))?{href:txt("lien"),desc:"ouvre votre page Facebook"}:{href:"#",desc:"ouvrira votre page Facebook : collez son lien à l'étape 2",manque:1};
+      case "voir":{const c=doc&&doc.getElementById("carte");return c?{href:"#carte",desc:"descend jusqu'à la partie « "+norm1((c.querySelector("h2,h3")||c).textContent).slice(0,40)+" » de votre site"}:(contact?{href:"#hood-contact",desc:"ouvre votre formulaire de contact"}:telH?{href:telH,desc:"appelle le "+tel}:null)}
       case "contact":return contact?{href:"#hood-contact",desc:"ouvre votre formulaire de contact"}:telH?{href:telH,desc:"appelle le "+tel}:{href:"#hood-contact",desc:"ouvre votre formulaire de contact (cochez « Formulaire de contact » à l'étape 5)",manque:1};
     }
     return null}
   function boutonsDuSite(doc){
     const vus={};
-    doc.body.querySelectorAll("a,button").forEach(a=>{if(a.closest("nav")&&!/réserv|rendez-vous|appel/i.test(a.textContent))return;
+    doc.body.querySelectorAll("a,button").forEach(a=>{if(a.closest("nav")&&!/btn|button|cta/i.test(a.className||"")&&!/réserv|rendez-vous|appel/i.test(a.textContent))return;
       const t=ctaType(a);if(!t)return;const d=ctaDest(t,doc);if(!d)return;
       a.setAttribute("data-hood-cta",t);if(a.tagName==="A")a.setAttribute("href",d.href);
       if(/^https?:/.test(d.href)&&a.tagName==="A"){a.setAttribute("target","_blank");a.setAttribute("rel","noopener")}
@@ -2196,6 +2199,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
        et vieillit aussitôt : on passe par l'option « Vos avis Google », affichés par Google. */
     const notes=[...new Set((T.match(/\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)|\d[,.]\d\s*sur\s*Google(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis)?|\b\d[\d\s]{0,6}\s+avis\s+(?:Google|clients|vérifiés)|\b\d[\d\s]{0,6}\s+avis(?=\s*(?:sur\s+Google|$|[·•|)]))/gi)||[]).map(norm))];
     if(notes.length)pb.push("note ou nombre d'avis écrit à la main : « "+notes.join(" », « ")+" » (à retirer : les avis passent par l'option « Vos avis Google »)");
+    /* HOO-182 : aucun bouton ne part en ligne sans destination (lien « # » ou absent) */
+    const morts=[...new Set([...d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]")].filter(x=>!x.closest(".demo")&&!/\blogo\b/.test(x.className)&&(!x.getAttribute("href")||x.getAttribute("href")==="#")).map(x=>norm(x.textContent)).filter(Boolean))];
+    if(morts.length)pb.push("boutons sans destination : « "+morts.join(" », « ")+" » (donner le lien, le numéro ou l'adresse, sinon retirer le bouton)");
     const k=tplKey();if(!k)throw new Error("modele");
     const r=new DOMParser().parseFromString(await getRaw(k),"text/html"),RT=texteDe(r),ex=new Set();
     const garder=m=>{m=norm(m);if(m.length>2&&T.includes(m)&&!client.includes(m))ex.add(m)};

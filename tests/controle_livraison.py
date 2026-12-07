@@ -3,7 +3,8 @@
 Construit un site avec des réponses fictives, télécharge index.html, puis le redonne au contrôle :
 1) tel quel : il doit être refusé (il reste des cases « à compléter ») ;
 2) complété (cases retirées, comme le ferait l'équipe) : il doit être accepté ;
-3) complété mais avec une note Google écrite à la main et un témoignage recopié du modèle d'exemple : il doit être refusé.
+3) complété mais avec un bouton sans destination (lien « # ») : il doit être refusé (HOO-182) ;
+4) complété mais avec une note Google écrite à la main et un témoignage recopié du modèle d'exemple : il doit être refusé.
 Aucune donnée n'est envoyée : Supabase et Turnstile sont coupés.
 
 Lancer :  python3 -m http.server 8765 &  puis  python3 tests/controle_livraison.py
@@ -59,12 +60,19 @@ async def un_cas(nav, nom, champs):
 
     propre = await page.evaluate("""h => { const d = new DOMParser().parseFromString(h, 'text/html');
       d.querySelectorAll('[data-hood-a-completer]').forEach(x => x.remove());
+      d.querySelectorAll('a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]').forEach(x => {
+        const h = x.getAttribute('href'); if ((!h || h === '#') && !/\\blogo\\b/.test(x.className)) x.remove(); });
       return '<!DOCTYPE html>\\n' + d.documentElement.outerHTML; }""", brut)
     t2 = await controler(page, propre)
     print(f"[{nom}] fichier complété : {t2[:300]!r}")
     if not t2.startswith("✅"):
         pb.append(f"[{nom}] le fichier complété est refusé : {t2}")
 
+    # HOO-182 : un bouton sans destination (lien « # ») est refusé
+    t4 = await controler(page, propre.replace("</body>", '<a class="btn" href="#">Réserver</a></body>', 1))
+    print(f"[{nom}] fichier avec un bouton sans destination : {t4[:200]!r}")
+    if not t4.startswith("⛔") or "sans destination" not in t4:
+        pb.append(f"[{nom}] un bouton sans destination n'est pas refusé")
     # On remet un avis, une note et un prix pris dans le modèle d'exemple réel, s'il en a ; sinon le jeu ci-dessus
     sale = propre.replace("</main>", AJOUT + "</main>", 1) if "</main>" in propre else propre.replace("</body>", AJOUT + "</body>", 1)
     modele = await page.evaluate("""async () => { const m = (document.getElementById('lv-msg').textContent.match(/Modèle : ([^.]+(?:\\.html)?)\\./) || [])[1];
