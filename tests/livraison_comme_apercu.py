@@ -21,6 +21,22 @@ TEXTE = """d => { const b = d.body.cloneNode(true);
   b.querySelectorAll('script,style,template,noscript').forEach(x => x.remove());
   return b.textContent.replace(/\\s+/g, ' ').trim(); }"""
 PRIX = re.compile(r"\d\s?€")
+# HOO-253 : écarts voulus entre l'aperçu et le fichier livré. Le fichier ne porte plus les mentions de démonstration
+# (bandeau « Maquette préparée par HOOD », « Site de démonstration, non référencé », mentions de maquette)
+# et reçoit une partie « Mentions légales » à compléter. On les retire des deux textes avant de comparer.
+ECARTS = [re.compile(x) for x in (
+    r"Maquette préparée par HOOD pour [^.]*\.\s?",
+    r"Maquette préparée par HOOD · (?:aperçu de votre futur site|commerce fictif) · ",
+    r"\s?· Site de démonstration, non référencé\.",
+    r"Mentions légales : maquette de démonstration[^.]*\.",
+    r"Mentions légales : éditeur du site.*?États-Unis\.",
+)]
+
+
+def sans_ecarts(t):
+    for r in ECARTS:
+        t = r.sub("", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 CAS = [
     ("artisan (plombier)", {"m-plombier": True, "_metier": "plombier", "nom": "Plomberie Essai", "ville": "Lyon",
@@ -61,6 +77,7 @@ async def un_cas(nav, nom, champs, service, equipe):
         pb.append(f"[{nom}] le service du client manque dans le fichier téléchargé")
     if PRIX.search(fichier):
         pb.append(f"[{nom}] prix en euros dans le fichier : {PRIX.search(fichier).group(0)!r}")
+    apercu, fichier = sans_ecarts(apercu), sans_ecarts(fichier)
     if apercu != fichier:
         a, b = apercu.split(" "), fichier.split(" ")
         i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))

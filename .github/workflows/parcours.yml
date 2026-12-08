@@ -26,6 +26,8 @@ jobs:
           python tests/catalogue_modeles.py
           # HOO-237 : le repère du logo de chaque modèle n'est pas dans le menu du haut
           python tests/logo_modeles.py
+          # HOO-253 : livraison sans lien vers une partie absente, sans mention de maquette, rubriques vides retirées
+          python tests/livraison_sans_manques.py
           python tests/parcours_metiers.py
           python tests/zone_intervention.py
           # HOO-235 : le fichier téléchargé par l'outil de livraison est le site de l'aperçu

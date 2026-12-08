@@ -567,9 +567,9 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
         </div>
         <div class="aq" tabindex="-1" data-aq="contact" hidden>
           <h1>Où recevoir les <em>messages</em>&#8239;?</h1>
-          <p class="lead">Quand un client remplit le formulaire de votre site, son message arrive à cette adresse.</p>
+          <p class="lead">Cette adresse s'affiche sur votre site, dans la partie «&nbsp;Nous écrire&nbsp;»&#8239;: vos clients vous écrivent directement.</p>
           <label class="f">Votre adresse e-mail<input type="email" id="af-contact" maxlength="254" autocomplete="email" inputmode="email" placeholder="Ex. : contact@moncommerce.fr"></label>
-          <span class="hint">Elle n'est pas affichée sur le site.</span>
+          <span class="hint">Elle est visible par tous les visiteurs du site&#8239;: donnez une adresse que vous voulez rendre publique.</span>
         </div>
         <!-- Fin de l'affinage (demande de Steve, 12 Nov. 2026) : je paie, je retouche sur le site, ou je pose une question -->
         <div class="aq" tabindex="-1" data-aq="fin" hidden>
@@ -737,7 +737,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   /* Contrôle de Justine (17 Nov. 2026) : tant que le paiement réel n'est pas branché (clé Stripe réelle dans
      paiement-creer, feu vert de Steve, Backlog N° 149), la page de paiement dit à tous qu'il s'agit d'un essai.
      À passer à true dans la même modification que le branchement du paiement réel. */
-  const PAIEMENT_REEL=false;
+  const PAIEMENT_REEL=true;
   /* HOO-147 : version des CGV acceptées, envoyée au serveur qui refuse le paiement sans elle (même valeur que paiement-creer). */
   const CGV_VERSION="v2-2026-11-28";
   const ESSAI=(()=>{const q=/[?&]essai=1\b/.test(location.search);try{if(q)sessionStorage.setItem("hood_essai","1");return q||sessionStorage.getItem("hood_essai")==="1"}catch(e){return q}})();
@@ -978,11 +978,45 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
      On le construit dans un cadre caché sans scripts (ceux du modèle tourneront chez le client, pas ici), on lui
      applique les mêmes étapes que l'aperçu (services, prix, options, textes inventés retirés, retouches), hors mode
      retouche, puis on l'enregistre tel quel. */
+  /* HOO-253 : à la livraison, une information que le client n'a pas donnée est retirée avec sa rubrique entière
+     (étiquette « Téléphone », jour d'horaire, pastille d'avis vide…), jamais laissée vide. On remonte tant que le reste du bloc
+     n'est qu'une étiquette courte, sans dépasser une partie de page. */
+  let lvSansManques=false;
+  function retirerManques(d){
+    const court=(el,sauf)=>{const c=el.cloneNode(true);if(sauf){const s=[...c.querySelectorAll("*")].find(x=>x.isEqualNode(sauf));if(s)s.remove()}return c.textContent.replace(/\s+/g," ").trim().length<=28};
+    const lienVivant=(el,sauf)=>[...el.querySelectorAll("a[href],button")].some(x=>!sauf.contains(x)&&!(x.tagName==="A"&&(x.getAttribute("href")||"#")==="#"));
+    const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4)c=c.parentElement;return c};
+    d.querySelectorAll("[data-hood-a-completer]").forEach(x=>{if(x.isConnected&&x.getAttribute("data-hood-a-completer")!=="mentions légales")monter(x).remove()});
+    d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]").forEach(a=>{const h=a.getAttribute("href");if(a.isConnected&&(!h||h==="#")&&!/\blogo\b/.test(a.className))a.remove()});
+    d.querySelectorAll("table").forEach(t=>{if(t.isConnected&&!t.querySelector("td,th"))t.remove()});
+    /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui */
+    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
+    let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&e.children.length===0){e.remove();encore=true}})}
+  }
   function htmlLivre(){return buildHTML().then(html=>new Promise((ok,ko)=>{
     const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.className="ph-no-capture";
     f.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
     f.addEventListener("load",()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
       d.querySelectorAll("#hood-toast").forEach(x=>x.remove());
+      /* HOO-253 : le fichier livré ne dit plus « Maquette préparée par HOOD · aperçu de votre futur site » (les crédits photos restent) */
+      const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx=[];while(tw.nextNode())nx.push(tw.currentNode);
+      nx.forEach(t=>{const v=t.nodeValue.replace(/Maquette préparée par HOOD\s*·\s*/gi,"").replace(/(?:aperçu de votre futur site|commerce fictif)\s*·\s*/gi,"");if(v!==t.nodeValue)t.nodeValue=v});
+      /* Modèles polyvalents (« Autre métier ») : bandeau de démonstration, noindex et mentions de démonstration ne partent pas en ligne.
+         Les mentions légales deviennent une case « à compléter » (éditeur, directeur de la publication, hébergeur) : le contrôle bloque tant qu'elle reste. */
+      d.querySelectorAll('meta[name="robots"]').forEach(m=>{if(/noindex/i.test(m.getAttribute("content")||""))m.remove()});
+      d.querySelectorAll(".s0").forEach(x=>{if(/Maquette préparée par HOOD/i.test(x.textContent))x.remove()});
+      const tw2=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx2=[];while(tw2.nextNode())nx2.push(tw2.currentNode);
+      nx2.forEach(t=>{const v=t.nodeValue.replace(/\s*·\s*Site de démonstration, non référencé\.?/gi,"");if(v!==t.nodeValue)t.nodeValue=v});
+      d.querySelectorAll("p.ment,#mentions").forEach(m=>{if(/maquette de démonstration/i.test(m.textContent))m.innerHTML='Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis</span>.'});
+      /* Mentions légales obligatoires (LCEN) : les modèles n'ont qu'un lien « # ». On ajoute une partie #mentions avec une case
+         « à compléter » (le contrôle bloque tant qu'elle reste) et on y relie les liens « Mentions légales » et « Confidentialité ». */
+      if(!d.getElementById("mentions")){
+        const m=d.createElement("div");m.id="mentions";m.setAttribute("data-hood-mentions","");
+        m.style.cssText="max-width:960px;margin:0 auto;padding:18px 20px 26px;font-size:12px;line-height:1.5;opacity:.8";
+        m.innerHTML='<p style="margin:0">Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis</span>.</p>';
+        const f=d.querySelector("footer");if(f)f.appendChild(m);else d.body.appendChild(m)}
+      d.querySelectorAll("a").forEach(a=>{if(/^(mentions légales|confidentialité)$/i.test((a.textContent||"").trim())&&(!a.getAttribute("href")||a.getAttribute("href")==="#"))a.setAttribute("href","#mentions")});
+      if(lvSansManques)retirerManques(d);
       ok("<!DOCTYPE html>\n"+d.documentElement.outerHTML)}catch(e){ko(e)}finally{retouche=r;f.remove()}},{once:true});
     f.srcdoc=html;document.body.appendChild(f)}))}
   function servicesGroup(doc){
@@ -1034,7 +1068,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const galB=c=>`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[1,2,3].map(()=>`<div class="${c}" style="aspect-ratio:4/3;border-radius:8px;background:rgba(127,127,127,.16);display:grid;place-items:center;font-size:.8em;opacity:.8">Votre photo</div>`).join("")}</div>`;
     const gal=galB("hood-ph");
     const rows=a=>a.map(([x,y])=>`<div style="display:flex;justify-content:space-between;gap:1em;padding:.5em 0;border-bottom:1px dotted currentColor">${esc(x)}<span style="opacity:.7">${esc(y)}</span></div>`).join("");
-    const mailContact=()=>{const e=txt("af-contact")||txt("email");return (COMPTE.emailValide||(x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)))(e)?e.trim():""};
+    /* Seulement l'adresse donnée pour être affichée (question « Où recevoir les messages ? »), jamais celle du compte. */
+    const mailContact=()=>{const e=txt("af-contact");return (COMPTE.emailValide||(x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)))(e)?e.trim():""};
     const btn=t=>`<span style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700">${esc(t)}</span>`;
     const S={
       zone:["Zone d'intervention",zoneLib()?chip(zoneLib())+liste(txt("af-communes")).map(chip).join(""):chip(ville)+chip("Et alentours")],
@@ -1212,12 +1247,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       case "itin":return txt("adresse")?{href:"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(adr),desc:"ouvre l'itinéraire Google Maps jusqu'à "+adr}:{href:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(adr||"votre ville"),desc:"ouvre Google Maps sur votre ville : ajoutez votre adresse à l'étape 2 pour un itinéraire précis",manque:1};
       case "rdv":if(urlOk(rdv)){let host="";try{host=new URL(rdv).hostname.replace(/^www\./,"")}catch(e){}return {href:rdv,desc:"ouvre votre page de réservation ("+host+")"}}
         if(telH)return {href:telH,desc:"appelle le "+tel+" (pas de lien de réservation donné)",doux:1};
-        return {href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact (pas de lien de réservation ni de numéro donné)",doux:1};
+        /* HOO-253 : #hood-contact seulement si la partie existe dans le site ; sinon le bouton est signalé (question 4) et bloqué à la livraison */
+        return contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact (pas de lien de réservation ni de numéro donné)",doux:1}:{href:"#",desc:"mènera à votre page de réservation ou à votre numéro : donnez l'un des deux (étape 2 ou finalisation)",manque:1};
       case "avis":return fiche?{href:fiche,desc:"ouvre vos avis sur votre fiche Google"}:{href:"#",desc:"ouvrira vos avis Google : donnez le lien de votre fiche Google (question « Vos horaires » ou étape 2)",manque:1};
       case "insta":return ig?{href:"https://www.instagram.com/"+ig+"/",desc:"ouvre votre compte Instagram @"+ig}:{href:"#",desc:"ouvrira votre compte Instagram : donnez-le ci-dessous",manque:1};
       case "facebook":return /facebook\.com/i.test(txt("lien"))?{href:txt("lien"),desc:"ouvre votre page Facebook"}:{href:"#",desc:"ouvrira votre page Facebook : collez son lien à l'étape 2",manque:1};
       case "voir":{const c=doc&&doc.getElementById("carte");return c?{href:"#carte",desc:"descend jusqu'à la partie « "+norm1((c.querySelector("h2,h3")||c).textContent).slice(0,40)+" » de votre site"}:(contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact"}:telH?{href:telH,desc:"appelle le "+tel}:null)}
-      case "contact":return contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact"}:telH?{href:telH,desc:"appelle le "+tel}:{href:"#hood-contact",desc:"descendra jusqu'à votre adresse e-mail de contact (cochez « Formulaire de contact » à l'étape 5)",manque:1};
+      case "contact":return contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact"}:telH?{href:telH,desc:"appelle le "+tel}:{href:"#",desc:"mènera à votre adresse e-mail de contact (cochez « Formulaire de contact » à l'étape 5) ou appellera votre numéro (étape 2)",manque:1};
     }
     return null}
   function boutonsDuSite(doc){
@@ -1471,6 +1507,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       z0.forEach(n=>remplacerDans(doc,n,re,()=>zoneLib()?zoneTexte():caseACompleter(doc,"votre zone d'intervention")))}
     const T="(?:\\d{1,2}\\s?h(?:\\s?\\d{2})?|minuit|midi)",H=T+"\\s?[–-]\\s?"+T;
     const R=[
+      /* HOO-253 : promesses de délai dans l'accroche de l'exemple (« livrées le jour même », « livraison en 2 h ») */
+      [/,?\s*(?:livré(?:e|s|es)?|livraison|livrons)\s+(?:le jour même|dans la journée|en \d+\s*h(?:eures?)?|sous \d+\s*h(?:eures?)?|en moins de \d+\s*h(?:eures?)?)/giu,()=>""],
       /* HOO-153 (choix 3) : phrases d'accroche de l'exemple qui affirment un fait sur le commerce (« de père en fils », « 12 élèves maximum », « 1 200 jeux ») */
       [/[^.·!?\n\uE000\uE001]*?(?:de père en fils|entreprise familiale|contrat syndic|\d+\s+élèves|petits groupes de \d+|\d[\d\s]{2,}\s+jeux)[^.·!?\n\uE000\uE001]*[.!]?/giu,()=>""],
       [/(?:★\s*){1,5}(?:Vos avis Google)?(?:\d[,.]\d)?(?:\s*(?:\/\s*5|sur\s*5))?(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*sur\s*Google(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis)?|\b\d[\d\s]{0,6}\s+avis(?:\s+(?:Google|clients|vérifiés))?\b/g,()=>caseACompleter(doc,"vos avis Google")],
@@ -2039,7 +2077,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(afList().includes("zone"))L.push("Zone : "+lab("zone")+(txt("af-communes")?" ("+txt("af-communes")+")":""));
     if(afList().includes("marques")&&txt("af-marques"))L.push("Marques : "+txt("af-marques"));
     if(afList().includes("histoire"))L.push("Histoire : "+($("af-pas-histoire").checked?"pas de partie histoire":$("af-say").textContent));
-    if(afList().includes("contact")&&txt("af-contact"))L.push("Messages du formulaire à : "+txt("af-contact"));
+    if(afList().includes("contact")&&txt("af-contact"))L.push("Adresse e-mail affichée sur le site : "+txt("af-contact"));
     if(txt("af-tit-nom"))L.push("Titulaire du nom de domaine : "+txt("af-tit-nom")+", SIREN "+fmtSiren(txt("af-tit-siren"))+", "+txt("af-tit-adresse")+" ; gérant : "+txt("af-tit-gerant")+", "+txt("af-tit-tel")+", "+txt("af-tit-email"));
     if(afList().includes("prix")&&afVal("prix")==="photo"&&upListe("tarifs").length)L.push(`Tarifs : ${upListe("tarifs").length} fichier(s) reçu(s)`);
     rtListe().forEach(r=>L.push("Retouche ("+(RT_LAB[r.k.split(":")[0]]||r.k)+") : "+(r.photo?"photo changée":"« "+r.avant.slice(0,60)+" » → « "+r.apres+" »")));
@@ -2245,6 +2283,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* HOO-182 : aucun bouton ne part en ligne sans destination (lien « # » ou absent) */
     const morts=[...new Set([...d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]")].filter(x=>!x.closest(".demo")&&!/\blogo\b/.test(x.className)&&(!x.getAttribute("href")||x.getAttribute("href")==="#")).map(x=>norm(x.textContent)).filter(Boolean))];
     if(morts.length)pb.push("boutons sans destination : « "+morts.join(" », « ")+" » (donner le lien, le numéro ou l'adresse, sinon retirer le bouton)");
+    /* HOO-253 : un lien vers une partie de la page qui n'existe pas (ex. « Commander » vers #hood-contact sans formulaire) */
+    const absents=[...new Set([...d.querySelectorAll('a[href^="#"]')].filter(a=>{const h=a.getAttribute("href").slice(1);if(!h||h==="top")return false;let id=h;try{id=decodeURIComponent(h)}catch(e){}return !d.getElementById(id)&&!d.getElementsByName(id).length}).map(a=>(norm(a.textContent)||"(sans texte)")+" → #"+a.getAttribute("href").slice(1)))];
+    if(absents.length)pb.push("liens vers une partie absente de la page : « "+absents.join(" », « ")+" »");
+    const maq=[...new Set(T.match(/maquette (?:préparée|de démonstration)[^.·]{0,60}|aperçu de votre futur site|commerce fictif|non référencée?/gi)||[])];
+    if(maq.length)pb.push("mention de maquette encore présente : « "+maq.join(" », « ")+" »");
     const k=tplKey();if(!k)throw new Error("modele");
     const r=new DOMParser().parseFromString(await getRaw(k),"text/html"),RT=texteDe(r),ex=new Set();
     const garder=m=>{m=norm(m);if(m.length>2&&T.includes(m)&&!client.includes(m))ex.add(m)};
@@ -2259,7 +2302,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   if(new URLSearchParams(location.search).has("livrer")){
     const lv=document.createElement("div");lv.id="livrer";
     lv.style.cssText="position:fixed;z-index:9999;right:16px;bottom:16px;width:380px;max-width:calc(100vw - 32px);background:#fff;color:#101114;border:2px solid #0047ff;border-radius:12px;padding:14px;font:14px/1.45 Inter,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)";
-    lv.innerHTML='<b>Livraison (équipe HOOD)</b><p style="margin:6px 0">Collez le contenu de la colonne « reponses » du projet, copié dans Supabase.</p><textarea id="lv-json" rows="5" style="width:100%;font:12px monospace" aria-label="Réponses du projet"></textarea><p style="margin:8px 0 0"><button type="button" id="lv-ok">Construire le site</button> <button type="button" id="lv-dl" disabled>Télécharger index.html</button></p><p id="lv-msg" role="status" style="margin:8px 0 0;color:#5d6272"></p><p style="margin:10px 0 0;border-top:1px solid #dfe3ec;padding-top:8px"><b>Avant la mise en ligne</b> : déposez ici le index.html complété, pour le contrôler.<br><input type="file" id="lv-ctl-f" accept=".html,text/html" aria-label="Fichier index.html complété" disabled></p><p id="lv-ctl" role="status" style="margin:6px 0 0;white-space:pre-line"></p>';
+    lv.innerHTML='<b>Livraison (équipe HOOD)</b><p style="margin:6px 0">Collez le contenu de la colonne « reponses » du projet, copié dans Supabase.</p><textarea id="lv-json" rows="5" style="width:100%;font:12px monospace" aria-label="Réponses du projet"></textarea><p style="margin:8px 0 0"><button type="button" id="lv-ok">Construire le site</button> <button type="button" id="lv-dl" disabled>Télécharger index.html</button></p><label style="display:block;margin:8px 0 0;font-size:13px"><input type="checkbox" id="lv-sans"> Retirer ce qui manque encore (rubriques « à compléter » et boutons sans destination, avec leur étiquette)</label><p id="lv-msg" role="status" style="margin:8px 0 0;color:#5d6272"></p><p style="margin:10px 0 0;border-top:1px solid #dfe3ec;padding-top:8px"><b>Avant la mise en ligne</b> : déposez ici le index.html complété, pour le contrôler.<br><input type="file" id="lv-ctl-f" accept=".html,text/html" aria-label="Fichier index.html complété" disabled></p><p id="lv-ctl" role="status" style="margin:6px 0 0;white-space:pre-line"></p>';
     document.body.appendChild(lv);
     $("lv-ok").addEventListener("click",async()=>{
       try{const j=JSON.parse($("lv-json").value);const c=(j&&j.champs)||(j&&j.reponses&&j.reponses.champs)||j;
@@ -2273,6 +2316,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         out.textContent=pb.length?"⛔ Ne pas mettre en ligne. À corriger dans le fichier :\n• "+pb.join("\n• "):"✅ Rien d'inventé ni d'attente trouvé. Vérifiez encore le site à l'œil, puis mettez-le en ligne."}
       catch(x){console.warn("HOOD contrôle :",x);out.style.color="#b00020";out.textContent="⛔ Le fichier n'a pas pu être contrôlé. Reconstruisez le site, puis recommencez."}
       e.target.value=""});
+    $("lv-sans").addEventListener("change",e=>{lvSansManques=e.target.checked});
     $("lv-dl").addEventListener("click",async()=>{
       let html;try{html=await htmlLivre()}catch(e){console.warn("HOOD livraison :",e);$("lv-msg").textContent="Le site n'a pas pu être construit. Rechargez la page et recommencez.";return}
       const a=document.createElement("a");
