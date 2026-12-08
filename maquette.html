@@ -558,7 +558,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
           <div class="btns-liste" id="af-btns-liste"></div>
           <div class="more" id="af-rdv-zone" hidden>
             <label class="f">Votre lien de réservation ou de prise de rendez-vous <small>facultatif</small><input type="url" id="af-lien-rdv" maxlength="300" autocomplete="url" inputmode="url" placeholder="Ex. : https://www.planity.com/votre-salon"></label>
-            <span class="hint">Planity, Calendly, TheFork, Zenchef… l'outil que vous utilisez déjà. Pas d'outil&#8239;? Le bouton appelle votre téléphone, ou ouvre votre formulaire de contact s'il n'y a pas de numéro.</span>
+            <span class="hint">Planity, Calendly, TheFork, Zenchef… l'outil que vous utilisez déjà. Pas d'outil&#8239;? Le bouton appelle votre téléphone, ou mène à votre adresse e-mail de contact s'il n'y a pas de numéro.</span>
           </div>
           <div class="more" id="af-insta-zone" hidden>
             <label class="f">Votre compte Instagram <small>facultatif</small><input type="text" id="af-insta" maxlength="60" autocomplete="off" placeholder="Ex. : @barbierducanal"></label>
@@ -567,9 +567,9 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
         </div>
         <div class="aq" tabindex="-1" data-aq="contact" hidden>
           <h1>Où recevoir les <em>messages</em>&#8239;?</h1>
-          <p class="lead">Quand un client remplit le formulaire de votre site, son message arrive à cette adresse.</p>
+          <p class="lead">Cette adresse s'affiche sur votre site, dans la partie «&nbsp;Nous écrire&nbsp;»&#8239;: vos clients vous écrivent directement.</p>
           <label class="f">Votre adresse e-mail<input type="email" id="af-contact" maxlength="254" autocomplete="email" inputmode="email" placeholder="Ex. : contact@moncommerce.fr"></label>
-          <span class="hint">Elle n'est pas affichée sur le site.</span>
+          <span class="hint">Elle est visible par tous les visiteurs du site&#8239;: donnez une adresse que vous voulez rendre publique.</span>
         </div>
         <!-- Fin de l'affinage (demande de Steve, 12 Nov. 2026) : je paie, je retouche sur le site, ou je pose une question -->
         <div class="aq" tabindex="-1" data-aq="fin" hidden>
@@ -1068,6 +1068,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const galB=c=>`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[1,2,3].map(()=>`<div class="${c}" style="aspect-ratio:4/3;border-radius:8px;background:rgba(127,127,127,.16);display:grid;place-items:center;font-size:.8em;opacity:.8">Votre photo</div>`).join("")}</div>`;
     const gal=galB("hood-ph");
     const rows=a=>a.map(([x,y])=>`<div style="display:flex;justify-content:space-between;gap:1em;padding:.5em 0;border-bottom:1px dotted currentColor">${esc(x)}<span style="opacity:.7">${esc(y)}</span></div>`).join("");
+    /* Seulement l'adresse donnée pour être affichée (question « Où recevoir les messages ? »), jamais celle du compte. */
+    const mailContact=()=>{const e=txt("af-contact");return (COMPTE.emailValide||(x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)))(e)?e.trim():""};
     const btn=t=>`<span style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700">${esc(t)}</span>`;
     const S={
       zone:["Zone d'intervention",zoneLib()?chip(zoneLib())+liste(txt("af-communes")).map(chip).join(""):chip(ville)+chip("Et alentours")],
@@ -1083,7 +1085,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       insta:["Sur Instagram",(ig?`<p style="margin:0 0 12px"><a href="https://www.instagram.com/${esc(ig)}/" style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700;color:inherit;text-decoration:none">Suivez-nous : @${esc(ig)}</a></p>`:`<p style="margin:0 0 12px"><a href="#" style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700;color:inherit;text-decoration:none">Instagram</a></p>`)+galB("")+`<p data-hood-a-completer="la connexion de votre Instagram" style="opacity:.7;font-size:.9em;margin-top:10px">Vos dernières publications s'afficheront ici une fois votre compte Instagram relié (après le paiement).</p>`],
       rdv:["Prendre rendez-vous",`<a href="#" style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700;color:inherit;text-decoration:none">Prendre rendez-vous</a>`],
       resa:["Réserver ou commander",`<a href="#" style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700;color:inherit;text-decoration:none">Réserver</a>`],
-      contact:[f===FAM.batiment?"Demander un devis":"Nous écrire",`<div style="display:grid;gap:8px;max-width:520px">${["Votre nom","Votre e-mail"].map(p=>`<div style="border:1px solid currentColor;opacity:.5;border-radius:6px;padding:.7em">${p}</div>`).join("")}<div style="border:1px solid currentColor;opacity:.5;border-radius:6px;padding:.7em;min-height:5em">Votre message</div><div>${btn("Envoyer")}</div></div>`]
+      /* HOO-251 (décision de Steve du 8 déc. 2026, HOO-236) : un site livré est statique, un faux bouton « Envoyer » perdrait les messages.
+         Tant qu'un vrai formulaire n'est pas prouvé en marche (HOO-252), la partie affiche un simple lien e-mail vers l'adresse du client. */
+      contact:[f===FAM.batiment?"Demander un devis":"Nous écrire",mailContact()?`<p style="margin:0 0 12px">Écrivez-nous à cette adresse :</p><p style="margin:0"><a href="mailto:${esc(mailContact())}" style="display:inline-block;padding:.7em 1.2em;border:1.5px solid currentColor;border-radius:8px;font-weight:700;color:inherit;text-decoration:none;word-break:break-all">${esc(mailContact())}</a></p>`:phAC("Votre adresse e-mail, pour que vos clients vous écrivent","votre adresse e-mail de contact")]
     };
     let anchor=null;
     if(isEquipe(tplKey())){const note=[...doc.querySelectorAll(".note")].find(n=>/Exemples/.test(n.textContent));anchor=note?note.closest("section,.tuile,.cols>div,.bande"):null;if(anchor&&anchor.parentElement&&anchor.parentElement.classList.contains("cols"))anchor=anchor.parentElement}
@@ -1244,12 +1248,12 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       case "rdv":if(urlOk(rdv)){let host="";try{host=new URL(rdv).hostname.replace(/^www\./,"")}catch(e){}return {href:rdv,desc:"ouvre votre page de réservation ("+host+")"}}
         if(telH)return {href:telH,desc:"appelle le "+tel+" (pas de lien de réservation donné)",doux:1};
         /* HOO-253 : #hood-contact seulement si la partie existe dans le site ; sinon le bouton est signalé (question 4) et bloqué à la livraison */
-        return contact?{href:"#hood-contact",desc:"ouvre votre formulaire de contact (pas de lien de réservation ni de numéro donné)",doux:1}:{href:"#",desc:"mènera à votre page de réservation ou à votre numéro : donnez l'un des deux (étape 2 ou finalisation)",manque:1};
+        return contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact (pas de lien de réservation ni de numéro donné)",doux:1}:{href:"#",desc:"mènera à votre page de réservation ou à votre numéro : donnez l'un des deux (étape 2 ou finalisation)",manque:1};
       case "avis":return fiche?{href:fiche,desc:"ouvre vos avis sur votre fiche Google"}:{href:"#",desc:"ouvrira vos avis Google : donnez le lien de votre fiche Google (question « Vos horaires » ou étape 2)",manque:1};
       case "insta":return ig?{href:"https://www.instagram.com/"+ig+"/",desc:"ouvre votre compte Instagram @"+ig}:{href:"#",desc:"ouvrira votre compte Instagram : donnez-le ci-dessous",manque:1};
       case "facebook":return /facebook\.com/i.test(txt("lien"))?{href:txt("lien"),desc:"ouvre votre page Facebook"}:{href:"#",desc:"ouvrira votre page Facebook : collez son lien à l'étape 2",manque:1};
-      case "voir":{const c=doc&&doc.getElementById("carte");return c?{href:"#carte",desc:"descend jusqu'à la partie « "+norm1((c.querySelector("h2,h3")||c).textContent).slice(0,40)+" » de votre site"}:(contact?{href:"#hood-contact",desc:"ouvre votre formulaire de contact"}:telH?{href:telH,desc:"appelle le "+tel}:null)}
-      case "contact":return contact?{href:"#hood-contact",desc:"ouvre votre formulaire de contact"}:telH?{href:telH,desc:"appelle le "+tel}:{href:"#",desc:"ouvrira votre formulaire de contact (cochez « Formulaire de contact » à l'étape 5) ou appellera votre numéro (étape 2)",manque:1};
+      case "voir":{const c=doc&&doc.getElementById("carte");return c?{href:"#carte",desc:"descend jusqu'à la partie « "+norm1((c.querySelector("h2,h3")||c).textContent).slice(0,40)+" » de votre site"}:(contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact"}:telH?{href:telH,desc:"appelle le "+tel}:null)}
+      case "contact":return contact?{href:"#hood-contact",desc:"descend jusqu'à votre adresse e-mail de contact"}:telH?{href:telH,desc:"appelle le "+tel}:{href:"#",desc:"mènera à votre adresse e-mail de contact (cochez « Formulaire de contact » à l'étape 5) ou appellera votre numéro (étape 2)",manque:1};
     }
     return null}
   function boutonsDuSite(doc){
@@ -2073,7 +2077,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(afList().includes("zone"))L.push("Zone : "+lab("zone")+(txt("af-communes")?" ("+txt("af-communes")+")":""));
     if(afList().includes("marques")&&txt("af-marques"))L.push("Marques : "+txt("af-marques"));
     if(afList().includes("histoire"))L.push("Histoire : "+($("af-pas-histoire").checked?"pas de partie histoire":$("af-say").textContent));
-    if(afList().includes("contact")&&txt("af-contact"))L.push("Messages du formulaire à : "+txt("af-contact"));
+    if(afList().includes("contact")&&txt("af-contact"))L.push("Adresse e-mail affichée sur le site : "+txt("af-contact"));
     if(txt("af-tit-nom"))L.push("Titulaire du nom de domaine : "+txt("af-tit-nom")+", SIREN "+fmtSiren(txt("af-tit-siren"))+", "+txt("af-tit-adresse")+" ; gérant : "+txt("af-tit-gerant")+", "+txt("af-tit-tel")+", "+txt("af-tit-email"));
     if(afList().includes("prix")&&afVal("prix")==="photo"&&upListe("tarifs").length)L.push(`Tarifs : ${upListe("tarifs").length} fichier(s) reçu(s)`);
     rtListe().forEach(r=>L.push("Retouche ("+(RT_LAB[r.k.split(":")[0]]||r.k)+") : "+(r.photo?"photo changée":"« "+r.avant.slice(0,60)+" » → « "+r.apres+" »")));

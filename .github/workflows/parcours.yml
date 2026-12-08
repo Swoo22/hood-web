@@ -34,3 +34,5 @@ jobs:
           python tests/livraison_comme_apercu.py
           # HOO-164 : le contrôle « Avant la mise en ligne » refuse un site avec du contenu d'exemple
           python tests/controle_livraison.py
+          # HOO-251 : la partie « Nous écrire » est un lien e-mail, jamais un faux formulaire « Envoyer »
+          python tests/contact_lien_email.py
