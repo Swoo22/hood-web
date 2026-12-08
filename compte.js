@@ -52,7 +52,7 @@ window.HOOD_COMPTE = { url: "https://zkufkvquoityqhucgshb.supabase.co", cle: "sb
   const lire = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const ecrire = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} };
   const norm = e => String(e || "").trim().toLowerCase();
-  C.emailValide = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || "").trim());
+  C.emailValide = e => /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}$/.test(String(e || "").trim()); /* HOO-249 : plus de virgule ni de signe en fin d'adresse */
   /* 19 Nov. 2026 (diagnostic d'Aymeric : Plombier devenait Nettoyage) : chaque visite a SON projet.
      Le jeton de la visite reste en mémoire, dans cet onglet seulement (jetonVisite) : il sert à
      enregistrer, envoyer les photos et payer. Le jeton gardé dans le navigateur (localStorage) ne sert
