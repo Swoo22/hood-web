@@ -619,6 +619,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
                 <button type="button" class="linkbtn" id="tit-manuel">Mon entreprise n'apparaît pas : je la saisis</button>
               </div>
               <div class="tit-man" id="tit-man" hidden>
+                <p class="hint" id="tit-masque" role="status" hidden><b>Cette entreprise a demandé que son nom n'apparaisse pas dans l'annuaire public.</b> Tapez son nom (pour une entreprise individuelle : votre prénom et votre nom) et l'adresse du siège, comme sur votre avis de situation Sirene.</p>
                 <label class="f">Nom de l'entreprise <small>comme sur l'avis de situation Sirene ou le Kbis</small><input type="text" id="af-tit-nom" maxlength="120" autocomplete="organization"></label>
                 <label class="f">Numéro SIREN <small>9 chiffres</small><input type="text" id="af-tit-siren" inputmode="numeric" maxlength="20" aria-describedby="tit-siren-msg"><span class="hint" id="tit-siren-msg" aria-live="polite" style="color:var(--danger)"></span></label>
                 <label class="f">Adresse du siège<input type="text" id="af-tit-adresse" maxlength="200" autocomplete="street-address"></label>
@@ -1823,8 +1824,14 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const fmtSiren=v=>String(v||"").replace(/\D/g,"").replace(/^(\d{3})(\d{3})(\d{3})$/,"$1 $2 $3");
   let titTimer=0,titSeq=0;
   const telOk=v=>/^(\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/.test(String(v||"").trim());
+  /* HOO-250 : l'annuaire remplace le nom et l'adresse des entreprises « non diffusibles » par « [NON-DIFFUSIBLE] ».
+     Ce texte, ou un nom sans aucune lettre (un SIREN), ne peut pas être le titulaire : le client tape lui-même. */
+  function MASQUE(v){return /diffusible/i.test(String(v||""))}
+  function titNomOk(n){return !!n&&/\p{L}/u.test(n)&&!MASQUE(n)}
   function titAfficher(){
-    const ok=txt("af-tit-nom")&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse");
+    if(txt("af-tit-source")==="annuaire"&&(MASQUE(txt("af-tit-nom"))||MASQUE(txt("af-tit-adresse")))){
+      ["af-tit-nom","af-tit-adresse"].forEach(i=>{if(MASQUE(txt(i)))$(i).value=""});$("af-tit-source").value="manuel";$("tit-masque").hidden=false}
+    const ok=titNomOk(txt("af-tit-nom"))&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse")&&!MASQUE(txt("af-tit-adresse"));
     $("tit-contact").hidden=!(ok||txt("af-tit-source")==="manuel");
     if(!txt("af-tit-email"))$("af-tit-email").value=txt("af-contact")||txt("email");
     const auto=txt("af-tit-source")==="annuaire";
@@ -1837,27 +1844,36 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     payPret();
   }
   function titChoisir(e){
+    if(e.masque){$("af-tit-nom").value="";$("af-tit-siren").value=e.siren;$("af-tit-adresse").value=MASQUE(e.adresse)?"":e.adresse;
+      $("af-tit-source").value="manuel";$("af-tit-atteste").checked=false;$("tit-masque").hidden=false;
+      if(e.gerant&&!txt("af-tit-gerant"))$("af-tit-gerant").value=e.gerant;
+      modifie=true;sauver();titAfficher();$("err").textContent="";$("af-tit-nom").focus();return}
+    $("tit-masque").hidden=true;
     $("af-tit-nom").value=e.nom;$("af-tit-siren").value=e.siren;$("af-tit-adresse").value=e.adresse;$("af-tit-source").value="annuaire";$("af-tit-atteste").checked=false;
     if(e.gerant&&!txt("af-tit-gerant"))$("af-tit-gerant").value=e.gerant;
     modifie=true;sauver();titAfficher();$("err").textContent="";
   }
-  async function titChercher(){
+  async function titChercher(nouvelEssai){
     const q=txt("tit-q"),id=++titSeq,box=$("tit-res");
     if(q.replace(/\s/g,"").length<3){box.innerHTML="";$("tit-msg").textContent="";return}
     $("tit-msg").textContent="Recherche…";
-    let res=null;
+    let res=null,trop=false;
     try{const r=await fetch("https://recherche-entreprises.api.gouv.fr/search?per_page=5&etat_administratif=A&q="+encodeURIComponent(q.replace(/(\d)\s+(?=\d)/g,"$1")));
+      trop=r.status===429;
       if(r.ok){const j=await r.json();res=(j.results||[]).map(x=>({nom:String(x.nom_complet||x.nom_raison_sociale||"").slice(0,120),siren:String(x.siren||""),
         adresse:String((x.siege&&x.siege.adresse)||"").slice(0,200),
         gerant:(()=>{const d=(x.dirigeants||[]).find(y=>y&&y.type_dirigeant!=="personne morale"&&(y.prenoms||y.nom));if(!d)return "";
-          const cap=t=>String(t||"").toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());return (cap(String(d.prenoms||"").split(" ")[0])+" "+cap(d.nom)).trim().slice(0,100)})()})).filter(x=>x.nom&&sirenOk(x.siren))}}catch(e){}
+          const cap=t=>String(t||"").toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());return (cap(String(d.prenoms||"").split(" ")[0])+" "+cap(d.nom)).trim().slice(0,100)})()})).map(x=>(x.masque=MASQUE(x.nom)||MASQUE(x.adresse)||!titNomOk(x.nom),x)).filter(x=>sirenOk(x.siren))}}catch(e){}
     if(id!==titSeq)return;
     box.innerHTML="";
-    if(res===null){$("tit-msg").textContent="L'annuaire des entreprises ne répond pas : saisissez votre entreprise à la main.";return}
+    /* HOO-250 : l'annuaire limite le nombre de recherches (réponse 429) : un seul nouvel essai, 5 secondes plus tard. */
+    if(res===null&&trop&&nouvelEssai!==true){$("tit-msg").textContent="L'annuaire des entreprises reçoit trop de recherches : nouvel essai dans quelques secondes…";
+      clearTimeout(titTimer);titTimer=setTimeout(()=>{if(id===titSeq)titChercher(true)},5000);return}
+    if(res===null){$("tit-msg").textContent=trop?"L'annuaire des entreprises reçoit trop de recherches : réessayez dans une minute, ou saisissez votre entreprise à la main.":"L'annuaire des entreprises ne répond pas : saisissez votre entreprise à la main.";return}
     if(!res.length){$("tit-msg").textContent="Aucune entreprise trouvée. Essayez avec le numéro SIREN, ou saisissez-la à la main.";return}
     $("tit-msg").textContent="Choisissez votre entreprise :";
-    res.forEach(e=>{const b=document.createElement("button");b.type="button";const n=document.createElement("b");n.textContent=e.nom;
-      const sm=document.createElement("small");sm.textContent="SIREN "+fmtSiren(e.siren)+" · "+e.adresse;b.append(n,sm);
+    res.forEach(e=>{const b=document.createElement("button");b.type="button";const n=document.createElement("b");n.textContent=e.masque?"Entreprise non diffusible (nom masqué dans l'annuaire)":e.nom;
+      const sm=document.createElement("small");sm.textContent="SIREN "+fmtSiren(e.siren)+(e.adresse&&!MASQUE(e.adresse)?" · "+e.adresse:"");b.append(n,sm);
       b.addEventListener("click",()=>titChoisir(e));box.append(b)});
   }
   $("tit-q").addEventListener("input",()=>{clearTimeout(titTimer);titTimer=setTimeout(titChercher,500)});
@@ -1874,9 +1890,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     $("tit-siren-msg").textContent=m;$("tit-siren-msg").style.color=info?"var(--muted)":"var(--danger)";$("af-tit-siren").classList.toggle("bad",!!m&&!info)}
   $("af-tit-siren").addEventListener("input",()=>sirenMsg(false));$("af-tit-siren").addEventListener("change",()=>sirenMsg(true));
   function titInit(){titAfficher();if(!(txt("af-tit-nom")&&txt("af-tit-source"))&&!txt("tit-q")){$("tit-q").value=[txt("nom"),txt("ville")].filter(Boolean).join(" ");titChercher()}}
-  function titValide(){return !!(txt("af-tit-nom")&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse")&&txt("af-tit-gerant")&&telOk(txt("af-tit-tel"))&&C_EMAIL(txt("af-tit-email"))&&$("af-tit-atteste").checked)}
+  function titValide(){return !!(titNomOk(txt("af-tit-nom"))&&!MASQUE(txt("af-tit-adresse"))&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse")&&txt("af-tit-gerant")&&telOk(txt("af-tit-tel"))&&C_EMAIL(txt("af-tit-email"))&&$("af-tit-atteste").checked)}
   const C_EMAIL=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||"").trim());
   function titManque(){if(!(txt("af-tit-nom")&&txt("af-tit-adresse")))return ["Indiquez l'entreprise titulaire du nom de domaine.",$("tit-man").hidden?$("tit-q"):$("af-tit-nom")];
+    if(!titNomOk(txt("af-tit-nom"))){$("af-tit-source").value="manuel";titAfficher();return ["Tapez le nom de l'entreprise, avec des lettres (pour une entreprise individuelle : votre prénom et votre nom).",$("af-tit-nom")]}
+    if(MASQUE(txt("af-tit-adresse"))){$("af-tit-source").value="manuel";titAfficher();return ["Tapez l'adresse du siège de l'entreprise.",$("af-tit-adresse")]}
     if(!sirenOk(txt("af-tit-siren")))return ["Ce numéro SIREN n'est pas valide : vérifiez les 9 chiffres.",$("af-tit-siren")];
     if(!txt("af-tit-gerant"))return ["Indiquez le prénom et le nom du gérant ou de la gérante.",$("af-tit-gerant")];
     if(!telOk(txt("af-tit-tel")))return ["Indiquez un numéro de téléphone français (10 chiffres).",$("af-tit-tel")];
@@ -2055,6 +2073,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         domaine_pris:"Cette adresse vient d'être prise par quelqu'un d'autre : choisissez-en une autre.",
         cgv:"Cochez la case d'acceptation des CGV pour continuer.",
         email:"Votre adresse e-mail n'est pas valide : corrigez-la à l'étape « Votre entreprise », puis cliquez de nouveau sur Payer.",
+        titulaire_nom:"Tapez vous-même le nom et l'adresse du siège de l'entreprise titulaire (pour une entreprise individuelle : votre prénom et votre nom), puis cliquez de nouveau sur Payer.",
         titulaire_prestataire:"Le nom de domaine doit être au nom de votre entreprise : HOOD et GreenRock, le prestataire, ne peuvent pas en être titulaires. Choisissez votre entreprise dans « Le titulaire ».",
         sans_projet:"Nous n'avons pas pu enregistrer votre site avec cette adresse e-mail : plus de 10 sites commencés en 24 heures avec la même adresse (protection contre les robots), ou coupure de réseau. Écrivez-nous à contact@hood-web.com, on finalise avec vous.",stripe:"Le service de paiement ne répond pas. Réessayez dans un instant."};
       modifie=true;Promise.race([enregistrerMaintenant(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})
