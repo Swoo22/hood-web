@@ -737,7 +737,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   /* Contrôle de Justine (17 Nov. 2026) : tant que le paiement réel n'est pas branché (clé Stripe réelle dans
      paiement-creer, feu vert de Steve, Backlog N° 149), la page de paiement dit à tous qu'il s'agit d'un essai.
      À passer à true dans la même modification que le branchement du paiement réel. */
-  const PAIEMENT_REEL=false;
+  const PAIEMENT_REEL=true;
   /* HOO-147 : version des CGV acceptées, envoyée au serveur qui refuse le paiement sans elle (même valeur que paiement-creer). */
   const CGV_VERSION="v2-2026-11-28";
   const ESSAI=(()=>{const q=/[?&]essai=1\b/.test(location.search);try{if(q)sessionStorage.setItem("hood_essai","1");return q||sessionStorage.getItem("hood_essai")==="1"}catch(e){return q}})();
