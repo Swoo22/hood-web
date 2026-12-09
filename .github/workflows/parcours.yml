@@ -38,3 +38,5 @@ jobs:
           python tests/controle_livraison.py
           # HOO-251 : la partie « Nous écrire » est un lien e-mail, jamais un faux formulaire « Envoyer »
           python tests/contact_lien_email.py
+          # HOO-254 : chaque facture de l'espace client dans sa monnaie, jamais « € » derrière une autre monnaie
+          python tests/espace_monnaie.py
