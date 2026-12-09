@@ -1286,13 +1286,16 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(h==="write"||h==="google"){
       const L=h==="write"?heuresLignes():[["Nos horaires","comme sur notre fiche Google"]];
       const rows=L.map(([j,t])=>`<tr${t==="Fermé"?' class="off"':""}><td>${esc(j)}</td><td>${esc(t)}</td></tr>`).join("");
-      const hd=[...doc.querySelectorAll("h2,h3,h4,.lbl,dt,strong")].find(x=>/^\s*(nos\s+)?horaires/i.test(x.textContent)&&x.textContent.trim().length<40&&!x.closest("nav"));
-      const tb=hd&&hd.parentElement.querySelector("table");
-      if(tb){tb.innerHTML=rows;(tb.closest("section")||tb.parentElement).setAttribute("data-hood","horaires")}
-      else if(hd&&hd.nextElementSibling){hd.nextElementSibling.innerHTML=L.map(([j,t])=>esc(j)+" : "+esc(t)).join("<br>");(hd.closest("section")||hd.parentElement).setAttribute("data-hood","horaires")}
-      else ajoutSection(doc,"horaires","Horaires",`<table style="border-collapse:collapse">${rows.replace(/<td>/g,'<td style="padding:.35em 1.4em .35em 0">')}</table>`);
+      /* Tous les blocs « Horaires » du modèle, pas seulement le premier : sinon le tableau du bas garde ses cases « à compléter » (ex. : bandeau + tableau du salon coloriste). */
+      const hds=[...doc.querySelectorAll("h2,h3,h4,.lbl,dt,strong")].filter(x=>/^\s*(nos\s+)?horaires/i.test(x.textContent)&&x.textContent.trim().length<40&&!x.closest("nav"));
+      let fait=0;
+      hds.forEach(hd=>{
+        const tb=hd.parentElement.querySelector("table");
+        if(tb){tb.innerHTML=rows;(tb.closest("section")||tb.parentElement).setAttribute("data-hood","horaires");fait++}
+        else if(hd.nextElementSibling){hd.nextElementSibling.innerHTML=L.map(([j,t])=>esc(j)+" : "+esc(t)).join("<br>");(hd.closest("section")||hd.parentElement).setAttribute("data-hood","horaires");fait++}});
+      if(!fait)ajoutSection(doc,"horaires","Horaires",`<table style="border-collapse:collapse">${rows.replace(/<td>/g,'<td style="padding:.35em 1.4em .35em 0">')}</table>`);
       /* Contrôle de Justine (17 Nov. 2026) : horaires donnés, plus aucune case « vos horaires » ailleurs (ex. : bloc « Aujourd'hui ») */
-      doc.querySelectorAll('[data-hood-a-completer="vos horaires"]').forEach(x=>x.replaceWith(doc.createTextNode(h==="write"?"voir nos horaires":"comme sur Google")))}
+      doc.querySelectorAll('[data-hood-a-completer="vos horaires"]').forEach(x=>x.replaceWith(doc.createTextNode("voir nos horaires")))}
   }
 
   /* ---- Retouches directement sur le site (comme le prototype) ----
