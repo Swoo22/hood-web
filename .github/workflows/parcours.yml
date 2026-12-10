@@ -38,3 +38,5 @@ jobs:
           python tests/controle_livraison.py
           # HOO-251 : la partie « Nous écrire » est un lien e-mail, jamais un faux formulaire « Envoyer »
           python tests/contact_lien_email.py
+          # HOO-257 : construire et contrôler le site d'un client sans personne devant l'écran (outils/construire_site.py)
+          python tests/construire_site.py
