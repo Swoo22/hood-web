@@ -148,14 +148,23 @@ async def societe(nav):
         b.querySelectorAll('script,style').forEach(x => x.remove());
         return { cases: d.querySelectorAll('[data-hood-a-completer]').length, texte: b.textContent.replace(/\\s+/g, ' ') }; }""")
     verifier(fin["cases"] == 0 and "Vos horaires" not in fin["texte"], f"le site montré avant de payer a encore {fin['cases']} case(s) à compléter")
-    serre = lambda x: "".join(x.split())
-    verifier(serre(SARL) in serre(fin["texte"]), "les mentions légales validées ne sont pas sur le site montré")
+    serre = lambda x: "".join(x.replace(".", "").split())
     cadre = p.frame_locator("#frame")
-    for nom, cle in (("Mentions légales", "#mentions"), ("Confidentialité", "#confidentialite")):
+    for nom, attendus in (("Mentions légales", SARL.replace("Contact : ", "Contact ").replace("publication : ", "publication ").replace("Hébergeur : ", "Hébergeur ").split(". ")),
+                          ("Confidentialité", ["FLEURS MARTIN, SARL", "Contact : jeanne@fleurs-martin.fr", "CNIL"])):
         await cadre.locator("footer a", has_text=nom).first.click()
-        verifier(await cadre.locator(cle).is_visible(), f"aperçu final : « {nom} » n'ouvre rien")
-        await cadre.locator(cle + " .hood-lg-x").click()
-        verifier(not await cadre.locator(cle).is_visible(), f"aperçu final : « {nom} » ne se referme pas")
+        await p.wait_for_function("document.getElementById('frame').dataset.fini==='page'")
+        try:
+            await cadre.locator("h1", has_text=nom).wait_for(timeout=5000)
+            t = serre(await cadre.locator("main").inner_text())
+            manque = [x for x in attendus if serre(x) not in t]
+            verifier(not manque, f"aperçu final : page « {nom} » incomplète : {manque}")
+        except Exception:
+            verifier(False, f"aperçu final : « {nom} » n'ouvre rien")
+        await cadre.locator("a.retour").click()
+        await p.wait_for_function("document.getElementById('frame').dataset.fini==='1'")
+        await cadre.locator("footer a", has_text="Confidentialité").first.wait_for(timeout=15000)
+    verifier("nsplash" not in fin["texte"], "les crédits photos sont encore sur le site")
     # sans la case « mettez-le en ligne », puis sans les CGV
     await p.click("#pay", force=True)
     verifier("mettez-le en ligne" in (await p.text_content("#pay-err")), "on peut payer sans demander la mise en ligne")
