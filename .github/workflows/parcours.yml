@@ -38,6 +38,8 @@ jobs:
           python tests/livraison_comme_apercu.py
           # HOO-170 : les services écrits par le client restent sur le site livré, même sans prix (206 modèles)
           python tests/services_gardes.py
+          # HOO-170 (Steve, 16 déc. 2026) : jamais l'information d'un client sur le site d'un autre (206 sites à la suite)
+          python tests/cloisonnement.py
           # HOO-164 : le contrôle « Avant la mise en ligne » refuse un site avec du contenu d'exemple
           python tests/controle_livraison.py
           # HOO-251 : la partie « Nous écrire » est un lien e-mail, jamais un faux formulaire « Envoyer »
@@ -54,3 +56,9 @@ jobs:
           python tests/textes_propres.py
           # HOO-250 : titulaire du nom de domaine (annuaire des entreprises)
           python tests/titulaire_annuaire.py
+          # HOO-273 : modifier un site en ligne (construction par le serveur, éditeur du client, équipe)
+          python tests/modifier_site.py
+          # HOO-273 et HOO-275 : l'espace client (historique, retour en arrière, « Faites-le pour moi »)
+          python tests/espace_modifications.py
+          # HOO-273 : bloc et page en plus sur tous les modèles (menu, lisibilité, téléphone)
+          python tests/pages_en_plus.py
