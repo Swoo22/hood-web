@@ -992,7 +992,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const court=(el,sauf)=>{const c=el.cloneNode(true);if(sauf){const s=[...c.querySelectorAll("*")].find(x=>x.isEqualNode(sauf));if(s)s.remove()}return c.textContent.replace(/\s+/g," ").trim().length<=28};
     const lienVivant=(el,sauf)=>[...el.querySelectorAll("a[href],button")].some(x=>!sauf.contains(x)&&!(x.tagName==="A"&&(x.getAttribute("href")||"#")==="#"));
     const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4)c=c.parentElement;return c};
-    d.querySelectorAll("[data-hood-a-completer]").forEach(x=>{if(x.isConnected&&x.getAttribute("data-hood-a-completer")!=="mentions légales")monter(x).remove()});
+    d.querySelectorAll("[data-hood-a-completer]").forEach(x=>{if(x.isConnected&&!["mentions légales","votre n° ADELI ou RPPS"].includes(x.getAttribute("data-hood-a-completer")))monter(x).remove()});
     d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]").forEach(a=>{const h=a.getAttribute("href");if(a.isConnected&&(!h||h==="#")&&!/\blogo\b/.test(a.className))a.remove()});
     d.querySelectorAll("table").forEach(t=>{if(t.isConnected&&!t.querySelector("td,th"))t.remove()});
     /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui */
@@ -1492,8 +1492,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
      doc.querySelectorAll(".tags").forEach(g=>{if(!g.querySelector(".tag")&&!g.textContent.trim())g.remove()})}
     const an=/^(1[89]\d{2}|20\d{2})$/.test(txt("annee"))&&+txt("annee")<=new Date().getFullYear()?txt("annee"):"";
     /* Témoignages de l'exemple : remplacés en entier */
+    /* HOO-259 : le rappel des métiers du soin (« … ne remplace pas un avis ni un traitement médical ») n'est pas un témoignage : il reste. */
     doc.querySelectorAll("blockquote").forEach(b=>{if(b.closest("[data-hood]"))return;const t=b.textContent.trim();
-      if(/^«|avis|google/i.test(t)){b.textContent="";b.append(caseACompleter(doc,"vos avis clients","Vos vrais avis clients s'afficheront ici."))}});
+      if(/^«|avis|google/i.test(t)&&!RAPPEL_SANTE.test(t)){b.textContent="";b.append(caseACompleter(doc,"vos avis clients","Vos vrais avis clients s'afficheront ici."))}});
     /* Zone d'intervention de l'exemple (ex. : « Lyon, Villeurbanne et Ouest lyonnais ») : celle du client, ou à compléter */
     /* Second contrôle de Justine (17 Nov. 2026) : ce que le client a tapé (nom, ville, adresse, téléphone, services, métier)
        est mis à l'abri avant le nettoyage, puis remis tel quel : « 38200 Vienne », « Café de la Gare Saint-Jean » restent intacts.
@@ -1546,7 +1547,12 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const TEMOINS=[[/Vos vrais avis clients s'afficheront ici\.?/g,"vos avis clients"],[/Vos avis Google/g,"vos avis Google"],[/Vos horaires/gi,"vos horaires"],
     [/Votre (?:numéro|téléphone)/gi,"votre téléphone"],[/Votre adresse/gi,"votre adresse"],[/Votre e-mail/gi,"votre e-mail"],[/votre année/gi,"votre année"],
     [/À confirmer(?: avec vous)?/g,"vos engagements et offres"],[/Votre zone d'intervention/gi,"votre zone d'intervention"],[/Votre accès/gi,"votre accès"],
-    [/Vos disponibilités/gi,"vos disponibilités"],[/Votre prix/gi,"vos prix"]];
+    [/Vos disponibilités/gi,"vos disponibilités"],[/Votre prix/gi,"vos prix"],
+    /* HOO-259 : pastilles des modèles du soin (V53, V54, V56 à V60). Le numéro professionnel n'est jamais retiré
+       par « Retirer ce qui manque encore » (voir retirerManques) : il faut le donner ou l'enlever à la main. */
+    [/N°\s?(?:ADELI|RPPS)(?:\s+ou\s+RPPS)?\s?:\s?à compléter/g,"votre n° ADELI ou RPPS"],[/Formation\s?:\s?à compléter/g,"votre formation"],
+    [/[^\s:·][^:·\n]{0,40}?\s?:\s?à compléter/g,"une information à compléter"]];
+  const RAPPEL_SANTE=/ne remplacen?t? pas un avis|avis (?:ni un traitement )?médical/i;
   function marquerTemoins(doc){
     const w=doc.createTreeWalker(doc.body,4);const ns=[];let n;
     while((n=w.nextNode())){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TITLE)$/.test(p.tagName)||p.closest("[data-hood-a-completer]"))continue;ns.push(n)}

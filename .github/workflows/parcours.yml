@@ -28,6 +28,8 @@ jobs:
           python tests/logo_modeles.py
           # HOO-253 : livraison sans lien vers une partie absente, sans mention de maquette, rubriques vides retirées
           python tests/livraison_sans_manques.py
+          # HOO-259 : modèles du soin : le rappel médical reste, formation et n° ADELI/RPPS bloquent la mise en ligne
+          python tests/rappel_sante.py
           # Horaires « Comme sur ma fiche Google » : tous les blocs Horaires remplis, jamais « comme sur Google » jour par jour
           python tests/horaires_google.py
           python tests/parcours_metiers.py
