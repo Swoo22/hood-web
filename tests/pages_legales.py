@@ -74,7 +74,7 @@ async def main():
             v = await visiteur.new_page()
             await v.goto("https://client.test/")
             pied = " ".join((await v.locator("footer").first.inner_text()).split())
-            if "Unsplash" in pied or "SIREN" in pied or "Maquette" in pied or "Photo" in pied:
+            if "Unsplash" in pied or "SIREN" in pied or "Maquette" in pied or re.search(r"Photos|Crédit", pied):
                 pb.append(f"[{modele}] bas de page chargé : {pied[-200:]}")
             if cap:
                 await v.locator("footer").first.scroll_into_view_if_needed()
