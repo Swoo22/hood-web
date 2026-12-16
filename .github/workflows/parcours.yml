@@ -48,5 +48,7 @@ jobs:
           python tests/avant_paiement.py
           # HOO-269 : sur le site en ligne, « Mentions légales » et « Confidentialité » s'ouvrent et sont complètes
           python tests/pages_legales.py
+          # HOO-266 : vrais horaires partout et aucune phrase du modèle coupée, sur les 206 modèles
+          python tests/textes_propres.py
           # HOO-250 : titulaire du nom de domaine (annuaire des entreprises)
           python tests/titulaire_annuaire.py
