@@ -2456,13 +2456,16 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     }).catch(()=>{compteDemande=false});
   }
   /* HOO-190 : remplissage du formulaire, commun à la reprise par le compte et au rechargement de l'onglet. */
+  const departChamps=new Map();/* HOO-170 : valeur de départ de chaque champ, pour qu'un second dossier ouvert dans la même page ne garde rien du premier */
   function remplir(c){
     const m=Object.keys(c).find(id=>/^m-/.test(id));
+    if(departChamps.size&&!(m&&$(m)))form.querySelectorAll('input[name="metier"]:checked').forEach(x=>{x.checked=false});/* second dossier sans métier connu : surtout pas celui du premier */
     if(m&&$(m)){$(m).checked=true;$(m).dispatchEvent(new Event("change",{bubbles:true}))}
     buildFamilySteps();
     form.querySelectorAll("input,textarea,select").forEach(el=>{
       if(!el.id||el.type==="file"||["q","email","recap"].includes(el.id))return;
-      if(el.type==="radio"||el.type==="checkbox"){if(el.name!=="metier"&&!["af-tit-atteste","af-ligne-ok"].includes(el.id))el.checked=!!c[el.id]}else if(c[el.id]!==undefined)el.value=c[el.id]});
+      if(!departChamps.has(el.id))departChamps.set(el.id,el.value);
+      if(el.type==="radio"||el.type==="checkbox"){if(el.name!=="metier"&&!["af-tit-atteste","af-ligne-ok"].includes(el.id))el.checked=!!c[el.id]}else el.value=c[el.id]!==undefined?c[el.id]:departChamps.get(el.id)});
     /* Le modèle est enregistré par son nom de fichier (ex. : V01A-fleuriste.html), jamais recalculé. */
     if(c._modele){const t=[...form.querySelectorAll('input[name="tpl"]')].find(x=>x.value===c._modele);if(t)t.checked=true}
     secteurDuChoix();
@@ -2530,7 +2533,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const pb=[],norm=t=>t.replace(/\s+/g," ").trim();
     const texteDe=d=>{const b=d.body?d.body.cloneNode(true):d.createElement("body");b.querySelectorAll("script,style,template,noscript").forEach(x=>x.remove());return norm(b.textContent)};
     const d=new DOMParser().parseFromString(html,"text/html"),T=texteDe(d);
-    const client=norm(Object.values(lvChamps||{}).filter(v=>typeof v==="string").join(" · "));
+    const client=norm(Object.values(lvChamps||{}).filter(v=>typeof v==="string").concat(lvChamps?prixLignes().map(x=>x[1]):[]).join(" · "));/* HOO-170 : ses prix aussi tels qu'affichés (« 22 » devient « 22 € »), sinon un prix égal à celui du modèle était refusé */
     const cases=[...new Set([...d.querySelectorAll("[data-hood-a-completer]")].map(x=>x.getAttribute("data-hood-a-completer")))];
     if(cases.length)pb.push("cases « à compléter » encore présentes : "+cases.join(", "));
     const attente=[...new Set(TEMOINS.flatMap(([re])=>(T.match(new RegExp(re.source,re.flags.includes("g")?re.flags:re.flags+"g"))||[])))].filter(m=>!client.includes(m));
