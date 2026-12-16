@@ -29,7 +29,7 @@ ECARTS = [re.compile(x) for x in (
     r"Maquette préparée par HOOD · (?:aperçu de votre futur site|commerce fictif) · ",
     r"\s?· Site de démonstration, non référencé\.",
     r"Mentions légales : maquette de démonstration[^.]*\.",
-    r"Mentions légales : éditeur du site.*?États-Unis\.",
+    r"Mentions légales : éditeur du site.*?États-Unis, \+1 \(650\) 319-8930\.",
 )]
 
 
