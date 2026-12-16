@@ -172,7 +172,7 @@ window.HOOD_COMPTE = { url: "https://zkufkvquoityqhucgshb.supabase.co", cle: "sb
      ou {motif} (plafond_projet, plafond_site, eteint, projet, reseau). Rien n'est lisible depuis le navigateur. */
   const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/pdf": "pdf" };
   C.deposerPhoto = async function (file, sorte) {
-    const sb = await charger(); if (!sb || !EXT[file.type] || !/^(photo|tarifs)$/.test(sorte)) return { motif: "eteint" };
+    const sb = await charger(); if (!sb || !EXT[file.type] || !/^(photo|tarifs|logo)$/.test(sorte)) return { motif: "eteint" };
     const j = jetonVisite;
     if (!projetConnecte && !j) return { motif: "projet" };
     const r = await sb.rpc("hood_depot_photos", { p_jeton: projetConnecte ? null : j, p_projet: projetConnecte || null });

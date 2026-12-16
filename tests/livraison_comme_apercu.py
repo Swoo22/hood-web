@@ -30,6 +30,8 @@ ECARTS = [re.compile(x) for x in (
     r"\s?· Site de démonstration, non référencé\.",
     r"Mentions légales : maquette de démonstration[^.]*\.",
     r"Mentions légales : éditeur du site.*?États-Unis\.",
+    # HOO-269 : crédits des photos du modèle (licence Unsplash) retirés du fichier livré.
+    r"Photos? Unsplash : .*?(?=Site réalisé|$)",
 )]
 
 
