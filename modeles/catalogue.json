@@ -5206,5 +5206,425 @@
    "Réseaux sociaux",
    "Maintenance"
   ]
+ },
+ {
+  "fichier": "V56A-psychologue.html",
+  "verticale": "Psychologue",
+  "nom": "Cabinet Moreau",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Moreau · Psychologue · 44000 Nantes",
+  "commerce": "Cabinet Moreau",
+  "metier": "Psychologue",
+  "lieu": "44000 Nantes",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "44000 Nantes",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F3F1F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A45",
+   "#7A6FB0"
+  ],
+  "exemples": [
+   "Consultation adulte",
+   "Adolescents",
+   "Thérapie de couple",
+   "Consultation en visio"
+  ]
+ },
+ {
+  "fichier": "V56B-psychologue.html",
+  "verticale": "Psychologue",
+  "nom": "Psy Ainay",
+  "style": "Style Impact",
+  "titre": "Psy Ainay · Psychologue · 69002 Lyon",
+  "commerce": "Psy Ainay",
+  "metier": "Psychologue",
+  "lieu": "69002 Lyon",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "69002 Lyon",
+  "logo": "PSY",
+  "couleurs": [
+   "#F3F1F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A45",
+   "#7A6FB0"
+  ],
+  "exemples": [
+   "Consultation adulte",
+   "Adolescents",
+   "Thérapie de couple",
+   "Consultation en visio"
+  ]
+ },
+ {
+  "fichier": "V56C-psychologue.html",
+  "verticale": "Psychologue",
+  "nom": "Cabinet Escale",
+  "style": "Style Moderne",
+  "titre": "Cabinet Escale · Psychologue · 35000 Rennes",
+  "commerce": "Cabinet Escale",
+  "metier": "Psychologue",
+  "lieu": "35000 Rennes",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "35000 Rennes",
+  "logo": "escale",
+  "couleurs": [
+   "#F3F1F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#2E2A45",
+   "#7A6FB0"
+  ],
+  "exemples": [
+   "Consultation adulte",
+   "Adolescents",
+   "Thérapie de couple",
+   "Consultation en visio"
+  ]
+ },
+ {
+  "fichier": "V57A-sophrologue.html",
+  "verticale": "Sophrologue",
+  "nom": "Cabinet Delorme",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Delorme · Sophrologue · 31000 Toulouse",
+  "commerce": "Cabinet Delorme",
+  "metier": "Sophrologue",
+  "lieu": "31000 Toulouse",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "31000 Toulouse",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#EEF4F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3B4D",
+   "#4F8FB0"
+  ],
+  "exemples": [
+   "Séance individuelle",
+   "Gestion du stress",
+   "Préparation à un examen",
+   "Séances en groupe"
+  ]
+ },
+ {
+  "fichier": "V57B-sophrologue.html",
+  "verticale": "Sophrologue",
+  "nom": "Sophro Vieux-Port",
+  "style": "Style Impact",
+  "titre": "Sophro Vieux-Port · Sophrologue · 13002 Marseille",
+  "commerce": "Sophro Vieux-Port",
+  "metier": "Sophrologue",
+  "lieu": "13002 Marseille",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "13002 Marseille",
+  "logo": "SOPHRO",
+  "couleurs": [
+   "#EEF4F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3B4D",
+   "#4F8FB0"
+  ],
+  "exemples": [
+   "Séance individuelle",
+   "Gestion du stress",
+   "Préparation à un examen",
+   "Séances en groupe"
+  ]
+ },
+ {
+  "fichier": "V57C-sophrologue.html",
+  "verticale": "Sophrologue",
+  "nom": "Cabinet Souffle",
+  "style": "Style Moderne",
+  "titre": "Cabinet Souffle · Sophrologue · 67000 Strasbourg",
+  "commerce": "Cabinet Souffle",
+  "metier": "Sophrologue",
+  "lieu": "67000 Strasbourg",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "67000 Strasbourg",
+  "logo": "souffle",
+  "couleurs": [
+   "#EEF4F6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3B4D",
+   "#4F8FB0"
+  ],
+  "exemples": [
+   "Séance individuelle",
+   "Gestion du stress",
+   "Préparation à un examen",
+   "Séances en groupe"
+  ]
+ },
+ {
+  "fichier": "V58A-hypnotherapeute.html",
+  "verticale": "Hypnothérapeute",
+  "nom": "Cabinet Garnier",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Garnier · Hypnothérapeute · 33000 Bordeaux",
+  "commerce": "Cabinet Garnier",
+  "metier": "Hypnothérapeute",
+  "lieu": "33000 Bordeaux",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "33000 Bordeaux",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F5F0F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2236",
+   "#A0587F"
+  ],
+  "exemples": [
+   "Première séance",
+   "Arrêt du tabac",
+   "Gestion du stress",
+   "Confiance en soi"
+  ]
+ },
+ {
+  "fichier": "V58B-hypnotherapeute.html",
+  "verticale": "Hypnothérapeute",
+  "nom": "Hypno Odéon",
+  "style": "Style Impact",
+  "titre": "Hypno Odéon · Hypnothérapeute · 75006 Paris",
+  "commerce": "Hypno Odéon",
+  "metier": "Hypnothérapeute",
+  "lieu": "75006 Paris",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "75006 Paris",
+  "logo": "HYPNO",
+  "couleurs": [
+   "#F5F0F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2236",
+   "#A0587F"
+  ],
+  "exemples": [
+   "Première séance",
+   "Arrêt du tabac",
+   "Gestion du stress",
+   "Confiance en soi"
+  ]
+ },
+ {
+  "fichier": "V58C-hypnotherapeute.html",
+  "verticale": "Hypnothérapeute",
+  "nom": "Cabinet Lueur",
+  "style": "Style Moderne",
+  "titre": "Cabinet Lueur · Hypnothérapeute · 34000 Montpellier",
+  "commerce": "Cabinet Lueur",
+  "metier": "Hypnothérapeute",
+  "lieu": "34000 Montpellier",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "34000 Montpellier",
+  "logo": "lueur",
+  "couleurs": [
+   "#F5F0F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3A2236",
+   "#A0587F"
+  ],
+  "exemples": [
+   "Première séance",
+   "Arrêt du tabac",
+   "Gestion du stress",
+   "Confiance en soi"
+  ]
+ },
+ {
+  "fichier": "V59A-naturopathe.html",
+  "verticale": "Naturopathe",
+  "nom": "Cabinet Perrin",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Perrin · Naturopathe · 21000 Dijon",
+  "commerce": "Cabinet Perrin",
+  "metier": "Naturopathe",
+  "lieu": "21000 Dijon",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "21000 Dijon",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F5F1E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B3F24",
+   "#B5813A"
+  ],
+  "exemples": [
+   "Bilan de vitalité",
+   "Consultation de suivi",
+   "Consultation en visio",
+   "Ateliers"
+  ]
+ },
+ {
+  "fichier": "V59B-naturopathe.html",
+  "verticale": "Naturopathe",
+  "nom": "Naturo Croix-Rousse",
+  "style": "Style Impact",
+  "titre": "Naturo Croix-Rousse · Naturopathe · 69004 Lyon",
+  "commerce": "Naturo Croix-Rousse",
+  "metier": "Naturopathe",
+  "lieu": "69004 Lyon",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "69004 Lyon",
+  "logo": "NATURO",
+  "couleurs": [
+   "#F5F1E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B3F24",
+   "#B5813A"
+  ],
+  "exemples": [
+   "Bilan de vitalité",
+   "Consultation de suivi",
+   "Consultation en visio",
+   "Ateliers"
+  ]
+ },
+ {
+  "fichier": "V59C-naturopathe.html",
+  "verticale": "Naturopathe",
+  "nom": "Cabinet Sève",
+  "style": "Style Moderne",
+  "titre": "Cabinet Sève · Naturopathe · 06000 Nice",
+  "commerce": "Cabinet Sève",
+  "metier": "Naturopathe",
+  "lieu": "06000 Nice",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "06000 Nice",
+  "logo": "sève",
+  "couleurs": [
+   "#F5F1E6",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#3B3F24",
+   "#B5813A"
+  ],
+  "exemples": [
+   "Bilan de vitalité",
+   "Consultation de suivi",
+   "Consultation en visio",
+   "Ateliers"
+  ]
+ },
+ {
+  "fichier": "V60A-reflexologue.html",
+  "verticale": "Réflexologie & massage bien-être",
+  "nom": "Cabinet Lambert",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Lambert · Réflexologue · 37000 Tours",
+  "commerce": "Cabinet Lambert",
+  "metier": "Réflexologue",
+  "lieu": "37000 Tours",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "37000 Tours",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F6EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4A2E26",
+   "#B26B4C"
+  ],
+  "exemples": [
+   "Réflexologie plantaire",
+   "Massage bien-être",
+   "Massage habillé",
+   "Bon cadeau"
+  ]
+ },
+ {
+  "fichier": "V60B-reflexologue.html",
+  "verticale": "Réflexologie & massage bien-être",
+  "nom": "Réflexo Caudéran",
+  "style": "Style Impact",
+  "titre": "Réflexo Caudéran · Réflexologue · 33000 Bordeaux",
+  "commerce": "Réflexo Caudéran",
+  "metier": "Réflexologue",
+  "lieu": "33000 Bordeaux",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "33000 Bordeaux",
+  "logo": "RÉFLEXO",
+  "couleurs": [
+   "#F6EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4A2E26",
+   "#B26B4C"
+  ],
+  "exemples": [
+   "Réflexologie plantaire",
+   "Massage bien-être",
+   "Massage habillé",
+   "Bon cadeau"
+  ]
+ },
+ {
+  "fichier": "V60C-reflexologue.html",
+  "verticale": "Réflexologie & massage bien-être",
+  "nom": "Cabinet Galet",
+  "style": "Style Moderne",
+  "titre": "Cabinet Galet · Réflexologue · 29200 Brest",
+  "commerce": "Cabinet Galet",
+  "metier": "Réflexologue",
+  "lieu": "29200 Brest",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "29200 Brest",
+  "logo": "galet",
+  "couleurs": [
+   "#F6EFEA",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4A2E26",
+   "#B26B4C"
+  ],
+  "exemples": [
+   "Réflexologie plantaire",
+   "Massage bien-être",
+   "Massage habillé",
+   "Bon cadeau"
+  ]
  }
 ]
