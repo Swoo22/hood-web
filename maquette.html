@@ -2339,7 +2339,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const construirePourPilotage=async m=>{
       const c=m.champs;
       if(!c||typeof c!=="object"||Array.isArray(c)||!(c._metier||c.metier))return {ok:false,problemes:["réponses illisibles"]};
-      const mentions=typeof m.mentions==="string"?m.mentions.replace(/\s+/g," ").trim().slice(0,900):"";
+      const mentions=typeof m.mentions==="string"?m.mentions.replace(/\s+/g," ").trim().slice(0,900).replace(/[.\s]+$/,""):"";
       if(mentions.length<40)return {ok:false,problemes:["mentions légales incomplètes (titulaire du domaine)"]};
       Object.keys(apercus).forEach(k=>delete apercus[k]);
       (Array.isArray(m.photos)?m.photos:[]).filter(f=>typeof f==="string"&&PHOTO_NOM.test(f)).slice(0,12).forEach(f=>{apercus[f]="photos/"+f});
