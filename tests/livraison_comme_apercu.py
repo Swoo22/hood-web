@@ -18,7 +18,7 @@ from playwright.async_api import async_playwright
 
 URL = os.environ.get("HOOD_URL", "http://localhost:8765/maquette.html")
 TEXTE = """d => { const b = d.body.cloneNode(true);
-  b.querySelectorAll('script,style,template,noscript').forEach(x => x.remove());
+  b.querySelectorAll('script,style,template,noscript,.demo').forEach(x => x.remove());
   return b.textContent.replace(/\\s+/g, ' ').trim(); }"""
 PRIX = re.compile(r"\d\s?€")
 # HOO-253 : écarts voulus entre l'aperçu et le fichier livré. Le fichier ne porte plus les mentions de démonstration
@@ -29,9 +29,7 @@ ECARTS = [re.compile(x) for x in (
     r"Maquette préparée par HOOD · (?:aperçu de votre futur site|commerce fictif) · ",
     r"\s?· Site de démonstration, non référencé\.",
     r"Mentions légales : maquette de démonstration[^.]*\.",
-    r"Mentions légales : éditeur du site.*?États-Unis\.",
-    # HOO-269 : crédits des photos du modèle (licence Unsplash) retirés du fichier livré.
-    r"Photos? Unsplash : .*?(?=Site réalisé|$)",
+    r"Mentions légales : éditeur du site.*?États-Unis, \+1 \(650\) 319-8930\.",
 )]
 
 

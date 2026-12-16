@@ -44,3 +44,9 @@ jobs:
           python tests/construire_site.py
           # HOO-266 : construction en un clic depuis le pilotage (mentions remplies, photos, autres origines ignorées)
           python tests/construire_pilotage.py
+          # HOO-269 : adresse, entreprise, mentions légales et « mettez-le en ligne » avant le paiement
+          python tests/avant_paiement.py
+          # HOO-269 : sur le site en ligne, « Mentions légales » et « Confidentialité » s'ouvrent et sont complètes
+          python tests/pages_legales.py
+          # HOO-250 : titulaire du nom de domaine (annuaire des entreprises)
+          python tests/titulaire_annuaire.py

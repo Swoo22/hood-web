@@ -63,7 +63,7 @@ async def main():
         await page.route("**/recherche-entreprises.api.gouv.fr/**", annuaire)
         await page.route("**/*supabase.co/**", lambda r: r.abort())
         await page.route("**/challenges.cloudflare.com/**", lambda r: r.abort())
-        await page.route("**/rdap*/**", lambda r: r.abort())
+        await page.route("**/rdap*/**", lambda r: r.fulfill(status=404, body="{}", headers={"access-control-allow-origin": "*"}))
         await page.goto(URL, wait_until="domcontentloaded")
         await page.evaluate(SIMULATION)
 
@@ -89,7 +89,10 @@ async def main():
                     break
             await page.wait_for_timeout(200)
         await page.click("#fin-payer", timeout=5000)
-        await page.wait_for_timeout(300)
+        await page.wait_for_timeout(600)
+        # HOO-269 : l'adresse du site a son écran, puis vient l'entreprise
+        await page.click("#af-next")
+        await page.wait_for_selector("#tit-q", state="visible", timeout=5000)
 
         # 1. Réponse 429 puis nouvel essai
         await page.wait_for_timeout(800)
@@ -131,9 +134,9 @@ async def main():
             await page.check("#af-tit-atteste")
             ok = await page.evaluate("""() => { const n = document.getElementById('af-tit-nom').value;
                 return /\\p{L}/u.test(n) && !/diffusible/i.test(n); }""")
-            await page.evaluate("document.getElementById('pay').click()")
+            await page.click("#af-next")
             await page.wait_for_timeout(200)
-            err = (await page.text_content("#pay-err")) or ""
+            err = (await page.text_content("#err")) or ""
             refuse = "Tapez le nom de l'entreprise" in err
             if valide and refuse:
                 pb.append(f"nom {nom!r} refusé à tort : {err!r}")
