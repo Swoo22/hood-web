@@ -1023,6 +1023,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const court=(el,sauf)=>{const c=el.cloneNode(true);if(sauf){const s=[...c.querySelectorAll("*")].find(x=>x.isEqualNode(sauf));if(s)s.remove()}return c.textContent.replace(/\s+/g," ").trim().length<=28};
     const lienVivant=(el,sauf)=>[...el.querySelectorAll("a[href],button")].some(x=>!sauf.contains(x)&&!(x.tagName==="A"&&(x.getAttribute("href")||"#")==="#"));
     const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4)c=c.parentElement;return c};
+    const mot=e=>e.textContent.replace(/\s+/g," ").trim();
+    const sansLien=e=>{const c=e.cloneNode(true);c.querySelectorAll("a").forEach(a=>{if(/^#?$/.test((a.getAttribute("href")||"").trim()))a.remove()});return mot(c)};/* « Tous les tarifs » à côté du titre ne compte pas : ce lien vide part de toute façon */
+    const titres=[...d.body.querySelectorAll("h2,h3,h4,h5")].filter(h=>mot(h)).map(h=>{let b=h;while(b.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(b.parentElement.tagName)&&sansLien(b.parentElement)===mot(h))b=b.parentElement;return [h,b,mot(h)]});
     /* HOO-170, 16 déc. 2026 : un service sans prix reste sur le site, seul son prix part. Avant, la carte entière disparaissait (nom court).
        Son nom (data-hood-service) n'est pas un titre resté seul : il garde son bloc et sa partie. */
     d.querySelectorAll("[data-hood-prix-service]").forEach(x=>{if(x.querySelector("[data-hood-a-completer]"))x.remove();else x.removeAttribute("data-hood-prix-service")});
@@ -1034,8 +1037,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     d.querySelectorAll("a").forEach(a=>{const h=(a.getAttribute("href")||"").trim();if(!a.isConnected||(h&&h!=="#"))return;
       if(/\b(logo|brand)\b/.test(a.className||"")||a.querySelector("img")||(marque&&(a===marque||a.contains(marque)||marque.contains(a)))){a.setAttribute("href","./");return}
       const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
-    /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui */
-    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||p.querySelector("[data-hood-service]")||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
+    /* Un titre qui perd tout ce qu'il annonçait (ex. « Horaires » sans tableau) part avec son bloc. Un titre déjà seul dans son bloc avant
+       le nettoyage reste, sauf si le contenu à côté est parti (HOO-170 : les titres écrits par le client disparaissaient). */
+    titres.forEach(([h,b,t])=>{if(!h.isConnected||!b.isConnected||mot(h)!==t||h.hasAttribute("data-hood-service"))return;
+      const g=b.parentElement;if(!g||/^(BODY|MAIN)$/.test(g.tagName)||mot(g)!==t||g.querySelector("img,a[href]:not([href='#']),iframe,[data-hood-service]"))return;
+      (/^(SECTION|HEADER|FOOTER)$/.test(g.tagName)?b:g).remove()});
     /* HOO-269 : une partie dont tout le contenu a été retiré ne laisse pas de bande vide (titre seul, ou plus rien de visible). */
     const w=d.defaultView,visuel=e=>!!e.querySelector("img,svg,iframe,video,picture,canvas")||[e,...e.querySelectorAll("*")].some(x=>{try{return /url\(/.test(w.getComputedStyle(x).backgroundImage||"")}catch(z){return false}});
     d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected||sec.querySelector("[data-hood-service]"))return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
@@ -2461,6 +2467,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(c._modele){const t=[...form.querySelectorAll('input[name="tpl"]')].find(x=>x.value===c._modele);if(t)t.checked=true}
     secteurDuChoix();
     $("autre-wrap").hidden=val("metier")!=="autre";
+    afTexts();/* HOO-170 : la phrase de « Votre histoire » est refaite avec ces réponses ; sinon elle manquait sur le site construit, ou venait du dossier précédent */
   }
   function restaurer(p,email){
     remplir((p&&p.reponses&&p.reponses.champs)||{});
