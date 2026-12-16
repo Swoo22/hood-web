@@ -665,7 +665,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
           <div class="fields">
             <div class="sum" id="sum"></div>
             <div id="a-completer" hidden><p class="hint" style="margin:0"><b>Il manque : <span></span>.</b> Votre site part sans. On les ajoute dès que vous nous les envoyez.</p><button type="button" class="linkbtn" id="ac-go">Je complète maintenant</button></div>
-            <label class="ck" id="ligne-wrap"><input type="checkbox" id="af-ligne-ok"><span>Mon site me plaît, mettez-le en ligne.<small>Sous 72 h. Ensuite, 2 séries de retouches sont comprises.</small></span></label>
+            <label class="ck" id="ligne-wrap"><input type="checkbox" id="af-ligne-ok"><span>Mon site me plaît, mettez-le en ligne.<small>Sous 72 h. Ensuite, 5 changements sont offerts pendant 30 jours.</small></span></label>
             <label class="ck" id="cgv-wrap" hidden><input type="checkbox" id="cgv-ok"><span>J'accepte les <a href="/cgv" target="_blank" rel="noopener">conditions générales de vente</a> et je commande pour mon activité professionnelle.</span></label>
             <button type="button" class="btn primary wide" id="pay">Payer 290 €</button>
             <div class="pay-err" id="pay-err" role="alert" hidden></div>
@@ -742,7 +742,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
     <details><summary>En combien de temps mon site est-il en ligne ?</summary><p>Sous 72 heures après votre paiement, tel que vous l'avez validé.</p></details>
     <details><summary>L'adresse de mon site est-elle à moi ?</summary><p>Oui. Elle est réservée au nom de votre entreprise après le paiement, et elle reste à vous. Si vous arrêtez, on vous donne gratuitement son code de transfert.</p></details>
     <details><summary>Et si mon adresse n'est plus libre au moment de la réserver ?</summary><p>On vous prévient et on vous propose d'autres adresses. Si aucune ne vous convient, la création vous est remboursée.</p></details>
-    <details><summary>Puis-je modifier mon site après sa mise en ligne ?</summary><p>Oui. Deux séries de retouches sont comprises. Ensuite, une modification standard (un texte, une photo, des horaires, des prix) coûte 15 €, annoncés avant. Les changements plus importants font l'objet d'un devis. Nos erreurs sont corrigées gratuitement.</p></details>
+    <details><summary>Puis-je modifier mon site après sa mise en ligne ?</summary><p>Oui, à tout moment. Bientôt, vous le ferez vous-même dans votre espace client, sans supplément. En attendant, on fait pour vous 5 changements par mois, sans supplément. Au-delà, un changement coûte 15 €, un bloc en plus 45 € et une page en plus 120 €. Nos erreurs sont toujours corrigées gratuitement.</p></details>
     <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. L'abonnement est sans engagement : un e-mail suffit, et l'arrêt prend effet à la fin du mois payé. Vous recevez l'archive de votre site et le code de transfert de votre adresse.</p></details>
     <details><summary>Que se passe-t-il juste après le paiement ?</summary><p>Vous recevez le reçu tout de suite, puis un e-mail de notre équipe sous 24 heures avec le récapitulatif de votre commande. Votre site est en ligne sous 72 heures. S'il vous manquait des horaires ou des photos, envoyez-les nous : on les ajoute.</p></details>
     <details><summary>Et mes données ?</summary><p>Vos réponses servent à réaliser votre site. Le détail est dans nos <a href="/mentions-legales" target="_blank" rel="noopener">mentions légales</a>, et nos conditions dans les <a href="/cgv" target="_blank" rel="noopener">CGV</a>.</p></details>
@@ -768,7 +768,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
      À passer à true dans la même modification que le branchement du paiement réel. */
   const PAIEMENT_REEL=true;
   /* HOO-147 : version des CGV acceptées, envoyée au serveur qui refuse le paiement sans elle (même valeur que paiement-creer). */
-  const CGV_VERSION="v2-2026-11-28";
+  const CGV_VERSION="v3-2026-12-16";
   const ESSAI=(()=>{const q=/[?&]essai=1\b/.test(location.search);try{if(q)sessionStorage.setItem("hood_essai","1");return q||sessionStorage.getItem("hood_essai")==="1"}catch(e){return q}})();
   /* Demande de Steve (12 Nov. 2026) : le client paie dès que son site est fait, sans attendre.
      Tant que le paiement réel n'est pas branché, tout le monde passe par le paiement d'essai (rien n'est débité). */
