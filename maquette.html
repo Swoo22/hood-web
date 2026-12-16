@@ -970,6 +970,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const R={nom_commerce:nom,ville,adresse:adr,"téléphone":tel,horaires_jour:"Vos horaires",date_fin:fin,lien_fiche_google:ficheGoogle()||txt("lien")||"#","métier":m?m.m:"commerce",email_affiché:"Votre e-mail"};
     sv.forEach((s,i)=>{R["service_"+(i+1)]=s;R["description_service_"+(i+1)]=""});
     html=html.replace(/, visible jusqu'au \[date_fin\]\./g,".");html=html.replace(/\[([a-zé_0-9]+)\]/g,(a,v)=>v in R?esc(R[v]):a);
+    html=html.replace(/<h3>(?=Exemple de prestation [1-4])/g,'<h3 data-hood-service="">');
     html=html.replace(/Exemple de prestation ([1-4])/g,(a,d)=>esc(sv[+d-1]));
     html=html.replace(/À fournir \(David\)(, selon le métier)?\./g,"");
     return carteAuClic(html,[txt("adresse"),txt("ville")].filter(Boolean).join(", "));
@@ -1022,6 +1023,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const court=(el,sauf)=>{const c=el.cloneNode(true);if(sauf){const s=[...c.querySelectorAll("*")].find(x=>x.isEqualNode(sauf));if(s)s.remove()}return c.textContent.replace(/\s+/g," ").trim().length<=28};
     const lienVivant=(el,sauf)=>[...el.querySelectorAll("a[href],button")].some(x=>!sauf.contains(x)&&!(x.tagName==="A"&&(x.getAttribute("href")||"#")==="#"));
     const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4)c=c.parentElement;return c};
+    /* HOO-170, 16 déc. 2026 : un service sans prix reste sur le site, seul son prix part. Avant, la carte entière disparaissait (nom court).
+       Son nom (data-hood-service) n'est pas un titre resté seul : il garde son bloc et sa partie. */
+    d.querySelectorAll("[data-hood-prix-service]").forEach(x=>{if(x.querySelector("[data-hood-a-completer]"))x.remove();else x.removeAttribute("data-hood-prix-service")});
     d.querySelectorAll("[data-hood-a-completer]").forEach(x=>{if(x.isConnected&&!["mentions légales","votre n° ADELI ou RPPS"].includes(x.getAttribute("data-hood-a-completer")))monter(x).remove()});
     d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]").forEach(a=>{const h=a.getAttribute("href");if(a.isConnected&&(!h||h==="#")&&!/\blogo\b/.test(a.className))a.remove()});
     d.querySelectorAll("table").forEach(t=>{if(t.isConnected&&!t.querySelector("td,th"))t.remove()});
@@ -1031,14 +1035,15 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       if(/\b(logo|brand)\b/.test(a.className||"")||a.querySelector("img")||(marque&&(a===marque||a.contains(marque)||marque.contains(a)))){a.setAttribute("href","./");return}
       const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
     /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui */
-    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
+    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||p.querySelector("[data-hood-service]")||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
     /* HOO-269 : une partie dont tout le contenu a été retiré ne laisse pas de bande vide (titre seul, ou plus rien de visible). */
     const w=d.defaultView,visuel=e=>!!e.querySelector("img,svg,iframe,video,picture,canvas")||[e,...e.querySelectorAll("*")].some(x=>{try{return /url\(/.test(w.getComputedStyle(x).backgroundImage||"")}catch(z){return false}});
-    d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected)return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
+    d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected||sec.querySelector("[data-hood-service]"))return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
       if((!t||t===tit)&&!visuel(sec)&&!sec.querySelector("a[href]:not([href='#']),button,form"))sec.remove()});
     let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&e.children.length===0){e.remove();encore=true}})}
     /* HOO-269 : les liens (menu, boutons) vers une partie absente ou retirée partent. */
     d.querySelectorAll("a[href^='#']").forEach(a=>{let id="";try{id=decodeURIComponent((a.getAttribute("href")||"").slice(1))}catch(z){}if(!a.isConnected||!id||id==="top"||d.getElementById(id))return;const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
+    d.querySelectorAll("[data-hood-service]").forEach(x=>x.removeAttribute("data-hood-service"));
   }
   /* ---- « Mentions légales » et « Confidentialité » du site du client (retour de Steve, 16 déc. 2026) ----
      Les deux liens du bas de page ouvrent chacun une vraie page : mentions-legales.html et confidentialite.html (mécanisme
@@ -1136,11 +1141,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
        (s'il a rempli au moins un service) ; un prix du modèle devient « Votre prix », y compris dans la case prix sans « € » (« 15 », « offerte »). */
     const n=u.filter(Boolean).length;
     const estPrix=x=>{const t=x.textContent.trim();return /^(dès\s+)?\d[\d\s,.]*\s*€|^sur devis$|^\d[\d\s,.]*\s*€/i.test(t)||(/(^|\s)(pr|prix|price|tarif)(\s|$)/i.test(x.className||"")&&t.length>0&&t.length<=20)};
+    /* Le prix d'un service est marqué : sans prix donné, « Retirer ce qui manque encore » enlève le prix seul, jamais le service (voir retirerManques). */
+    const aDonner=x=>{x.textContent="Votre prix";x.setAttribute("data-hood-prix-service","")};
     b.cards.forEach((card,i)=>{const s=i<4?u[i]:"";
       if(!s){if(n){card.style.display="none";card.setAttribute("data-hood-masque","")}
-        else card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&estPrix(x))x.textContent="Votre prix"});return}
-      const h=card.querySelector("h3");if(h)h.textContent=s;
-      card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&x!==h){const t=x.textContent.trim();if(estPrix(x))x.textContent="Votre prix";else if(t.length>20&&x.tagName!=="H3")x.textContent=""}})});
+        else card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&estPrix(x))aDonner(x)});return}
+      const h=card.querySelector("h3");if(h){h.textContent=s;h.setAttribute("data-hood-service","")}
+      card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&x!==h){const t=x.textContent.trim();if(estPrix(x))aDonner(x);else if(t.length>20&&x.tagName!=="H3")x.textContent=""}})});
     return b;
   }
   /* HOO-189 (décision du 20 nov.) : le site affiche toujours le métier choisi par le client, jamais la spécialité du modèle.
