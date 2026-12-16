@@ -106,6 +106,19 @@ async def main():
                 pb.append("un nom de photo non conforme est passé")
             if r.get("modele") != "V01A-fleuriste.html":
                 pb.append("modèle inattendu : " + str(r.get("modele")))
+            # Lecture sur téléphone (16 déc. 2026) : rien ne déborde à 375 px, la feuille « hood-mobile » est livrée,
+            # le dégradé sous le titre de l'accueil (calque vide) n'est pas retiré.
+            if 'id="hood-mobile"' not in html or 'class="shade"' not in html and 'class="shade"' in open(os.path.join(RACINE, "modeles", "V01A-fleuriste.html"), encoding="utf-8").read():
+                pb.append("feuille mobile absente ou calque décoratif retiré")
+            tel = await nav.new_context(viewport={"width": 375, "height": 812}, is_mobile=True)
+            await tel.route("**/*", lambda rt: rt.abort() if not rt.request.url.startswith(("data:", "about:")) else rt.continue_())
+            vue = await tel.new_page()
+            await vue.set_content(html)
+            mesure = await vue.evaluate("""() => ({large: document.documentElement.scrollWidth,
+                titres: [...document.querySelectorAll('h1,h2')].filter(h => h.scrollWidth > h.clientWidth + 2).map(h => h.textContent.trim().slice(0, 30))})""")
+            await tel.close()
+            if mesure["large"] > 376 or mesure["titres"]:
+                pb.append("débordement sur téléphone : " + json.dumps(mesure, ensure_ascii=False))
 
         r = await demander(page, {"hood": "construire", "id": "a2", "champs": CHAMPS, "photos": [], "mentions": MENTIONS, "editeur": {**EDITEUR, "siren": ""}})
         if r.get("ok") or r.get("html"):
