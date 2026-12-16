@@ -290,6 +290,11 @@ input.bad{border-color:var(--danger)}
 .tit-res small,.tit-ok small{color:var(--muted);font-size:13px}
 .tit-ok{display:grid;gap:2px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:10px;padding:10px 12px}
 .tit-man,.tit-contact{display:grid;gap:12px}
+/* HOO-269 : 4 écrans courts avant le paiement */
+.lgc{border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:14px 16px;display:grid;gap:4px;font-size:15px;overflow-wrap:anywhere}
+.lgc b{font-size:16px}.lgc span{display:block}
+.lgc details{margin-top:6px;font-size:13px;color:var(--muted)}.lgc summary{cursor:pointer;text-decoration:underline;padding:6px 0}.lgc p{margin:4px 0 0}
+.tit.nu{border:0;padding:0}
 .anav{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .anav .skip{margin-left:auto}
 /* Révélation (étape 6) : titre en grand, site au centre, un seul bouton */
@@ -576,7 +581,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
           <h1 id="fin-h1">Votre site est <em>prêt</em>.</h1>
           <p class="lead" id="fin-lead">Regardez-le en entier, sur téléphone et sur ordinateur. Puis choisissez.</p>
           <div class="fin-choix" id="fin-choix">
-            <button type="button" class="fin-c" id="fin-payer"><b>Il me plaît : je finalise et je paie</b><small>Votre adresse, le titulaire, puis le paiement. En ligne sous 72 h après vos dernières informations.</small></button>
+            <button type="button" class="fin-c" id="fin-payer"><b>Il me plaît : je finalise et je paie</b><small>En ligne sous 72 h. Vous pourrez encore le modifier après.</small></button>
             <button type="button" class="fin-c" id="fin-retouche"><b>Je retouche directement sur le site</b><small>Un titre, un texte, une photo : cliquez dessus et changez-le.</small></button>
             <button type="button" class="fin-c" id="fin-question"><b>J'ai une question</b><small>On vous répond avant que vous payiez.</small></button>
           </div>
@@ -597,20 +602,23 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
           <input type="hidden" id="af-retouches" value="">
           <input type="hidden" id="af-a-completer" value="">
         </div>
-        <div class="aq" tabindex="-1" data-aq="valider" hidden>
-          <h1>Validez <em>votre site</em>.</h1>
-          <p class="lead" id="cmd-lead">Choisissez votre adresse, puis payez : votre site est en ligne sous 72 h après réception de vos dernières informations.</p>
+        <!-- HOO-269 (demande de Steve, 16 déc. 2026) : tout est réglé avant de payer, en 4 écrans très courts, un seul geste par écran.
+             Le client valide son site et ses mentions légales ; c'est cette version qui part en ligne après le paiement. -->
+        <div class="aq" tabindex="-1" data-aq="adresse" hidden>
+          <h1>Votre adresse <em>internet</em>.</h1>
+          <p class="lead">Elle est comprise dans le prix, et elle est à vous.</p>
           <div class="fields">
-            <label class="f">L'adresse de votre site
-              <div class="domain"><input type="text" id="domaine" autocomplete="off" aria-label="Nom de domaine" aria-describedby="dom-etat"><select id="af-dom-ext" aria-label="Extension"><option value="fr">.fr</option><option value="com">.com</option></select></div>
-            </label>
+            <div class="domain"><input type="text" id="domaine" autocomplete="off" aria-label="Nom de domaine" aria-describedby="dom-etat"><select id="af-dom-ext" aria-label="Extension"><option value="fr">.fr</option><option value="com">.com</option></select></div>
             <p class="dom-etat" id="dom-etat" role="status" aria-live="polite"></p>
             <div class="dom-sugg" id="dom-sugg" hidden><span class="hint">Libres en ce moment :</span><div class="dom-chips" id="dom-chips"></div></div>
-            <span class="hint">Lettres sans accents, chiffres et tirets, de 2 à 63 caractères. En .fr ou en .com, vérifiée en direct auprès des registres officiels. On la réserve au nom de votre entreprise après le paiement.</span>
             <input type="hidden" id="af-dom-dispo" value="">
-            <fieldset class="tit" id="tit">
-              <legend>Le titulaire de votre nom de domaine</legend>
-              <span class="hint">Votre adresse est enregistrée au nom de votre entreprise : c'est obligatoire pour un .fr, et elle reste à vous.</span>
+          </div>
+        </div>
+        <div class="aq" tabindex="-1" data-aq="entreprise" hidden>
+          <h1>Votre <em>entreprise</em>.</h1>
+          <p class="lead">Tapez son nom, on remplit le reste.</p>
+          <div class="fields">
+            <fieldset class="tit nu" id="tit" aria-label="Votre entreprise">
               <div class="tit-ok" id="tit-ok" hidden></div>
               <div id="tit-cherche">
                 <label class="f">Votre entreprise <small>son nom et sa ville, ou son numéro SIREN</small><input type="text" id="tit-q" autocomplete="off" maxlength="120"></label>
@@ -627,21 +635,42 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
               <div class="tit-contact" id="tit-contact" hidden>
                 <label class="f">Gérant ou gérante <small>prénom et nom</small><input type="text" id="af-tit-gerant" maxlength="100" autocomplete="name"></label>
                 <label class="f">Téléphone<input type="tel" id="af-tit-tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="Ex. : 04 74 00 00 00"></label>
-                <label class="f">E-mail du titulaire<input type="email" id="af-tit-email" maxlength="254" autocomplete="email" inputmode="email"></label>
-                <span class="hint">Demandés par le registre des noms de domaine. Ils ne sont pas affichés sur votre site.</span>
+                <label class="f">E-mail<input type="email" id="af-tit-email" maxlength="254" autocomplete="email" inputmode="email"></label>
               </div>
               <p class="hint" id="tit-alerte" role="status" hidden></p>
-              <label class="ck" id="tit-atteste-wrap"><input type="checkbox" id="af-tit-atteste"><span>Je représente cette entreprise, ou j'ai son accord pour réserver ce nom de domaine à son nom.</span></label>
+              <label class="ck" id="tit-atteste-wrap"><input type="checkbox" id="af-tit-atteste"><span>C'est mon entreprise, ou j'ai son accord.<small>L'adresse du site sera à son nom.</small></span></label>
               <input type="hidden" id="af-tit-source" value="">
             </fieldset>
-            <p class="hint" id="a-completer" hidden><b>À compléter avant la mise en ligne : <span></span>.</b> On vous les demande juste après le paiement : votre site ne part jamais en ligne avec des informations d'exemple.</p>
+          </div>
+        </div>
+        <div class="aq" tabindex="-1" data-aq="legal" hidden>
+          <h1>Vos mentions <em>légales</em>.</h1>
+          <p class="lead">Obligatoires sur tous les sites. On les écrit pour vous.</p>
+          <div class="fields">
+            <fieldset class="qgroup" id="lg-forme" hidden><legend class="t">Votre statut</legend><div class="chips"><label class="chip"><input type="radio" name="lg-forme" value="EI"><span>Indépendant, micro-entreprise</span></label><label class="chip"><input type="radio" name="lg-forme" value="SARL"><span>SARL, EURL</span></label><label class="chip"><input type="radio" name="lg-forme" value="SAS"><span>SAS, SASU</span></label><label class="chip"><input type="radio" name="lg-forme" value="autre"><span>Autre</span></label></div></fieldset>
+            <label class="f" id="lg-autre" hidden>Lequel&#8239;?<input type="text" id="af-tit-forme-autre" maxlength="40" autocomplete="off" placeholder="Ex. : SNC, association"></label>
+            <label class="f" id="lg-capital" hidden>Capital de la société, en euros <small>il est écrit sur vos factures</small><input type="text" id="af-tit-capital" maxlength="16" inputmode="decimal" autocomplete="off" placeholder="Ex. : 1 000"></label>
+            <fieldset class="qgroup" id="lg-tva"><legend class="t">Vous facturez la TVA&#8239;?</legend><div class="chips"><label class="chip"><input type="radio" name="lg-tva" value="oui"><span>Oui</span></label><label class="chip"><input type="radio" name="lg-tva" value="non"><span>Non</span></label></div></fieldset>
+            <label class="f" id="lg-pro" hidden>Votre numéro RPPS ou ADELI<input type="text" id="af-num-pro" maxlength="14" autocomplete="off" placeholder="Ex. : 10001234567"></label>
+            <label class="f" id="lg-med" hidden>Votre médiateur de la consommation <small>son nom et son site</small><input type="text" id="af-tit-mediateur" maxlength="160" autocomplete="off"></label>
+            <button type="button" class="linkbtn" id="lg-med-plus" style="justify-self:start">+ J'ai un médiateur de la consommation</button>
+            <div class="lgc" id="lg-carte" aria-live="polite" hidden></div>
+          </div>
+          <input type="hidden" id="af-tit-forme" value="">
+          <input type="hidden" id="af-tit-tva" value="">
+          <input type="hidden" id="af-legal-texte" value="">
+        </div>
+        <div class="aq" tabindex="-1" data-aq="valider" hidden>
+          <h1>On met <em>en ligne</em>&#8239;?</h1>
+          <div class="fields">
             <div class="sum" id="sum"></div>
+            <div id="a-completer" hidden><p class="hint" style="margin:0"><b>Il manque : <span></span>.</b> Votre site part sans. On les ajoute dès que vous nous les envoyez.</p><button type="button" class="linkbtn" id="ac-go">Je complète maintenant</button></div>
+            <label class="ck" id="ligne-wrap"><input type="checkbox" id="af-ligne-ok"><span>Mon site me plaît, mettez-le en ligne.<small>Sous 72 h. Ensuite, 2 séries de retouches sont comprises.</small></span></label>
             <label class="ck" id="cgv-wrap" hidden><input type="checkbox" id="cgv-ok"><span>J'accepte les <a href="/cgv" target="_blank" rel="noopener">conditions générales de vente</a> et je commande pour mon activité professionnelle.</span></label>
             <button type="button" class="btn primary wide" id="pay">Payer 290 €</button>
             <div class="pay-err" id="pay-err" role="alert" hidden></div>
             <p class="secure" id="cmd-secure">Paiement sécurisé par Stripe. TVA non applicable, article 293 B du CGI.</p>
-            <div class="doubt"><b>Pas sûr&#8239;? Des questions&#8239;?</b><span class="hint">Écrivez-nous : on vous répond avant que vous payiez.</span>
-              <div class="doubt-btns"><button type="button" class="btn line" id="ask">Poser une question</button></div></div>
+            <button type="button" class="linkbtn" id="ask">J'ai une question</button>
           </div>
         </div>
         <div class="anav" id="anav">
@@ -710,12 +739,12 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
     <h2 id="faq-t">Vos questions</h2>
     <p class="faq-lead">La réponse est peut-être déjà ici. Sinon, écrivez-nous : on vous répond avant que vous payiez.</p>
     <details><summary>Combien ça coûte, et quand est-ce que je paie ?</summary><p>290 € au moment de la commande, création du site et premier mois compris. Ensuite 10 € par mois, à partir du deuxième mois, pour l'hébergement, l'adresse du site et la sécurité. Sans engagement. TVA non applicable, article 293 B du CGI.</p></details>
-    <details><summary>En combien de temps mon site est-il en ligne ?</summary><p>Sous 72 heures après votre paiement et la réception de vos dernières informations (horaires, photos, avis…). On vous les demande juste après le paiement.</p></details>
+    <details><summary>En combien de temps mon site est-il en ligne ?</summary><p>Sous 72 heures après votre paiement, tel que vous l'avez validé.</p></details>
     <details><summary>L'adresse de mon site est-elle à moi ?</summary><p>Oui. Elle est réservée au nom de votre entreprise après le paiement, et elle reste à vous. Si vous arrêtez, on vous donne gratuitement son code de transfert.</p></details>
     <details><summary>Et si mon adresse n'est plus libre au moment de la réserver ?</summary><p>On vous prévient et on vous propose d'autres adresses. Si aucune ne vous convient, la création vous est remboursée.</p></details>
-    <details><summary>Puis-je modifier mon site après sa mise en ligne ?</summary><p>Oui, à tout moment. Une modification standard (un texte, une photo, des horaires, des prix) coûte 15 €, annoncés avant. Les changements plus importants font l'objet d'un devis. Nos erreurs sont corrigées gratuitement.</p></details>
+    <details><summary>Puis-je modifier mon site après sa mise en ligne ?</summary><p>Oui. Deux séries de retouches sont comprises. Ensuite, une modification standard (un texte, une photo, des horaires, des prix) coûte 15 €, annoncés avant. Les changements plus importants font l'objet d'un devis. Nos erreurs sont corrigées gratuitement.</p></details>
     <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. L'abonnement est sans engagement : un e-mail suffit, et l'arrêt prend effet à la fin du mois payé. Vous recevez l'archive de votre site et le code de transfert de votre adresse.</p></details>
-    <details><summary>Que se passe-t-il juste après le paiement ?</summary><p>Vous recevez le reçu tout de suite, puis un e-mail de notre équipe sous 24 heures avec le récapitulatif de votre commande. S'il nous manque des informations pour mettre votre site en ligne (horaires, photos, textes…), nous vous écrivons pour vous les demander.</p></details>
+    <details><summary>Que se passe-t-il juste après le paiement ?</summary><p>Vous recevez le reçu tout de suite, puis un e-mail de notre équipe sous 24 heures avec le récapitulatif de votre commande. Votre site est en ligne sous 72 heures. S'il vous manquait des horaires ou des photos, envoyez-les nous : on les ajoute.</p></details>
     <details><summary>Et mes données ?</summary><p>Vos réponses servent à réaliser votre site. Le détail est dans nos <a href="/mentions-legales" target="_blank" rel="noopener">mentions légales</a>, et nos conditions dans les <a href="/cgv" target="_blank" rel="noopener">CGV</a>.</p></details>
     <div class="faq-act">
       <button type="button" class="faq-mail" id="faq-mail">Ma question n'y est pas : écrire à l'équipe</button>
@@ -999,6 +1028,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
     let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&e.children.length===0){e.remove();encore=true}})}
   }
+  /* HOO-269 : au moment de payer, l'aperçu est le site tel qu'il partira en ligne (rubriques vides retirées, mentions légales
+     remplies), construit par la même fonction que la livraison. */
+  function mettreMentions(html,texte){const d=new DOMParser().parseFromString(html,"text/html");
+    d.querySelectorAll('[data-hood-a-completer="mentions légales"]').forEach(x=>x.replaceWith(d.createTextNode(texte.replace(/[.\s]+$/,""))));
+    return "<!DOCTYPE html>\n"+d.documentElement.outerHTML}
+  let apercuFinal=false;
+  async function siteFinal(){const avant=lvSansManques;lvSansManques=true;let html;try{html=await htmlLivre()}finally{lvSansManques=avant}return mettreMentions(html,txt("af-legal-texte"))}
   function htmlLivre(){return buildHTML().then(html=>new Promise((ok,ko)=>{
     const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.className="ph-no-capture";
     f.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
@@ -1013,13 +1049,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       d.querySelectorAll(".s0").forEach(x=>{if(/Maquette préparée par HOOD/i.test(x.textContent))x.remove()});
       const tw2=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx2=[];while(tw2.nextNode())nx2.push(tw2.currentNode);
       nx2.forEach(t=>{const v=t.nodeValue.replace(/\s*·\s*Site de démonstration, non référencé\.?/gi,"");if(v!==t.nodeValue)t.nodeValue=v});
-      d.querySelectorAll("p.ment,#mentions").forEach(m=>{if(/maquette de démonstration/i.test(m.textContent))m.innerHTML='Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis</span>.'});
+      d.querySelectorAll("p.ment,#mentions").forEach(m=>{if(/maquette de démonstration/i.test(m.textContent))m.innerHTML='Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930</span>.'});
       /* Mentions légales obligatoires (LCEN) : les modèles n'ont qu'un lien « # ». On ajoute une partie #mentions avec une case
          « à compléter » (le contrôle bloque tant qu'elle reste) et on y relie les liens « Mentions légales » et « Confidentialité ». */
       if(!d.getElementById("mentions")){
         const m=d.createElement("div");m.id="mentions";m.setAttribute("data-hood-mentions","");
         m.style.cssText="max-width:960px;margin:0 auto;padding:18px 20px 26px;font-size:12px;line-height:1.5;opacity:.8";
-        m.innerHTML='<p style="margin:0">Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis</span>.</p>';
+        m.innerHTML='<p style="margin:0">Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930</span>.</p>';
         const f=d.querySelector("footer");if(f)f.appendChild(m);else d.body.appendChild(m)}
       d.querySelectorAll("a").forEach(a=>{if(/^(mentions légales|confidentialité)$/i.test((a.textContent||"").trim())&&(!a.getAttribute("href")||a.getAttribute("href")==="#"))a.setAttribute("href","#mentions")});
       if(lvSansManques)retirerManques(d);
@@ -1560,9 +1596,15 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       const parent=x.parentNode,avant=x.previousSibling,apres=x.nextSibling;
       if(remplacerDans(doc,x,re,m=>caseACompleter(doc,label,m[0]))){let y=avant?avant.nextSibling:parent.firstChild;while(y&&y!==apres){if(y.nodeType===3)next.push(y);y=y.nextSibling}}else next.push(x)});cur=next})})}
 
-  function aCompleterNoter(doc){marquerTemoins(doc);const l=[...new Set([...doc.querySelectorAll("[data-hood-a-completer]")].map(x=>x.getAttribute("data-hood-a-completer")))];
+  /* HOO-269 : le numéro RPPS ou ADELI donné par le client remplace la pastille « à compléter ». */
+  function numeroPro(doc){const v=txt("af-num-pro").replace(/\s/g,"").toUpperCase();if(!numProOk(v))return;
+    const w=doc.createTreeWalker(doc.body,4);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/N°\s?(?:ADELI|RPPS)(?:\s+ou\s+RPPS)?\s?:\s?à compléter/g,"N° "+(v.length===11?"RPPS":"ADELI")+" : "+v)}
+  function aCompleterNoter(doc){numeroPro(doc);marquerTemoins(doc);const l=[...new Set([...doc.querySelectorAll("[data-hood-a-completer]")].map(x=>x.getAttribute("data-hood-a-completer")))];
     const el=$("af-a-completer");if(el)el.value=l.join(" | ");const box=$("a-completer");
-    if(box){box.hidden=!l.length;box.querySelector("span").textContent=l.join(", ")}}
+    if(box){box.hidden=!l.length;box.querySelector("span").textContent=[...new Set(l.map(x=>/avis/.test(x)?"vos avis":x))].join(", ");$("ac-go").hidden=!acOu()}}
+  /* HOO-269 : où compléter ce qui manque (première question concernée). */
+  function acOu(){const m=txt("af-a-completer"),l=afList();return /horaires/.test(m)&&l.includes("horaires")?"horaires":/prix/.test(m)&&l.includes("prix")?"prix":/adresse|téléphone/.test(m)?"etape2":""}
+  $("ac-go").addEventListener("click",()=>{const k=acOu();if(k==="etape2")show(2);else if(k)afShow(afList().indexOf(k))});
   /* Demande de Steve (12 Nov. 2026) : sans « Vos tarifs affichés », aucun prix ne s'affiche sur le site. */
   function sansPrix(doc){
     const P=/(?:à partir de\s*|dès\s*|de\s+)?\d{1,4}(?:[ .,]\d{1,3})*(?:[.,]\d{1,2})?\s?(?:€|eur(?:os)?\b)(?:\s*(?:\/|par)\s*[a-zéèû]+)?(?:\s*(?:HT|TTC))?/gi;
@@ -1589,7 +1631,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     frame.style.width=W+"px";frame.style.height=(hgt/s)+"px";frame.style.transform=`scale(${s})`;
   }
   new ResizeObserver(size).observe(vp);
-  frame.addEventListener("load",()=>{try{const d=frame.contentDocument;decorate(d);frame.contentWindow.scrollTo(0,lastScroll);
+  frame.addEventListener("load",()=>{try{const d=frame.contentDocument;
+    if(frame.dataset.fini){/* déjà construit : on empêche seulement les liens de quitter la page */
+      d.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const h=a.getAttribute("href")||"",x=/^#./.test(h)&&d.getElementById(h.slice(1));if(x)x.scrollIntoView({behavior:"smooth"})},true);
+      frame.contentWindow.scrollTo(0,lastScroll);return}
+    decorate(d);frame.contentWindow.scrollTo(0,lastScroll);
     if(step===7){const k=afList()[+$("af-i").value];if(k==="photos")placesDessiner();if(k==="boutons")boutonsDessiner()}
     if(placeCible){const c=placeCible;placeCible="";setTimeout(()=>placeMontrer(c),60)}}catch(e){}});
   /* Pendant l'affinage, l'aperçu montre la partie du site dont parle la question. */
@@ -1606,8 +1652,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const k=tplKey();$("p-tpl").textContent=tplName(k);$("p-fam").textContent=fam().lab;
     $("p-url").textContent=urlApercu();
     $("autre-wrap").hidden=val("metier")!=="autre";
-    let html;try{html=await buildHTML()}catch(e){html='<!doctype html><meta charset="utf-8"><body style="font:16px system-ui;padding:40px;color:#555">Le modèle n\'a pas pu se charger. Rechargez la page.</body>'}
-    if(id===renderId)frame.srcdoc=html;
+    let html;const fini=apercuFinal;try{html=fini?await siteFinal():await buildHTML()}catch(e){html='<!doctype html><meta charset="utf-8"><body style="font:16px system-ui;padding:40px;color:#555">Le modèle n\'a pas pu se charger. Rechargez la page.</body>'}
+    if(id===renderId){frame.dataset.fini=fini?"1":"";frame.srcdoc=html}
   }
   function onChange(lent){clearTimeout(timer);timer=setTimeout(render,lent?450:180)}
   /* Affinage en direct (demande de Steve, 12 Nov. 2026) : chaque réponse de la partie 2 redessine l'aperçu. */
@@ -1795,6 +1841,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const NV=10;
   /* Comme le prototype : chaque question suit l'option cochée au début (tarifs, zone, marques, À propos, formulaire de contact). */
   const opt=k=>!!($("o-"+k)&&$("o-"+k).checked);
+  /* HOO-269 : les 4 écrans entre « Votre site est prêt » et le paiement. */
+  const AF_FIN=["adresse","entreprise","legal","valider"];
   function afList(){const l=["photos","ton"];
     if(opt("tarifs"))l.push("prix");
     l.push("horaires");
@@ -1802,7 +1850,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(opt("apropos"))l.push("histoire");
     l.push("boutons");
     if(opt("contact"))l.push("contact");
-    l.push("fin","valider");return l}
+    l.push("fin",...AF_FIN);return l}
   const afVal=n=>{const r=form.querySelector(`input[name="af-${n}"]:checked`);return r?r.value:""};
   function afTexts(){
     const k=famKey(),nom=txt("nom")||"votre commerce",ville=txt("ville")||"votre ville";
@@ -1845,9 +1893,10 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       domLibre(n,"fr").then(ok=>{domDefautEtat[n]=ok;if(slug(txt("nom")).slice(0,63).replace(/-+$/,"")===n&&!txt("domaine"))domUrl()})},600)}
     return "votre-adresse.fr"}
   function domUrl(){$("p-url").textContent=urlApercu()}
-  /* Le bouton Payer n'est utilisable que lorsque tout est prêt : adresse valide et libre, titulaire complet, CGV acceptées. */
+  /* Le bouton Payer n'est utilisable que lorsque tout est prêt : adresse valide et libre, titulaire complet, mentions légales
+     validées, mise en ligne demandée, CGV acceptées. */
   function payPret(){const n=txt("domaine"),d=$("af-dom-dispo").value;
-    const ok=domValide(n)&&(d==="libre"||d==="inconnu")&&titValide()&&$("cgv-ok").checked;
+    const ok=domValide(n)&&(d==="libre"||d==="inconnu")&&titValide()&&legalPret()&&$("af-ligne-ok").checked&&$("cgv-ok").checked;
     $("pay").classList.toggle("off",!ok);$("pay").setAttribute("aria-disabled",String(!ok));
     const al=$("tit-alerte"),pret=txt("af-tit-nom")&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse");al.hidden=!(pret&&!titRessemble());
     if(!al.hidden)al.textContent="Attention : « "+txt("af-tit-nom")+" » ne ressemble ni à « "+(txt("nom")||"votre commerce")+" » ni à "+(txt("ville")||"votre ville")+". Vérifiez que c'est bien votre entreprise : le nom de domaine sera à son nom.";}
@@ -1895,16 +1944,20 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const ok=titNomOk(txt("af-tit-nom"))&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse")&&!MASQUE(txt("af-tit-adresse"));
     $("tit-contact").hidden=!(ok||txt("af-tit-source")==="manuel");
     if(!txt("af-tit-email"))$("af-tit-email").value=txt("af-contact")||txt("email");
+    if(!txt("af-tit-tel")&&telOk(txt("tel")))$("af-tit-tel").value=txt("tel");
     const auto=txt("af-tit-source")==="annuaire";
     $("tit-ok").hidden=!(ok&&auto);$("tit-cherche").hidden=ok&&auto;$("tit-man").hidden=auto||!(txt("af-tit-source")==="manuel");
     if(ok&&auto){$("tit-ok").innerHTML="";const b=document.createElement("b");b.textContent="✓ "+txt("af-tit-nom");
       const sm=document.createElement("small");sm.textContent="SIREN "+fmtSiren(txt("af-tit-siren"))+" · "+txt("af-tit-adresse");
       const ch=document.createElement("button");ch.type="button";ch.className="linkbtn";ch.textContent="Changer d'entreprise";ch.style.justifySelf="start";
-      ch.addEventListener("click",()=>{["af-tit-nom","af-tit-siren","af-tit-adresse","af-tit-source"].forEach(i=>$(i).value="");$("af-tit-atteste").checked=false;modifie=true;sauver();titAfficher();$("tit-q").focus()});
+      ch.addEventListener("click",()=>{["af-tit-nom","af-tit-siren","af-tit-adresse","af-tit-source","af-tit-forme","af-tit-capital"].forEach(i=>$(i).value="");$("af-tit-atteste").checked=false;modifie=true;sauver();titAfficher();$("tit-q").focus()});
       $("tit-ok").append(b,sm,ch)}
     payPret();
   }
+  /* HOO-269 : la forme juridique vient de l'annuaire (catégorie juridique de l'INSEE) ; inconnue, on la demande. */
+  function formeInsee(c){c=String(c||"");return /^1/.test(c)?"EI":/^54/.test(c)?"SARL":/^57/.test(c)?"SAS":/^5[56]/.test(c)?"SA":/^52/.test(c)?"SNC":/^65/.test(c)?"société civile":/^92/.test(c)?"association":""}
   function titChoisir(e){
+    $("af-tit-forme").value=e.forme||"";$("af-tit-capital").value="";
     if(e.masque){$("af-tit-nom").value="";$("af-tit-siren").value=e.siren;$("af-tit-adresse").value=MASQUE(e.adresse)?"":e.adresse;
       $("af-tit-source").value="manuel";$("af-tit-atteste").checked=false;$("tit-masque").hidden=false;
       if(e.gerant&&!txt("af-tit-gerant"))$("af-tit-gerant").value=e.gerant;
@@ -1921,7 +1974,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     let res=null,trop=false;
     try{const r=await fetch("https://recherche-entreprises.api.gouv.fr/search?per_page=5&etat_administratif=A&q="+encodeURIComponent(q.replace(/(\d)\s+(?=\d)/g,"$1")));
       trop=r.status===429;
-      if(r.ok){const j=await r.json();res=(j.results||[]).map(x=>({nom:String(x.nom_complet||x.nom_raison_sociale||"").slice(0,120),siren:String(x.siren||""),
+      if(r.ok){const j=await r.json();res=(j.results||[]).map(x=>({nom:String(x.nom_complet||x.nom_raison_sociale||"").slice(0,120),siren:String(x.siren||""),forme:formeInsee(x.nature_juridique),
         adresse:String((x.siege&&x.siege.adresse)||"").slice(0,200),
         gerant:(()=>{const d=(x.dirigeants||[]).find(y=>y&&y.type_dirigeant!=="personne morale"&&(y.prenoms||y.nom));if(!d)return "";
           const cap=t=>String(t||"").toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());return (cap(String(d.prenoms||"").split(" ")[0])+" "+cap(d.nom)).trim().slice(0,100)})()})).map(x=>(x.masque=MASQUE(x.nom)||MASQUE(x.adresse)||!titNomOk(x.nom),x)).filter(x=>sirenOk(x.siren))}}catch(e){}
@@ -1967,14 +2020,79 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function titRessemble(){const mots=t=>norm(t||"").replace(/[^a-z0-9 ]+/g," ").split(" ").filter(x=>x.length>2&&!/^(les|des|sas|sarl|eurl|sasu|chez|and)$/.test(x));
     const a=mots(txt("nom")),b=mots(txt("af-tit-nom")),v=norm(txt("ville"));
     return !a.length||a.some(x=>b.includes(x))||(v.length>2&&norm(txt("af-tit-adresse")).includes(v))}
+  /* ---- Mentions légales du site du client (HOO-269, 16 déc. 2026) ----
+     Le minimum légal d'un site vitrine : loi n° 2004-575, articles 1-1 et 19 ; fiche F37351 de
+     entreprendre.service-public.gouv.fr, vérifiée le 13 oct. 2026, lue le 16 déc. 2026. Pas de CGV : la même fiche ne les
+     demande qu'aux sites qui vendent en ligne. Le texte est le même que celui du serveur (Swoo22/Hood,
+     pilotage-commandes/construction.ts, mentionsLegales) : toute modification se fait des deux côtés. */
+  const HEBERGEUR="Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930";
+  const FORMES_CAPITAL=/^(SARL|SAS|SA|SNC|société civile)$/;
+  const PRO_SANTE=["osteo","dieteticienne","psychologue"];/* modèles qui affichent un numéro RPPS ou ADELI */
+  const numProOk=v=>/^(\d{11}|[0-9AB]{9})$/i.test(String(v||"").replace(/\s/g,""));
+  const capitalOk=v=>/^\d{1,3}(?: ?\d{3})*(?:,\d{1,2})?$/.test(v);
+  const tvaFr=s=>{const d=String(s||"").replace(/\D/g,"");return "FR"+String((12+3*(+d%97))%97).padStart(2,"0")+" "+d};
+  const formeSaisie=()=>txt("af-tit-forme")==="autre"?txt("af-tit-forme-autre"):txt("af-tit-forme");
+  function legalTexte(t){
+    const nu=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),siren=fmtSiren(t.siren);
+    const ei=t.forme==="EI",qui=!ei?t.nom:nu(t.gerant).split(/[\s-]+/).every(m=>nu(t.nom).includes(m))?t.nom:t.gerant+" ("+t.nom+")";
+    return "Site édité par "+qui+(ei?", entrepreneur individuel (EI)":t.forme?", "+t.forme+(t.capital?" au capital de "+t.capital+" €":""):"")+
+      (ei?", adresse : ":", siège : ")+t.adresse+", SIREN "+siren+(ei||FORMES_CAPITAL.test(t.forme)?" (Registre national des entreprises)":"")+
+      (t.tva==="oui"?", TVA "+tvaFr(t.siren):"")+". Contact : "+t.email+", "+t.tel+". Directeur de la publication : "+t.gerant+". "+
+      (t.mediateur?"Médiateur de la consommation : "+t.mediateur+". ":"")+"Hébergeur : "+HEBERGEUR+"."}
+  const legalDonnees=()=>{const p=(v,n)=>String(v||"").replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim().slice(0,n);
+    return {nom:p(txt("af-tit-nom"),120),adresse:p(txt("af-tit-adresse"),200),siren:txt("af-tit-siren"),gerant:p(txt("af-tit-gerant"),120),email:p(txt("af-tit-email"),120),
+      tel:p(txt("tel"),20)||p(txt("af-tit-tel"),20),forme:p(formeSaisie(),40),capital:p(txt("af-tit-capital"),16),tva:txt("af-tit-tva"),mediateur:p(txt("af-tit-mediateur"),160).replace(/[.\s]+$/,"")}};
+  function legalManque(){
+    const f=txt("af-tit-forme"),cap=txt("af-tit-capital");
+    if(!f)return ["Choisissez votre statut.",form.querySelector('[name="lg-forme"]')];
+    if(f==="autre"&&txt("af-tit-forme-autre").length<2)return ["Indiquez votre statut.",$("af-tit-forme-autre")];
+    if(FORMES_CAPITAL.test(f)&&!cap)return ["Indiquez le capital de la société : il est écrit sur vos factures ou votre Kbis.",$("af-tit-capital")];
+    if(cap&&!capitalOk(cap))return ["Écrivez le capital en chiffres, par exemple 1 000.",$("af-tit-capital")];
+    if(!/^(oui|non)$/.test(txt("af-tit-tva")))return ["Dites-nous si vous facturez la TVA.",form.querySelector('[name="lg-tva"]')];
+    if(PRO_SANTE.includes(val("metier"))&&!numProOk(txt("af-num-pro")))return ["Indiquez votre numéro RPPS (11 chiffres) ou ADELI (9 caractères).",$("af-num-pro")];
+    return null}
+  /* Validées : le texte gardé est exactement celui d'aujourd'hui. Si une information change ensuite, il faut revalider. */
+  function legalPret(){return titValide()&&!legalManque()&&txt("af-legal-texte")===legalTexte(legalDonnees())}
+  function legalDessiner(){
+    const f=txt("af-tit-forme"),carte=$("lg-carte");
+    /* Statut connu par l'annuaire : on ne le demande pas. */
+    $("lg-forme").hidden=!!f&&txt("af-tit-source")==="annuaire"&&f!=="autre"&&!$("lg-forme").dataset.ouvert;if(!$("lg-forme").hidden)$("lg-forme").dataset.ouvert="1";
+    form.querySelectorAll('[name="lg-forme"]').forEach(x=>x.checked=x.value===f);form.querySelectorAll('[name="lg-tva"]').forEach(x=>x.checked=x.value===txt("af-tit-tva"));
+    $("lg-autre").hidden=f!=="autre";$("lg-capital").hidden=!(FORMES_CAPITAL.test(f)||f==="autre");if($("lg-capital").hidden)$("af-tit-capital").value="";
+    $("lg-pro").hidden=!PRO_SANTE.includes(val("metier"));
+    if(txt("af-tit-mediateur"))$("lg-med").hidden=false;$("lg-med-plus").hidden=!$("lg-med").hidden;
+    const pret=!legalManque();carte.hidden=!pret;$("af-next").textContent=pret?"C'est juste, je valide":"Continuer";if(!pret)return;
+    const d=legalDonnees(),ouvert=!!(carte.querySelector("details")&&carte.querySelector("details").open);carte.innerHTML="";
+    const l=(tag,x)=>{const e=document.createElement(tag);e.textContent=x;carte.append(e)};
+    l("b",d.nom);l("span",(d.forme==="EI"?"Entreprise individuelle":d.forme+(d.capital?", capital "+d.capital+" €":""))+(d.tva==="oui"?", avec TVA":", sans TVA"));l("span",d.adresse);l("span",d.tel+" · "+d.email);l("span","Responsable du site : "+d.gerant);
+    const dt=document.createElement("details");dt.open=ouvert;const s=document.createElement("summary");s.textContent="Lire le texte exact";const p=document.createElement("p");p.id="lg-texte";p.textContent=legalTexte(d);dt.append(s,p);carte.append(dt)}
+  form.addEventListener("change",e=>{const n=e.target.name;if(n!=="lg-forme"&&n!=="lg-tva")return;$(n==="lg-forme"?"af-tit-forme":"af-tit-tva").value=e.target.value;$("err").textContent="";modifie=true;sauver();sauverLocal();legalDessiner()});
+  ["af-tit-forme-autre","af-tit-capital","af-tit-mediateur","af-num-pro"].forEach(i=>$(i).addEventListener("input",legalDessiner));
+  $("af-tit-capital").addEventListener("change",()=>{const m=/^(\d+)(?:[.,](\d{1,2}))?$/.exec($("af-tit-capital").value.replace(/[\s€]/g,"").replace(/\.(?=\d{3}(?:\D|$))/g,""));
+    if(m)$("af-tit-capital").value=m[1].replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+$)/g," ")+(m[2]&&+m[2]?","+m[2].padEnd(2,"0"):"");legalDessiner()});
+  $("af-tit-atteste").addEventListener("change",()=>{$("err").textContent=""});
+  $("lg-med-plus").addEventListener("click",()=>{$("lg-med").hidden=false;$("lg-med-plus").hidden=true;$("af-tit-mediateur").focus()});
+  /* Ce qui manque à un des 4 écrans : [message, champ], ou null. */
+  const PRESTATAIRE="Le nom de domaine doit être au nom de votre entreprise : HOOD et GreenRock, le prestataire, ne peuvent pas en être titulaires. Choisissez votre entreprise.";
+  function finManque(k){
+    if(k==="adresse"){
+      if(!domValide(txt("domaine")))return ["Choisissez une adresse de 2 à 63 caractères : lettres sans accents, chiffres ou tirets.",$("domaine")];
+      if($("af-dom-dispo").value==="pris")return ["Cette adresse est déjà prise : choisissez-en une libre.",$("domaine")];
+      if(!$("af-dom-dispo").value)return ["On vérifie que cette adresse est libre : un instant, puis cliquez de nouveau.",null]}
+    if(k==="entreprise"){if(!titValide())return titManque();
+      if(/\bgreen\s*rock\b/i.test(txt("af-tit-nom"))||/^hood\b/i.test(txt("af-tit-nom")))return [PRESTATAIRE,null]}
+    if(k==="legal"){const m=legalManque();if(m)return m;if(!legalPret())return ["Relisez vos mentions légales, puis validez.",null]}
+    return null}
+  /* Ramène le client à l'écran qui pose problème, avec le message. */
+  function finAller(k,m){afShow(afList().indexOf(k));$("err").textContent=m[0];if(k==="adresse")$("domaine").classList.toggle("bad",!!m[1]);if(m[1])m[1].focus()}
+  function afAdresse(){if(!txt("domaine"))$("domaine").value=(slug(txt("nom")).slice(0,63).replace(/-+$/,""))||"votrecommerce";domVerifier()}
   function afValider(){
-    if(!txt("domaine"))$("domaine").value=(slug(txt("nom")).slice(0,63).replace(/-+$/,""))||"votrecommerce";
-    domVerifier();titInit();
-    const dev=devChecked();
     const pr=window.HOOD_PARRAIN?window.HOOD_PARRAIN():"";
-    $("sum").innerHTML=(pr?`<div><span>Lien de parrainage<br><small class="hint">50 € de remise appliqués sur la page de paiement si le parrainage est valable (CGV, article 17).</small></span><b>− 50 €</b></div>`:"")+`<div><span>Création du site, L'Essentiel</span><b>290 €</b></div><div><span>Puis chaque mois, à partir du 2e mois : le 1er mois est compris dans les 290 €<br><small class="hint">Hébergement, domaine, sécurité. Sans engagement.</small></span><b>10 € / mois</b></div>`+
-      `<div><small class="hint">Prix nets. TVA non applicable, article 293 B du CGI.</small></div>`+
-      `<div><small class="hint"><b>Vous avez un code promo ?</b> Vous le saisirez à la page suivante, sur la page de paiement sécurisée Stripe (lien « Ajouter un code promotionnel »).</small></div>`;payPret()}
+    $("sum").innerHTML=`<div><span>Votre site<br><small class="hint">au nom de ${esc(txt("af-tit-nom"))}</small></span><b style="overflow-wrap:anywhere;text-align:right">${esc(domFull())}</b></div>`+
+      `<div><span>Aujourd'hui<br><small class="hint">création et premier mois compris</small></span><b>290 €</b></div>`+
+      (pr?`<div><span>Parrainage<br><small class="hint">remise appliquée à la page suivante si le parrainage est valable (CGV, article 17)</small></span><b>− 50 €</b></div>`:"")+
+      `<div><span>Puis, dès le 2e mois<br><small class="hint">sans engagement</small></span><b>10 € / mois</b></div>`+
+      `<div><small class="hint">Un code promo ? Vous le saisirez à la page suivante.</small></div>`;payPret()}
 
   /* ---- Envoi des photos pendant l'affinage (12 Nov. 2026) ----
      Les fichiers partent tout de suite dans l'espace privé de HOOD (dossier du
@@ -2036,20 +2154,25 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function upInit(){if(COMPTE.actif)return;
     const sm=$("af-photos-mine").closest("label").querySelector("small");if(sm)sm.textContent="Vous nous les envoyez juste après votre validation";form.querySelectorAll(".upz .drop").forEach(e=>e.hidden=true);form.querySelectorAll(".upz .up-off").forEach(e=>e.hidden=false)}
   function afShow(i){
-    const l=afList();i=Math.min(Math.max(i,0),l.length-1);$("af-i").value=i;const k=l[i],nq=l.length-1;suivi("finalisation_ecran",{ecran:k,position:i+1,total:nq+1});
+    const l=afList();i=Math.min(Math.max(i,0),l.length-1);/* HOO-269 : jamais un écran de fin avant que les précédents soient complets (ex. : retour de la page de paiement). */
+    if(AF_FIN.includes(l[i]))for(const p of AF_FIN.slice(0,AF_FIN.indexOf(l[i])))if(finManque(p)){i=l.indexOf(p);break}
+    $("af-i").value=i;const k=l[i],nf=AF_FIN.indexOf(k);suivi("finalisation_ecran",{ecran:k,position:i+1,total:l.length});
     form.querySelectorAll(".aq").forEach(el=>el.hidden=el.dataset.aq!==k);
-    $("meta").textContent=k==="valider"?"Dernière étape":k==="fin"?"Votre site est prêt":`Finalisation · question ${i+1} sur ${nq-1}`;
+    $("meta").textContent=nf>=0?`Mise en ligne · ${nf+1} sur ${AF_FIN.length}`:k==="fin"?"Votre site est prêt":`Finalisation · question ${i+1} sur ${l.indexOf("fin")}`;
     if(k!=="fin"&&retouche){retouche=false;rtSel=null;finTitres();render()}
     if(k==="fin"){finTitres();rtListeDraw()}
     scrollCible(k);
     [...$("progress").children].forEach(b=>b.classList.add("on"));
-    $("af-next").hidden=$("af-skip").hidden=k==="valider"||k==="fin";
+    $("af-next").hidden=k==="valider"||k==="fin";$("af-skip").hidden=nf>=0||k==="fin";$("af-next").textContent="Continuer";
+    if(k!=="valider")$("af-ligne-ok").checked=false;/* il revoit son site : il redit oui ensuite */
     $("af-back").textContent=i===0?"← Revoir mon site":"← Retour";
     if(k==="contact"&&!txt("af-contact")&&txt("email"))$("af-contact").value=txt("email");
     if(k==="horaires"&&!txt("af-fiche-google")&&ficheOk(txt("lien")))$("af-fiche-google").value=txt("lien");
-    $("af-mention").hidden=k==="fin"||k==="valider";
+    $("af-mention").hidden=k==="fin"||nf>=0;
     if(k==="photos")placesDessiner();if(k==="boutons")boutonsDessiner();
-    afTexts();afMore();afRows();upDraw("photos");upDraw("tarifs");if(k==="valider")afValider();
+    afTexts();afMore();afRows();upDraw("photos");upDraw("tarifs");if(k==="adresse")afAdresse();if(k==="entreprise")titInit();if(k==="legal")legalDessiner();if(k==="valider")afValider();
+    $("side-title").textContent=k==="valider"?"Votre site, tel qu'il sera en ligne":"Votre site";
+    if(apercuFinal||k==="valider"){apercuFinal=k==="valider";render()}
   }
   function afGo(d,passer){
     const kq=afList()[+$("af-i").value];
@@ -2059,7 +2182,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       $("err").textContent=txt("af-fiche-google")?"Ce lien ne ressemble pas à une fiche Google : sur Google Maps, ouvrez votre fiche, « Partager », puis « Copier le lien ».":"Collez le lien de votre fiche Google, pour qu'on reprenne les bons horaires.";return}
     if(d>0&&afList()[+$("af-i").value]==="contact"&&txt("af-contact")&&!(COMPTE.emailValide||(e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)))(txt("af-contact"))){
       $("af-contact").classList.add("bad");$("af-contact").focus();$("err").textContent="Cette adresse email ne semble pas complète.";return}
-    $("af-contact").classList.remove("bad");$("err").textContent="";
+    if(d>0&&kq==="legal"&&!legalManque())$("af-legal-texte").value=legalTexte(legalDonnees());
+    if(d>0&&AF_FIN.includes(kq)){const m=finManque(kq);if(m){if(kq==="adresse"&&!$("af-dom-dispo").value)domVerifier();$("err").textContent=m[0];if(m[1]){if(kq==="adresse")m[1].classList.add("bad");m[1].focus()}return}}
+    $("domaine").classList.remove("bad");$("af-contact").classList.remove("bad");$("err").textContent="";
     const i=+$("af-i").value+d;if(i<0){show(6);return}afShow(i);modifie=true;sauver();
     const q=form.querySelector(".aq:not([hidden])");if(q)q.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
@@ -2113,12 +2238,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function payErr(m){const e=$("pay-err");e.textContent=m||"";e.hidden=!m;if(m)e.scrollIntoView({block:"center",behavior:"smooth"})}
   $("pay").addEventListener("click",()=>{
     suivi("clic_payer",{});payErr("");
-    if(!domValide(txt("domaine"))){payErr("Choisissez une adresse de site de 2 à 63 caractères : lettres sans accents, chiffres ou tirets.");$("domaine").classList.add("bad");return}
-    if(!$("af-dom-dispo").value){payErr("On vérifie que cette adresse est libre : un instant, puis cliquez de nouveau.");domVerifier();return}
-    if($("af-dom-dispo").value==="pris"){payErr("Cette adresse est déjà prise : choisissez-en une libre.");$("domaine").classList.add("bad");$("domaine").focus();return}
-    if(!titValide()){const [m,el]=titManque();payErr(m);el.focus();return}
-    if(/\bgreen\s*rock\b/i.test(txt("af-tit-nom"))||/^hood\b/i.test(txt("af-tit-nom"))){payErr("Le nom de domaine doit être au nom de votre entreprise : HOOD et GreenRock, le prestataire, ne peuvent pas en être titulaires. Choisissez votre entreprise dans « Le titulaire ».");return}
+    for(const k of AF_FIN.slice(0,3)){const m=finManque(k);if(m){finAller(k,m);return}}
     $("domaine").classList.remove("bad");
+    if(!$("af-ligne-ok").checked){payErr("Cochez « Mon site me plaît, mettez-le en ligne » pour continuer.");$("af-ligne-ok").focus();return}
     if(LIEN_PAIEMENT&&!$("cgv-ok").checked){payErr("Cochez la case d'acceptation des CGV pour continuer.");$("cgv-ok").focus();return}
     if(LIEN_PAIEMENT){const go=()=>{location.href=LIEN_PAIEMENT+(LIEN_PAIEMENT.includes("?")?"&":"?")+"client_reference_id="+encodeURIComponent(orderRef())};
       /* On enregistre le projet sans le verrouiller : s'il revient de la page de paiement sans payer, il peut encore tout changer.
@@ -2135,7 +2257,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         cgv:"Cochez la case d'acceptation des CGV pour continuer.",
         email:"Votre adresse e-mail n'est pas valide : corrigez-la à l'étape « Votre entreprise », puis cliquez de nouveau sur Payer.",
         titulaire_nom:"Tapez vous-même le nom et l'adresse du siège de l'entreprise titulaire (pour une entreprise individuelle : votre prénom et votre nom), puis cliquez de nouveau sur Payer.",
-        titulaire_prestataire:"Le nom de domaine doit être au nom de votre entreprise : HOOD et GreenRock, le prestataire, ne peuvent pas en être titulaires. Choisissez votre entreprise dans « Le titulaire ».",
+        titulaire_prestataire:PRESTATAIRE,
+        validation:"Validez vos mentions légales et cochez « Mon site me plaît, mettez-le en ligne », puis cliquez de nouveau sur Payer.",
         sans_projet:"Nous n'avons pas pu enregistrer votre site avec cette adresse e-mail : plus de 10 sites commencés en 24 heures avec la même adresse (protection contre les robots), ou coupure de réseau. Écrivez-nous à contact@hood-web.com, on finalise avec vous.",stripe:"Le service de paiement ne répond pas. Réessayez dans un instant."};
       modifie=true;Promise.race([enregistrerMaintenant(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})
         .then(()=>COMPTE.payer?COMPTE.payer(etat(),CGV_VERSION):{motif:"non_configure"})
@@ -2144,8 +2267,10 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         .then(r=>{if(r&&r.url){location.href=r.url;return}
           /* HOO-149 : en paiement réel, jamais de repli vers la page de paiement d'essai (rien ne serait débité). */
           if(!r||REPLI.includes(r.motif)){if(!PAIEMENT_REEL){go();return}r={motif:"stripe"}}
-          if(r.motif==="domaine_pris"){$("af-dom-dispo").value="pris";domEtat("Cette adresse vient d'être prise : choisissez-en une autre.","dom-ko");$("domaine").classList.add("bad");payPret()}
-          $("pay").disabled=false;$("pay").textContent="Payer 290 €";payErr(MSG[r.motif]||MSG.stripe)});return}
+          $("pay").disabled=false;$("pay").textContent="Payer 290 €";
+          const ou={domaine:"adresse",domaine_pris:"adresse",titulaire:"entreprise",titulaire_nom:"entreprise",titulaire_prestataire:"entreprise"}[r.motif];
+          if(ou){finAller(ou,[MSG[r.motif],ou==="adresse"?$("domaine"):null]);if(r.motif==="domaine_pris"){domCache[domFull()]=Promise.resolve(false);domVerifier()}return}
+          payErr(MSG[r.motif]||MSG.stripe)});return}
     if(!COMPTE.actif){openMail("commande");return}
     $("pay").disabled=true;$("pay").textContent="Validation…";
     Promise.race([enregistrerMaintenant(),new Promise(r=>setTimeout(r,1500))])
@@ -2220,7 +2345,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     buildFamilySteps();
     form.querySelectorAll("input,textarea,select").forEach(el=>{
       if(!el.id||el.type==="file"||["q","email","recap"].includes(el.id))return;
-      if(el.type==="radio"||el.type==="checkbox"){if(el.name!=="metier"&&el.id!=="af-tit-atteste")el.checked=!!c[el.id]}else if(c[el.id]!==undefined)el.value=c[el.id]});
+      if(el.type==="radio"||el.type==="checkbox"){if(el.name!=="metier"&&!["af-tit-atteste","af-ligne-ok"].includes(el.id))el.checked=!!c[el.id]}else if(c[el.id]!==undefined)el.value=c[el.id]});
     /* Le modèle est enregistré par son nom de fichier (ex. : V01A-fleuriste.html), jamais recalculé. */
     if(c._modele){const t=[...form.querySelectorAll('input[name="tpl"]')].find(x=>x.value===c._modele);if(t)t.checked=true}
     secteurDuChoix();
@@ -2356,7 +2481,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const construirePourPilotage=async m=>{
       const c=m.champs;
       if(!c||typeof c!=="object"||Array.isArray(c)||!(c._metier||c.metier))return {ok:false,problemes:["réponses illisibles"]};
-      const mentions=typeof m.mentions==="string"?m.mentions.replace(/\s+/g," ").trim().slice(0,900).replace(/[.\s]+$/,""):"";
+      const mentions=typeof m.mentions==="string"?m.mentions.replace(/\s+/g," ").trim().slice(0,1400).replace(/[.\s]+$/,""):"";
       if(mentions.length<40)return {ok:false,problemes:["mentions légales incomplètes (titulaire du domaine)"]};
       Object.keys(apercus).forEach(k=>delete apercus[k]);
       (Array.isArray(m.photos)?m.photos:[]).filter(f=>typeof f==="string"&&PHOTO_NOM.test(f)).slice(0,12).forEach(f=>{apercus[f]="photos/"+f});
@@ -2364,9 +2489,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       const modele=tplKey();if(!modele)return {ok:false,problemes:["modèle introuvable"]};
       const avant=lvSansManques;lvSansManques=true;let html;
       try{html=await htmlLivre()}finally{lvSansManques=avant}
-      const d=new DOMParser().parseFromString(html,"text/html");
-      d.querySelectorAll('[data-hood-a-completer="mentions légales"]').forEach(x=>x.replaceWith(d.createTextNode(mentions)));
-      html="<!DOCTYPE html>\n"+d.documentElement.outerHTML;
+      html=mettreMentions(html,mentions);
       const pb=await controleLivraison(html);
       const utilisees=Object.keys(apercus).filter(f=>html.includes("photos/"+f));
       return pb.length?{ok:false,modele,problemes:pb}:{ok:true,modele,html,photos:utilisees}};
