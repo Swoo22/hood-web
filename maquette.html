@@ -2326,6 +2326,41 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));a.download="index.html";
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
   }
+  /* HOO-266 (16 déc. 2026) : construction en un clic depuis le pilotage de l'équipe.
+     /maquette?livrer=1&pilotage=1, ouvert dans un cadre caché du pilotage, reçoit par postMessage les réponses du projet
+     (complétées des infos reçues du client), la liste de ses photos et le texte des mentions légales (titulaire du domaine,
+     décision d'Aymeric du 16 déc.). Le site est construit comme dans l'outil ci-dessus, « Retirer ce qui manque encore »
+     coché, puis contrôlé (HOO-164). Le fichier n'est rendu que si le contrôle n'a rien trouvé ; sinon, la liste des problèmes.
+     Seules les origines du pilotage sont écoutées et reçoivent la réponse. Rien n'est envoyé ni enregistré ailleurs. */
+  const PILOTAGE_ORIGINES=["https://hood-pilotage.steve-8ad.workers.dev","https://admin.hood-web.com","https://pilotage.hood-web.com"];
+  const PHOTO_NOM=/^photo-\d{10,16}-[a-z0-9]{6}\.(?:jpg|png|webp)$/;
+  if(new URLSearchParams(location.search).has("livrer")&&new URLSearchParams(location.search).has("pilotage")&&window.parent!==window){
+    let file=Promise.resolve();
+    const construirePourPilotage=async m=>{
+      const c=m.champs;
+      if(!c||typeof c!=="object"||Array.isArray(c)||!(c._metier||c.metier))return {ok:false,problemes:["réponses illisibles"]};
+      const mentions=typeof m.mentions==="string"?m.mentions.replace(/\s+/g," ").trim().slice(0,900).replace(/[.\s]+$/,""):"";
+      if(mentions.length<40)return {ok:false,problemes:["mentions légales incomplètes (titulaire du domaine)"]};
+      Object.keys(apercus).forEach(k=>delete apercus[k]);
+      (Array.isArray(m.photos)?m.photos:[]).filter(f=>typeof f==="string"&&PHOTO_NOM.test(f)).slice(0,12).forEach(f=>{apercus[f]="photos/"+f});
+      remplir(c);lvChamps=c;await render();show(6);oublierLocal();
+      const modele=tplKey();if(!modele)return {ok:false,problemes:["modèle introuvable"]};
+      const avant=lvSansManques;lvSansManques=true;let html;
+      try{html=await htmlLivre()}finally{lvSansManques=avant}
+      const d=new DOMParser().parseFromString(html,"text/html");
+      d.querySelectorAll('[data-hood-a-completer="mentions légales"]').forEach(x=>x.replaceWith(d.createTextNode(mentions)));
+      html="<!DOCTYPE html>\n"+d.documentElement.outerHTML;
+      const pb=await controleLivraison(html);
+      const utilisees=Object.keys(apercus).filter(f=>html.includes("photos/"+f));
+      return pb.length?{ok:false,modele,problemes:pb}:{ok:true,modele,html,photos:utilisees}};
+    window.addEventListener("message",e=>{
+      if(!PILOTAGE_ORIGINES.includes(e.origin)||e.source!==window.parent)return;
+      const m=e.data;if(!m||m.hood!=="construire"||typeof m.id!=="string"||m.id.length>40)return;
+      file=file.then(()=>construirePourPilotage(m)).catch(x=>{console.warn("HOOD pilotage :",x);return {ok:false,problemes:["le site n'a pas pu être construit"]}})
+        .then(r=>{window.parent.postMessage(Object.assign({hood:"construit",id:m.id},r),e.origin)})});
+    let ref="";try{ref=new URL(document.referrer).origin}catch(e){}
+    if(PILOTAGE_ORIGINES.includes(ref))window.parent.postMessage({hood:"pret"},ref);
+  }
   /* Site déjà validé dans ce navigateur (réserve R6 de Justine) : on réaffiche « C'est validé ! » */
   try{const v=JSON.parse(localStorage.getItem("hood_valide")||"null");
     if(v&&v.dom&&!/[?&]reprendre=1\b/.test(location.search)){valide=true;$("ok-dom").textContent=String(v.dom).slice(0,70);document.body.classList.add("deja-valide");oublierLocal();show(9)}}catch(e){}

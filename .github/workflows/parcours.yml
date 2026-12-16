@@ -40,3 +40,5 @@ jobs:
           python tests/contact_lien_email.py
           # HOO-257 : construire et contrôler le site d'un client sans personne devant l'écran (outils/construire_site.py)
           python tests/construire_site.py
+          # HOO-266 : construction en un clic depuis le pilotage (mentions remplies, photos, autres origines ignorées)
+          python tests/construire_pilotage.py
