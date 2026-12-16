@@ -31,7 +31,8 @@
      les textes du client. Il est exclu de l'enregistrement : PostHog n'en garde qu'un cadre vide. */
   var BLOQUE = "#browser,#frame,.ph-no-capture,[data-bloque]";
   /* Outil de livraison (/maquette?livrer=1) : réponses réelles d'un client, jamais enregistré. */
-  var LIVRER = /[?&]livrer(=|&|$)/.test(location.search);
+  /* HOO-274 : pareil quand l'équipe modifie le site d'un client depuis le pilotage (&equipe=1). */
+  var LIVRER = /[?&](livrer|equipe)(=|&|$)/.test(location.search);
   var file = [];
   window.HOOD_SUIVI = function (nom, props) { file.push([nom, props || {}]); };
 
@@ -114,7 +115,7 @@
 
   function demarrer() {
     lienGerer();
-    if (!SITE || !CLE) { window.HOOD_SUIVI = function () {}; return; }
+    if (!SITE || !CLE || LIVRER) { window.HOOD_SUIVI = function () {}; return; }
     var mode = testeur ? "test" : choix && choix.c === "oui" ? "consenti" : choix && choix.c === "non" ? "refus" : "anonyme";
     if (mode === "anonyme") bandeau();
     if (mode === "refus") { window.HOOD_SUIVI = function () {}; effacerPostHog(); return; }

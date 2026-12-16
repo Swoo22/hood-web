@@ -135,7 +135,7 @@ input.bad{border-color:var(--danger)}
 .btn.ghost{background:transparent;color:var(--ink);padding-inline:10px}
 .btn.ghost:hover{text-decoration:underline}
 .btn.wide{width:100%}
-.btn.off{opacity:.45;cursor:not-allowed}
+.btn.off,.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
 .skip{margin-left:auto;font-size:14px;color:var(--muted);background:none;border:none;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
 .reassure{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--muted);font-weight:600}
@@ -264,6 +264,14 @@ input.bad{border-color:var(--danger)}
 .rt-l{display:grid;gap:6px;font-size:14px}.rt-l ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .rt-l li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .rt-l li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* HOO-273 : modifier un site en ligne */
+.md-choix{display:flex;flex-wrap:wrap;gap:8px}.md-choix button{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;min-height:46px;cursor:pointer}.md-choix button:hover,.md-choix button:focus-visible{border-color:var(--accent)}
+body.modifier .aq:focus{outline:none}
+body.modifier .free,body.modifier #reassure,body.modifier .side .note,body.modifier .tplname,body.modifier .progress,body.modifier #rt-aide,body.modifier #rt-fini,body.modifier #rt-question,body.modifier #rt-liste,body.modifier .md-cache,body.modifier #compte-note{display:none!important}
+.md-msg{padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:15px}.md-msg.ko{background:#fff1ea;color:#7a2a05}.md-msg ul{margin:6px 0 0;padding-left:18px}
+.md-bloc{display:grid;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.md-bloc textarea,.md-bloc input[type=text]{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;box-sizing:border-box;background:var(--card);color:var(--ink)}
+.md-gal{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.filebtn input[type=file]:disabled{cursor:wait}
 .rules{font-size:13px;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .rules b{color:var(--ink);font-size:13.5px}.rules ul{margin:4px 0 0;padding-left:18px;display:grid;gap:2px}
 .drop{position:relative;display:grid;justify-items:center;gap:4px;text-align:center;padding:20px 14px;border:1.5px dashed var(--line);border-radius:12px;background:var(--card);cursor:pointer}
@@ -347,7 +355,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
 #faq .faq-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer}
 </style>
 <script>if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)</script>
-<script src="suivi-tests.js?v=20261201a"></script>
+<script src="suivi-tests.js?v=20261216a"></script>
 <script src="/parrain.js?v=20261128a"></script>
 </head><body>
 
@@ -489,6 +497,8 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
             <div class="thumbs" id="af-th-photos"></div>
             <p class="hint" id="af-msg-photos" role="status" aria-live="polite"></p>
             <input type="hidden" id="af-photos-liste" value="">
+            <!-- HOO-273 : ajouter des photos à la galerie du site, une fois en ligne -->
+            <div class="md-gal" id="md-gal" hidden></div>
             <!-- 19 Nov. 2026 (retour de Steve : une photo d'ambiance arrivait dans les tarifs) : chaque modèle a ses
                  emplacements ; le client voit où va chaque photo et peut la déplacer. -->
             <div class="places" id="af-places" hidden></div>
@@ -592,7 +602,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
               <b id="rt-lab"></b>
               <ul class="rt-regles" id="rt-regles"></ul>
               <div id="rt-zone-txt"><textarea id="rt-txt" rows="3" maxlength="900" aria-labelledby="rt-lab"></textarea><div class="rt-wc" id="rt-wc"></div></div>
-              <div id="rt-zone-photo" hidden><label class="drop"><span class="plus" aria-hidden="true">+</span><b>Choisir une photo</b><span class="hint" id="rt-photo-hint">Au moins 1 000 pixels, en largeur de préférence.</span><input type="file" id="rt-photo" accept="image/jpeg,image/png,image/webp"></label></div>
+              <div id="rt-zone-photo" hidden><label class="drop"><span class="plus" aria-hidden="true">+</span><b>Choisir une photo</b><span class="hint" id="rt-photo-hint">Au moins 1 000 pixels, en largeur de préférence.</span><input type="file" id="rt-photo" accept="image/jpeg,image/png,image/webp"></label><div class="thumbs" id="rt-recues"></div></div>
               <p class="rt-msg" id="rt-msg" role="status" aria-live="polite"></p>
               <div class="rt-btns"><button type="button" class="btn primary" id="rt-ok">Valider la retouche</button><button type="button" class="btn line" id="rt-annuler">Annuler</button><button type="button" class="linkbtn" id="rt-orig" hidden>Remettre l'original</button></div>
             </div>
@@ -602,6 +612,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
           </div>
           <input type="hidden" id="af-retouches" value="">
           <input type="hidden" id="af-a-completer" value="">
+          <input type="hidden" id="af-gal-plus" value=""><input type="hidden" id="af-blocs" value=""><input type="hidden" id="af-pages" value="">
         </div>
         <!-- HOO-269 (demande de Steve, 16 déc. 2026) : tout est réglé avant de payer, en 4 écrans très courts, un seul geste par écran.
              Le client valide son site et ses mentions légales ; c'est cette version qui part en ligne après le paiement. -->
@@ -673,6 +684,30 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
             <p class="secure" id="cmd-secure">Paiement sécurisé par Stripe. TVA non applicable, article 293 B du CGI.</p>
             <button type="button" class="linkbtn" id="ask">J'ai une question</button>
           </div>
+        </div>
+        <!-- HOO-273 : modifier un site déjà en ligne (/maquette?modifier=1), depuis l'espace client -->
+        <div class="aq" tabindex="-1" data-aq="modif" hidden>
+          <h1>Modifiez <em>votre site</em>.</h1>
+          <p class="lead">Cliquez dans votre site sur un texte ou une photo. Ou choisissez ici.</p>
+          <!-- HOO-274 : en mode équipe, la demande du client, à recopier -->
+          <div class="md-bloc ph-no-capture" id="md-demande" hidden></div>
+          <div class="md-choix" id="md-choix"></div>
+          <div id="md-rt"></div>
+          <div class="rt-l ph-no-capture" id="md-liste" aria-live="polite"></div>
+          <button type="button" class="btn primary wide" id="md-publier" disabled>Publier</button>
+          <p class="hint" id="md-reste"></p>
+          <div class="md-msg" id="md-msg" role="status" aria-live="polite" hidden></div>
+          <a class="linkbtn" id="md-sortir" href="/espace">Retour à mon espace</a>
+        </div>
+        <div class="aq" tabindex="-1" data-aq="coordonnees" hidden>
+          <h1>Vos <em>coordonnées</em>.</h1>
+          <p class="lead">Celles que vos clients voient sur votre site.</p>
+          <div class="fields ph-no-capture" id="md-coord"></div>
+        </div>
+        <div class="aq" tabindex="-1" data-aq="blocs" hidden>
+          <h1>Vos <em>blocs</em>.</h1>
+          <p class="lead">Un titre, 150 mots et 6 photos au plus par bloc.</p>
+          <div id="md-blocs" class="ph-no-capture"></div>
         </div>
         <div class="anav" id="anav">
           <button type="button" class="btn ghost" id="af-back">← Retour</button>
@@ -755,7 +790,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
 </dialog>
 <div class="paybar" id="paybar"><button type="button" class="btn primary" id="pay-sticky">Je finalise mon site</button></div>
 
-<script src="compte.js?v=20261208a"></script>
+<script src="compte.js?v=20261216a"></script>
 <script>
 const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>[nom_commerce]<\/title>\n<style>\n:root{--fond:#fffdf9;--encre:#1f2a24;--doux:#6b746e;--rose:#c8566b;--vert:#e4efe7}\n*{box-sizing:border-box;margin:0}body{font-family:\"Palatino Linotype\",Palatino,\"Book Antiqua\",\"URW Palladio L\",serif;background:var(--fond);color:var(--encre);line-height:1.6}\n.s0{font-family:Arial,sans-serif;background:var(--encre);color:#fff;font-size:.82rem;text-align:center;padding:6px 16px}\nheader{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #eadfd3}\n.nom{font-size:1.2rem;letter-spacing:.04em}\n.btn{display:inline-block;font-family:Arial,sans-serif;font-weight:700;background:var(--rose);color:#fff;text-decoration:none;padding:11px 20px;border-radius:2px;border:0}\n.btn.l{background:none;color:var(--rose);border:1px solid var(--rose)}\n.s2{background:var(--vert);padding:48px 16px 96px;text-align:center}\n.s2 h1{font-size:2.3rem;font-weight:normal;line-height:1.15;max-width:760px;margin:auto}.s2 h1 em{color:var(--rose)}\n.sous{display:block;margin:12px 0 22px;color:var(--doux);font-style:italic}.sous::first-letter{text-transform:uppercase}\n.wrap{max-width:1040px;margin:-64px auto 0;padding:0 16px}\n.sv{background:#fff;border:1px solid #eadfd3;box-shadow:0 10px 30px rgba(0,0,0,.08);min-height:240px;display:grid;place-items:center;color:var(--doux);font-family:Arial,sans-serif;font-size:.9rem;text-align:center;padding:16px}\nsection{padding:40px 0}h2{font-weight:normal;font-size:1.7rem;margin-bottom:4px}\n.note{color:var(--doux);font-style:italic;margin-bottom:18px}\n.cartes{display:grid;gap:18px}.carte-s3{border-top:2px solid var(--rose);padding-top:10px}.carte-s3 h3{font-size:1.15rem;font-weight:normal}.carte-s3 p{color:var(--doux)}\n.horaires{list-style:none;padding:0}.horaires li{padding:6px 0;border-bottom:1px solid #eadfd3}\n.duo>div+div{margin-top:36px}\nfooter{text-align:center;font-family:Arial,sans-serif;font-size:.82rem;color:var(--doux);padding:24px 16px;border-top:1px solid #eadfd3}footer a{color:var(--encre)}\nbutton.btn{font:inherit;font-family:Arial,sans-serif;font-weight:700;cursor:pointer}.ment{margin-top:8px}.j{display:inline-block;min-width:6.5em}\n@media(min-width:820px){.s2 h1{font-size:3.4rem}.cartes{grid-template-columns:repeat(4,1fr)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}.duo>div+div{margin-top:0}}\n<\/style><\/head><body>\n<div class=\"s0\">Maquette préparée par HOOD pour [nom_commerce], visible jusqu'au [date_fin].<\/div>\n<header><span class=\"nom\">[nom_commerce]<\/span><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a><\/header>\n<div class=\"s2\"><h1>Votre <em>[métier]<\/em> à [ville].<\/h1><span class=\"sous\">[métier] à [ville]<\/span><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a> <a class=\"btn l\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/div>\n<main class=\"wrap\"><div class=\"sv\">Vue de la devanture, affichée par Google (Street View)<\/div>\n<section><h2>Nos prestations<\/h2><p class=\"note\">Exemples de prestations, à ajuster avec vous.<\/p>\n<!-- Cartes S3 : exemples de prestations du métier, à fournir par David (le N° 101 ne les écrit que pour plombier, électricien, salon ; service_n est réservé à la version 2 et au site final) --><div class=\"cartes\"><div class=\"carte-s3\"><h3>Exemple de prestation 1<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div class=\"carte-s3\"><h3>Exemple de prestation 2<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div class=\"carte-s3\"><h3>Exemple de prestation 3<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div class=\"carte-s3\"><h3>Exemple de prestation 4<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><\/div><\/section>\n<section class=\"duo\"><div><h2>Horaires<\/h2><ul class=\"horaires\"><li><span class=\"j\">Lundi<\/span> <span data-jour=\"lundi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mardi<\/span> <span data-jour=\"mardi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mercredi<\/span> <span data-jour=\"mercredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Jeudi<\/span> <span data-jour=\"jeudi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Vendredi<\/span> <span data-jour=\"vendredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Samedi<\/span> <span data-jour=\"samedi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Dimanche<\/span> <span data-jour=\"dimanche\">[horaires_jour]<\/span><\/li><\/ul><\/div><div><h2>À propos<\/h2><p>[nom_commerce], [métier] à [ville]. Horaires, adresse et téléphone : tout est sur cette page.<\/p><\/div><\/section>\n<section id=\"s6\" class=\"duo\"><div><h2>Adresse<\/h2><p>[adresse], [ville]<\/p><p style=\"margin-top:12px\"><button class=\"btn l carte\" type=\"button\" data-carte=\"google\">Afficher la carte<\/button> <a class=\"btn\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/p><\/div>\n<div><h2>Avis<\/h2><p style=\"margin-bottom:12px\"><a class=\"btn l\" href=\"[lien_fiche_google]\">Voir nos avis sur Google<\/a><\/p><h2>Contact<\/h2><a class=\"btn\" href=\"tel:[téléphone]\">Appeler le [téléphone]<\/a><\/div><\/section>\n<\/main>\n<footer><a href=\"#mentions\">Mentions légales<\/a> · Site de démonstration, non référencé.<p id=\"mentions\" class=\"ment\">Mentions légales : maquette de démonstration préparée par HOOD pour [nom_commerce], non référencée, visible jusqu'au [date_fin].<\/p><\/footer>\n<\/body><\/html>\n", "ardoise2": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>[nom_commerce]<\/title>\n<style>\n:root{--ardoise:#24362f;--craie:#f4f1e8;--doux:#b9c4bc;--jaune:#f2d06b;--bois:#8a6a4a}\n*{box-sizing:border-box;margin:0}body{font-family:Georgia,\"DejaVu Serif\",serif;background:var(--ardoise);color:var(--craie);line-height:1.6}\n.s0{font-family:Arial,sans-serif;background:var(--jaune);color:var(--ardoise);font-size:.82rem;text-align:center;padding:6px 16px}\nheader{text-align:center;padding:22px 16px;border-bottom:8px solid var(--bois)}\n.nom{font-size:1.6rem;font-style:italic;display:block;margin-bottom:10px}\n.btn{display:inline-block;font-family:Arial,sans-serif;font-weight:700;background:var(--jaune);color:var(--ardoise);text-decoration:none;padding:11px 20px;border-radius:24px;border:0}\n.btn.l{background:none;color:var(--jaune);border:2px dashed var(--jaune)}\n.wrap{max-width:900px;margin:auto;padding:0 16px}\n.s2{text-align:center;padding:40px 0}.s2 h1{font-size:2.1rem;font-style:italic;font-weight:normal;line-height:1.2}\n.sous{display:block;color:var(--doux);margin:10px 0 22px}.sous::first-letter{text-transform:uppercase}\n.sv{margin-top:28px;border:2px dashed rgba(244,241,232,.5);min-height:220px;display:grid;place-items:center;color:var(--doux);font-family:Arial,sans-serif;font-size:.9rem;text-align:center;padding:16px}\nsection{padding:32px 0;border-top:2px dashed rgba(244,241,232,.25)}\nh2{font-size:1.5rem;font-style:italic;font-weight:normal;color:var(--jaune);text-align:center;margin-bottom:6px}\n.note{color:var(--doux);text-align:center;font-size:.9rem;margin-bottom:18px}\n.menu{list-style:none;padding:0;max-width:620px;margin:auto}.menu li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 0;border-bottom:1px dotted rgba(244,241,232,.35)}\n.menu b{font-weight:normal;font-size:1.1rem}.menu span{color:var(--doux);font-size:.95rem}\n.horaires{list-style:none;padding:0;text-align:center}.horaires li{padding:4px 0}\n.centre{text-align:center}\nfooter{text-align:center;font-family:Arial,sans-serif;font-size:.82rem;color:var(--doux);padding:24px 16px;border-top:8px solid var(--bois)}footer a{color:var(--craie)}\nbutton.btn{font:inherit;font-family:Arial,sans-serif;font-weight:700;cursor:pointer}.ment{margin-top:8px}.j{display:inline-block;min-width:6.5em}\n@media(min-width:820px){.s2 h1{font-size:3.2rem}.paire{display:grid;grid-template-columns:1fr 1fr;gap:40px}}\n<\/style><\/head><body>\n<div class=\"s0\">Maquette préparée par HOOD pour [nom_commerce], visible jusqu'au [date_fin].<\/div>\n<header><span class=\"nom\">[nom_commerce]<\/span><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a><\/header>\n<main class=\"wrap\">\n<div class=\"s2\"><h1>[nom_commerce], [métier] près de chez vous.<\/h1><span class=\"sous\">[métier] à [ville]<\/span><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a> <a class=\"btn l\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><div class=\"sv\">Vue de la devanture, affichée par Google (Street View)<\/div><\/div>\n<section><h2>Ce que nous proposons<\/h2><p class=\"note\">Exemples de prestations, à ajuster avec vous.<\/p>\n<!-- Cartes S3 : exemples de prestations du métier, à fournir par David (le N° 101 ne les écrit que pour plombier, électricien, salon ; service_n est réservé à la version 2 et au site final) --><ul class=\"menu\"><li><b>Exemple de prestation 1<\/b><span>À fournir (David), selon le métier.<\/span><\/li><li><b>Exemple de prestation 2<\/b><span>À fournir (David), selon le métier.<\/span><\/li><li><b>Exemple de prestation 3<\/b><span>À fournir (David), selon le métier.<\/span><\/li><li><b>Exemple de prestation 4<\/b><span>À fournir (David), selon le métier.<\/span><\/li><\/ul><\/section>\n<section class=\"paire\"><div><h2>Horaires<\/h2><ul class=\"horaires\"><li><span class=\"j\">Lundi<\/span> <span data-jour=\"lundi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mardi<\/span> <span data-jour=\"mardi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mercredi<\/span> <span data-jour=\"mercredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Jeudi<\/span> <span data-jour=\"jeudi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Vendredi<\/span> <span data-jour=\"vendredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Samedi<\/span> <span data-jour=\"samedi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Dimanche<\/span> <span data-jour=\"dimanche\">[horaires_jour]<\/span><\/li><\/ul><\/div><div class=\"centre\"><h2>À propos<\/h2><p>[nom_commerce], [métier] à [ville]. Horaires, adresse et téléphone : tout est sur cette page.<\/p><\/div><\/section>\n<section id=\"s6\" class=\"centre\"><h2>Nous trouver<\/h2><p>[adresse], [ville]<\/p><p style=\"margin-top:12px\"><button class=\"btn l carte\" type=\"button\" data-carte=\"google\">Afficher la carte<\/button> <a class=\"btn\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/p><\/section>\n<section class=\"centre\"><h2>Ils en parlent<\/h2><a class=\"btn l\" href=\"[lien_fiche_google]\">Voir nos avis sur Google<\/a><\/section>\n<section class=\"centre\"><h2>Nous appeler<\/h2><a class=\"btn\" href=\"tel:[téléphone]\">Appeler le [téléphone]<\/a><\/section>\n<\/main>\n<footer><a href=\"#mentions\">Mentions légales<\/a> · Site de démonstration, non référencé.<p id=\"mentions\" class=\"ment\">Mentions légales : maquette de démonstration préparée par HOOD pour [nom_commerce], non référencée, visible jusqu'au [date_fin].<\/p><\/footer>\n<\/body><\/html>\n", "etiquette": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>[nom_commerce]<\/title>\n<style>\n:root{--fond:#fff6f2;--encre:#3a2b33;--doux:#7d6b74;--corail:#ef7b62;--menthe:#bfe6d8;--lilas:#e6dcf5}\n*{box-sizing:border-box;margin:0}body{font-family:\"Century Gothic\",\"Avenir Next\",Avenir,\"URW Gothic\",\"DejaVu Sans\",sans-serif;background:var(--fond);color:var(--encre);line-height:1.6}\n.s0{background:var(--lilas);font-size:.82rem;text-align:center;padding:6px 16px}\nheader{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}\n.nom{font-weight:bold;background:var(--menthe);padding:6px 14px;border-radius:999px}\n.btn{display:inline-block;font-weight:bold;background:var(--corail);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;border:0}\n.btn.l{background:#fff;color:var(--corail);border:2px solid var(--corail)}\n.wrap{max-width:1000px;margin:auto;padding:0 16px}\n.s2{padding:32px 0 24px}.s2 h1{font-size:2.2rem;line-height:1.15}.s2 h1::first-letter{text-transform:uppercase}\n.sous{display:inline-block;margin:12px 0 20px;color:var(--doux)}.sous::first-letter{text-transform:uppercase}\n.sv{margin-top:24px;background:var(--menthe);border-radius:28px;min-height:220px;display:grid;place-items:center;color:var(--encre);font-size:.9rem;text-align:center;padding:16px}\nsection{margin:28px 0;background:#fff;border-radius:24px;padding:28px 20px;box-shadow:0 2px 0 rgba(58,43,51,.08)}\n.tag{display:inline-block;background:var(--corail);color:#fff;font-size:.8rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;transform:rotate(-3deg);margin-bottom:10px}\nh2{font-size:1.4rem;margin-bottom:6px}.note{color:var(--doux);font-size:.85rem;margin-bottom:16px}\n.pilules{display:grid;gap:12px}.pilule{background:var(--lilas);border-radius:20px;padding:14px 18px}.pilule h3{font-size:1rem}\n.horaires{list-style:none;padding:0}.horaires li{padding:5px 0}\nfooter{text-align:center;font-size:.82rem;color:var(--doux);padding:24px 16px}footer a{color:var(--encre)}\nbutton.btn{font:inherit;font-weight:700;cursor:pointer}.ment{margin-top:8px}.j{display:inline-block;min-width:6.5em}\n@media(min-width:820px){.s2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 0 24px}.s2 h1{font-size:3rem}.sv{margin:0;min-height:320px}.pilules{grid-template-columns:1fr 1fr}.bas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.bas section{margin:0}}\n<\/style><\/head><body>\n<div class=\"s0\">Maquette préparée par HOOD pour [nom_commerce], visible jusqu'au [date_fin].<\/div>\n<header><span class=\"nom\">[nom_commerce]<\/span><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a><\/header>\n<main class=\"wrap\">\n<div class=\"s2\"><div><h1>[métier] à [ville] : appelez [nom_commerce].<\/h1><span class=\"sous\">[métier] à [ville]<\/span><br><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a> <a class=\"btn l\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/div><div class=\"sv\">Vue de la devanture, affichée par Google (Street View)<\/div><\/div>\n<section><span class=\"tag\">Prestations<\/span><h2>Au comptoir<\/h2><p class=\"note\">Exemples de prestations, à ajuster avec vous.<\/p>\n<!-- Cartes S3 : exemples de prestations du métier, à fournir par David (le N° 101 ne les écrit que pour plombier, électricien, salon ; service_n est réservé à la version 2 et au site final) --><div class=\"pilules\"><div class=\"pilule\"><h3>Exemple de prestation 1<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div class=\"pilule\"><h3>Exemple de prestation 2<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div class=\"pilule\"><h3>Exemple de prestation 3<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div class=\"pilule\"><h3>Exemple de prestation 4<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><\/div><\/section>\n<div class=\"bas\">\n<section><span class=\"tag\">Horaires<\/span><h2>Quand venir<\/h2><ul class=\"horaires\"><li><span class=\"j\">Lundi<\/span> <span data-jour=\"lundi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mardi<\/span> <span data-jour=\"mardi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mercredi<\/span> <span data-jour=\"mercredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Jeudi<\/span> <span data-jour=\"jeudi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Vendredi<\/span> <span data-jour=\"vendredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Samedi<\/span> <span data-jour=\"samedi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Dimanche<\/span> <span data-jour=\"dimanche\">[horaires_jour]<\/span><\/li><\/ul><\/section>\n<section id=\"s6\"><span class=\"tag\">Adresse<\/span><h2>Venir nous voir<\/h2><p>[adresse], [ville]<\/p><p style=\"margin-top:12px\"><button class=\"btn l carte\" type=\"button\" data-carte=\"google\">Afficher la carte<\/button><\/p><p style=\"margin-top:8px\"><a class=\"btn\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/p><\/section>\n<section><span class=\"tag\">Contact<\/span><h2>Nous joindre<\/h2><p style=\"margin-bottom:12px\"><a class=\"btn\" href=\"tel:[téléphone]\">Appeler le [téléphone]<\/a><\/p><a class=\"btn l\" href=\"[lien_fiche_google]\">Voir nos avis sur Google<\/a><\/section>\n<\/div>\n<section><span class=\"tag\">À propos<\/span><h2>Le commerce<\/h2><p>[nom_commerce], [métier] à [ville]. Horaires, adresse et téléphone : tout est sur cette page.<\/p><\/section>\n<\/main>\n<footer><a href=\"#mentions\">Mentions légales<\/a> · Site de démonstration, non référencé.<p id=\"mentions\" class=\"ment\">Mentions légales : maquette de démonstration préparée par HOOD pour [nom_commerce], non référencée, visible jusqu'au [date_fin].<\/p><\/footer>\n<\/body><\/html>\n", "registre": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>[nom_commerce]<\/title>\n<style>\n:root{--papier:#fbfaf7;--encre:#111;--doux:#555;--rouge:#b3261e;--filet:#cfcac0}\n*{box-sizing:border-box;margin:0}body{font-family:\"Times New Roman\",Times,\"Liberation Serif\",serif;background:var(--papier);color:var(--encre);line-height:1.55;font-size:17px}\n.s0{font-family:Arial,sans-serif;background:var(--rouge);color:#fff;font-size:.78rem;text-align:center;padding:6px 16px}\nheader{text-align:center;padding:20px 16px 12px;border-bottom:4px double var(--encre);max-width:1100px;margin:0 16px}\n.nom{font-size:2rem;font-weight:bold;letter-spacing:.02em;display:block}\n.date{font-family:Arial,sans-serif;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--doux);margin-top:6px}\n.btn{display:inline-block;font-family:Arial,sans-serif;font-weight:700;font-size:.9rem;background:var(--encre);color:#fff;text-decoration:none;padding:10px 18px;border:0}\n.btn.l{background:none;color:var(--encre);border:1px solid var(--encre)}.btn.r{background:var(--rouge)}\n.wrap{max-width:1100px;margin:auto;padding:0 16px}\n.une{padding:24px 0;border-bottom:1px solid var(--encre)}\n.une h1{font-size:2.3rem;line-height:1.1}\n.sous{display:block;font-style:italic;color:var(--doux);margin:8px 0 16px}.sous::first-letter{text-transform:uppercase}\n.sv{margin-top:20px;border:1px solid var(--encre);min-height:220px;display:grid;place-items:center;color:var(--doux);font-family:Arial,sans-serif;font-size:.85rem;text-align:center;padding:16px;background:#efede8}\n.cols>div{padding:20px 0;border-bottom:1px solid var(--filet)}\nh2{font-family:Arial,sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.15em;color:var(--rouge);margin-bottom:8px}\n.note{font-style:italic;color:var(--doux);font-size:.9rem;margin-bottom:8px}\ndl dt{font-weight:bold;margin-top:8px}dl dd{margin:0;color:var(--doux)}\n.horaires{list-style:none;padding:0}.horaires li{padding:2px 0}\nfooter{text-align:center;font-family:Arial,sans-serif;font-size:.78rem;color:var(--doux);padding:20px 16px;border-top:4px double var(--encre);margin-top:24px}footer a{color:var(--encre)}\nbutton.btn{font-size:.9rem;font-family:Arial,sans-serif;font-weight:700;cursor:pointer}.ment{margin-top:8px}.j{display:inline-block;min-width:6.5em}\n@media(min-width:860px){header{margin:0 auto}.une{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:end}.une h1{font-size:3.6rem}.sv{margin:0}.cols{display:grid;grid-template-columns:repeat(3,1fr)}.cols>div{padding:20px;border-bottom:0;border-left:1px solid var(--filet)}.cols>div:first-child{border-left:0;padding-left:0}}\n<\/style><\/head><body>\n<div class=\"s0\">Maquette préparée par HOOD pour [nom_commerce], visible jusqu'au [date_fin].<\/div>\n<header><span class=\"nom\">[nom_commerce]<\/span><div class=\"date\">[métier] · [ville]<\/div><p style=\"margin-top:12px\"><a class=\"btn r\" href=\"tel:[téléphone]\">Appeler<\/a><\/p><\/header>\n<main class=\"wrap\">\n<div class=\"une\"><div><h1>[nom_commerce], près de chez vous, à [ville].<\/h1><span class=\"sous\">[métier] à [ville]<\/span><a class=\"btn r\" href=\"tel:[téléphone]\">Appeler<\/a> <a class=\"btn l\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/div><div class=\"sv\">Vue de la devanture, affichée par Google (Street View)<\/div><\/div>\n<div class=\"cols\">\n<div><h2>Nos services<\/h2><p class=\"note\">Exemples de prestations, à ajuster avec vous.<\/p><!-- Cartes S3 : exemples de prestations du métier, à fournir par David (le N° 101 ne les écrit que pour plombier, électricien, salon ; service_n est réservé à la version 2 et au site final) --><dl><dt>Exemple de prestation 1<\/dt><dd>À fournir (David), selon le métier.<\/dd><dt>Exemple de prestation 2<\/dt><dd>À fournir (David), selon le métier.<\/dd><dt>Exemple de prestation 3<\/dt><dd>À fournir (David), selon le métier.<\/dd><dt>Exemple de prestation 4<\/dt><dd>À fournir (David), selon le métier.<\/dd><\/dl><\/div>\n<div><h2>Horaires<\/h2><ul class=\"horaires\"><li><span class=\"j\">Lundi<\/span> <span data-jour=\"lundi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mardi<\/span> <span data-jour=\"mardi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mercredi<\/span> <span data-jour=\"mercredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Jeudi<\/span> <span data-jour=\"jeudi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Vendredi<\/span> <span data-jour=\"vendredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Samedi<\/span> <span data-jour=\"samedi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Dimanche<\/span> <span data-jour=\"dimanche\">[horaires_jour]<\/span><\/li><\/ul><h2 style=\"margin-top:20px\">À propos<\/h2><p>[nom_commerce], [métier] à [ville]. Horaires, adresse et téléphone : tout est sur cette page.<\/p><\/div>\n<div id=\"s6\"><h2>Adresse<\/h2><p>[adresse], [ville]<\/p><p style=\"margin:10px 0 20px\"><button class=\"btn l carte\" type=\"button\" data-carte=\"google\">Afficher la carte<\/button> <a class=\"btn\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/p><h2>Avis<\/h2><p style=\"margin-bottom:20px\"><a class=\"btn l\" href=\"[lien_fiche_google]\">Voir nos avis sur Google<\/a><\/p><h2>Contact<\/h2><a class=\"btn r\" href=\"tel:[téléphone]\">Appeler le [téléphone]<\/a><\/div>\n<\/div>\n<\/main>\n<footer><a href=\"#mentions\">Mentions légales<\/a> · Site de démonstration, non référencé.<p id=\"mentions\" class=\"ment\">Mentions légales : maquette de démonstration préparée par HOOD pour [nom_commerce], non référencée, visible jusqu'au [date_fin].<\/p><\/footer>\n<\/body><\/html>\n", "mosaique": "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>[nom_commerce]<\/title>\n<style>\n:root{--fond:#f4f6f5;--encre:#18322f;--doux:#5d706d;--sarcelle:#1f7a72;--moutarde:#e7b53c;--blanc:#fff}\n*{box-sizing:border-box;margin:0}body{font-family:Tahoma,\"Segoe UI\",\"DejaVu Sans\",sans-serif;background:var(--fond);color:var(--encre);line-height:1.55}\n.s0{background:var(--moutarde);font-size:.82rem;text-align:center;padding:6px 16px}\nheader{position:sticky;top:0;z-index:2;background:var(--sarcelle);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}\n.nom{font-weight:bold}nav{display:none}nav a{color:#fff;text-decoration:none;margin-right:16px;font-size:.9rem}\n.btn{display:inline-block;font-weight:bold;background:var(--moutarde);color:var(--encre);text-decoration:none;padding:10px 18px;border-radius:10px;border:0}\n.btn.l{background:var(--blanc);color:var(--sarcelle);border:2px solid var(--sarcelle)}\n.grille{max-width:1160px;margin:auto;padding:16px;display:grid;gap:14px}\n.tuile{background:var(--blanc);border-radius:16px;padding:22px}\n.t-hero{background:var(--sarcelle);color:#fff}.t-hero h1{font-size:2rem;line-height:1.15}\n.sous{display:block;margin:10px 0 18px;opacity:.85}.sous::first-letter{text-transform:uppercase}\n.sv{min-height:220px;display:grid;place-items:center;color:var(--doux);font-size:.9rem;text-align:center;background:repeating-linear-gradient(-45deg,#e9eeec 0 14px,#f4f6f5 14px 28px)}\n.t-mout{background:var(--moutarde)}\nh2{font-size:1.15rem;margin-bottom:8px}.note{color:var(--doux);font-size:.82rem;margin-bottom:12px}\n.svc{display:grid;gap:10px}.svc div{border-left:4px solid var(--moutarde);padding-left:12px}.svc h3{font-size:1rem}.svc p{color:var(--doux);font-size:.95rem}\n.horaires{list-style:none;padding:0}.horaires li{padding:3px 0}\nfooter{text-align:center;font-size:.82rem;color:var(--doux);padding:20px 16px}footer a{color:var(--encre)}\nbutton.btn{font:inherit;font-weight:700;cursor:pointer}.ment{margin-top:8px}.j{display:inline-block;min-width:6.5em}\n@media(min-width:900px){nav{display:block}.grille{grid-template-columns:repeat(4,1fr)}.t-hero{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:center}.t-hero h1{font-size:3rem}.sv{grid-column:span 2;grid-row:span 2}.t-svc{grid-column:span 2}.svc{grid-template-columns:1fr 1fr}}\n<\/style><\/head><body>\n<div class=\"s0\">Maquette préparée par HOOD pour [nom_commerce], visible jusqu'au [date_fin].<\/div>\n<header><span class=\"nom\">[nom_commerce]<\/span><nav><a href=\"#svc\">Prestations<\/a><a href=\"#hor\">Horaires<\/a><a href=\"#s6\">Adresse<\/a><\/nav><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a><\/header>\n<main class=\"grille\">\n<div class=\"tuile t-hero\"><h1>Tout sur [nom_commerce], en une page.<\/h1><span class=\"sous\">[métier] à [ville]<\/span><div><a class=\"btn\" href=\"tel:[téléphone]\">Appeler<\/a> <a class=\"btn l\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/div><\/div>\n<div class=\"tuile sv\">Vue de la devanture, affichée par Google (Street View)<\/div>\n<div class=\"tuile t-svc\" id=\"svc\"><h2>Nos prestations<\/h2><p class=\"note\">Exemples de prestations, à ajuster avec vous.<\/p><!-- Cartes S3 : exemples de prestations du métier, à fournir par David (le N° 101 ne les écrit que pour plombier, électricien, salon ; service_n est réservé à la version 2 et au site final) --><div class=\"svc\"><div><h3>Exemple de prestation 1<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div><h3>Exemple de prestation 2<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div><h3>Exemple de prestation 3<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><div><h3>Exemple de prestation 4<\/h3><p>À fournir (David), selon le métier.<\/p><\/div><\/div><\/div>\n<div class=\"tuile t-mout\" id=\"hor\"><h2>Horaires<\/h2><ul class=\"horaires\"><li><span class=\"j\">Lundi<\/span> <span data-jour=\"lundi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mardi<\/span> <span data-jour=\"mardi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Mercredi<\/span> <span data-jour=\"mercredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Jeudi<\/span> <span data-jour=\"jeudi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Vendredi<\/span> <span data-jour=\"vendredi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Samedi<\/span> <span data-jour=\"samedi\">[horaires_jour]<\/span><\/li><li><span class=\"j\">Dimanche<\/span> <span data-jour=\"dimanche\">[horaires_jour]<\/span><\/li><\/ul><\/div>\n<div class=\"tuile\"><h2>À propos<\/h2><p>[nom_commerce], [métier] à [ville]. Horaires, adresse et téléphone : tout est sur cette page.<\/p><\/div>\n<div class=\"tuile\" id=\"s6\"><h2>Adresse<\/h2><p>[adresse], [ville]<\/p><p style=\"margin-top:10px\"><button class=\"btn l carte\" type=\"button\" data-carte=\"google\">Afficher la carte<\/button><\/p><p style=\"margin-top:8px\"><a class=\"btn\" href=\"https://www.google.com/maps/dir/?api=1&amp;destination=[adresse]\">Itinéraire<\/a><\/p><\/div>\n<div class=\"tuile t-svc\"><h2>Avis<\/h2><a class=\"btn l\" href=\"[lien_fiche_google]\">Voir nos avis sur Google<\/a><\/div>\n<div class=\"tuile t-mout\" style=\"grid-column:1/-1;text-align:center\"><h2>Contact<\/h2><a class=\"btn l\" href=\"tel:[téléphone]\">Appeler le [téléphone]<\/a><\/div>\n<\/main>\n<footer><a href=\"#mentions\">Mentions légales<\/a> · Site de démonstration, non référencé.<p id=\"mentions\" class=\"ment\">Mentions légales : maquette de démonstration préparée par HOOD pour [nom_commerce], non référencée, visible jusqu'au [date_fin].<\/p><\/footer>\n<\/body><\/html>\n"};
 (function(){
@@ -1021,7 +1056,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function retirerManques(d){
     const court=(el,sauf)=>{const c=el.cloneNode(true);if(sauf){const s=[...c.querySelectorAll("*")].find(x=>x.isEqualNode(sauf));if(s)s.remove()}return c.textContent.replace(/\s+/g," ").trim().length<=28};
     const lienVivant=(el,sauf)=>[...el.querySelectorAll("a[href],button")].some(x=>!sauf.contains(x)&&!(x.tagName==="A"&&(x.getAttribute("href")||"#")==="#"));
-    const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4)c=c.parentElement;return c};
+    /* HOO-273 : une galerie à moitié remplie garde les photos du client ; seules les places vides partent (avant : toute la galerie). */
+    const photosAcote=(x,c)=>x.getAttribute("data-hood-a-completer")==="vos photos"&&[...c.parentElement.children].some(y=>y!==c&&[y,...y.querySelectorAll("*")].some(z=>z.style.backgroundImage&&!z.hasAttribute("data-hood-a-completer")));
+    const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4&&!photosAcote(x,c))c=c.parentElement;return c};
     d.querySelectorAll("[data-hood-a-completer]").forEach(x=>{if(x.isConnected&&!["mentions légales","votre n° ADELI ou RPPS"].includes(x.getAttribute("data-hood-a-completer")))monter(x).remove()});
     d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]").forEach(a=>{const h=a.getAttribute("href");if(a.isConnected&&(!h||h==="#")&&!/\blogo\b/.test(a.className))a.remove()});
     d.querySelectorAll("table").forEach(t=>{if(t.isConnected&&!t.querySelector("td,th"))t.remove()});
@@ -1030,10 +1067,10 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     d.querySelectorAll("a").forEach(a=>{const h=(a.getAttribute("href")||"").trim();if(!a.isConnected||(h&&h!=="#"))return;
       if(/\b(logo|brand)\b/.test(a.className||"")||a.querySelector("img")||(marque&&(a===marque||a.contains(marque)||marque.contains(a)))){a.setAttribute("href","./");return}
       const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
-    /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui */
-    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
-    /* HOO-269 : une partie dont tout le contenu a été retiré ne laisse pas de bande vide (titre seul, ou plus rien de visible). */
     const w=d.defaultView,visuel=e=>!!e.querySelector("img,svg,iframe,video,picture,canvas")||[e,...e.querySelectorAll("*")].some(x=>{try{return /url\(/.test(w.getComputedStyle(x).backgroundImage||"")}catch(z){return false}});
+    /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui ; une galerie de photos n'est pas vide (HOO-273) */
+    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe")&&!visuel(p))p.remove()});
+    /* HOO-269 : une partie dont tout le contenu a été retiré ne laisse pas de bande vide (titre seul, ou plus rien de visible). */
     d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected)return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
       if((!t||t===tit)&&!visuel(sec)&&!sec.querySelector("a[href]:not([href='#']),button,form"))sec.remove()});
     let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&e.children.length===0){e.remove();encore=true}})}
@@ -1074,7 +1111,12 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* « Plombier · Rouen ·  · 02 35… » : un séparateur en trop quand une information a été retirée */
     const tw=d.createTreeWalker(pied,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode()))if(/·\s*·/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/·(?:\s*·)+/g,"·");
     if(!/©/.test(pied.textContent)){const cp=d.createElement("p");cp.style.cssText="margin:8px 0 0;font-size:.8em;opacity:.7";cp.textContent="© "+new Date().getFullYear()+" "+txt("nom");(pied.querySelector(".wrap")||pied).appendChild(cp)}
-    return {html:"<!DOCTYPE html>\n"+d.documentElement.outerHTML,fichiers:pagesLegales(d,texte)}}
+    /* HOO-273 : les pages en plus, avec le lien de chacune en bas de page (sur téléphone, le menu est souvent replié). */
+    const plus=pagesPlus(),fichiers=pagesLegales(d,texte);
+    plus.forEach(g=>{const a=m[0].cloneNode(true);a.textContent=norm1(g.o);a.setAttribute("href",g.s+".html");m[0].before(a," · ")});
+    plus.forEach(g=>{fichiers["/"+g.s+".html"]=pagePlus(d,g)});
+    d.body.removeAttribute("data-hood-tete");
+    return {html:"<!DOCTYPE html>\n"+d.documentElement.outerHTML,fichiers}}
   /* HOO-269 : au moment de payer, l'aperçu est le site tel qu'il partira en ligne, construit par les mêmes fonctions que la livraison. */
   let apercuFinal=false,apercuPages={},apercuHaut=0;
   /* Dans cet aperçu, les liens ne quittent pas la page, sauf « Mentions légales », « Confidentialité » et « Retour au site », qui marchent
@@ -1164,7 +1206,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* HOO-269 : casse ignorée (H18 écrit « THERMIA », le catalogue « Thermia »), puis repli sur la classe « logo » / « brand » de l'en-tête. */
     let c=[...hd.querySelectorAll("*")].filter(x=>tok&&x.textContent.toLowerCase().includes(tok.toLowerCase())&&court(x)).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
     if(!c)c=[...hd.querySelectorAll(".logo,.brand,[class*=logo],[class*=brand]")].find(court);
-    if(!c)return null;while(c.parentElement&&c.parentElement!==hd&&c.parentElement.textContent.trim().length<=Math.max(40,want.length+6))c=c.parentElement;return c;
+    /* HOO-273 : on ne remonte jamais jusqu'au bloc qui contient le menu (avant : menu effacé sur 23 modèles au menu court). */
+    const menuAcote=p=>[...p.querySelectorAll("nav,a,button")].some(x=>!c.contains(x)&&!x.contains(c));
+    if(!c)return null;while(c.parentElement&&c.parentElement!==hd&&!menuAcote(c.parentElement)&&c.parentElement.textContent.trim().length<=Math.max(40,want.length+6))c=c.parentElement;return c;
   }
   function optionSections(doc,svc){
     const opts=[...form.querySelectorAll('input[name="opt"]:checked')].map(i=>i.value);if(!opts.length)return;
@@ -1387,6 +1431,64 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   }
   /* HOO-201 : « près de Évreux » devient « près d'Évreux » (élision devant une voyelle). Le h n'est pas traité : muet ou aspiré, on ne peut pas le savoir. */
   const avecVille=(s,v)=>s.replace(/\b([dD])e \{ville\}/g,(a,d)=>/^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(v)?d+"'{ville}":a).replace("{ville}",v);
+  /* ==== HOO-273 : ce qui s'ajoute après la mise en ligne (CGV v3, annexe A) ====
+     af-gal-plus : photos ajoutées à la galerie du site. af-blocs : blocs (1 titre, 150 mots, 6 photos au plus), sur l'accueil
+     ou sur une page en plus. af-pages : pages en plus et leur onglet. Posés en dernier : les clés des retouches ne bougent pas. */
+  const listeJson=id=>{try{const l=JSON.parse($(id).value.trim()||"[]");return Array.isArray(l)?l:[]}catch(e){return []}};
+  const blocs=()=>listeJson("af-blocs").filter(b=>b&&typeof b.id==="string"&&typeof b.t==="string").slice(0,30);
+  const pagesPlus=()=>listeJson("af-pages").filter(g=>g&&/^[a-z][a-z-]{1,38}[a-z]$/.test(g.s||"")&&typeof g.o==="string").slice(0,6);
+  const blocHtml=b=>{const ph=(Array.isArray(b.p)?b.p:[]).filter(f=>apercus[f]).slice(0,6);
+    return (norm1(b.x)?`<p style="white-space:pre-line;max-width:70ch;margin:0 0 4px">${esc(String(b.x).trim())}</p>`:"")
+      +(ph.length?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,${ph.length===1?480:240}px),1fr));gap:12px;margin-top:18px">${ph.map((f,i)=>`<div role="img" aria-label="${esc(norm1(b.t))}${ph.length>1?", photo "+(i+1):""}" style="aspect-ratio:4/3;border-radius:8px;background:url('${esc(apercus[f])}') center/cover"></div>`).join("")}</div>`:"")};
+  /* La galerie du site : des photos côte à côte, sans titre ni prix à côté. */
+  function galerieDuSite(doc){
+    if(doc._hoodGal!==undefined)return doc._hoodGal;
+    const groupes=new Map(),els=[...photoEls(doc),...doc.querySelectorAll(".hood-ph")];
+    els.forEach(el=>{let it=el;for(let n=0;n<3&&it.parentElement&&it.parentElement!==doc.body;n++){const pa=it.parentElement,freres=[...pa.children].filter(c=>els.some(x=>c===x||c.contains(x)));
+      if(freres.length>=3&&freres.length===pa.children.length){if(!groupes.has(pa))groupes.set(pa,freres);break}if(pa.children.length>1)break;it=pa}});
+    let mieux=null;groupes.forEach((items,cont)=>{if(cont.querySelector("h1,h2,h3,h4,button,a")||/€/.test(cont.textContent))return;
+      const titre=((cont.closest("section")||cont).querySelector("h2")||{}).textContent||"",note=(SEC_MODELE.galerie.test(norm1(titre))||cont.querySelector(".hood-ph")?10:0)+items.length;
+      if(!mieux||note>mieux.note)mieux={cont,items,note}});
+    return doc._hoodGal=mieux}
+  function ajoutsApres(doc){
+    const plus=listeJson("af-gal-plus").filter(f=>apercus[f]).slice(0,6),g=plus.length&&galerieDuSite(doc);
+    if(g){const modele=g.items[g.items.length-1];plus.slice().reverse().forEach(f=>{const c=modele.cloneNode(true);
+      [c,...c.querySelectorAll("*")].forEach(x=>{["data-hood-edit","data-hood-a-completer","id"].forEach(a=>x.removeAttribute(a));x.classList.remove("hood-fait","hood-sel","hood-ph")});
+      const tw=doc.createTreeWalker(c,NodeFilter.SHOW_TEXT),nx=[];while(tw.nextNode())nx.push(tw.currentNode);nx.forEach(x=>x.remove());
+      c.setAttribute("data-hood","galerie-plus");modele.after(c);
+      const cible=[c,...c.querySelectorAll("*")].find(x=>/url\(/.test(doc.defaultView.getComputedStyle(x).backgroundImage||""))||c;mettrePhoto(doc,cible,apercus[f])})}
+    blocs().filter(b=>!b.pg).forEach(b=>{ajoutSection(doc,"bloc",norm1(b.t),blocHtml(b));const s=[...doc.querySelectorAll('[data-hood="bloc"]')].pop();if(s)s.id="hood-"+b.id});
+    const pages=pagesPlus();if(!pages.length)return;
+    /* L'onglet : une copie du dernier onglet du menu (pas d'un bouton), puis le même lien en bas de page, pour les téléphones. */
+    const nav=doc.querySelector("nav"),bouton=/btn|button|cta/i,liens=nav?[...nav.querySelectorAll("a")].filter(a=>!bouton.test(a.className||"")&&norm1(a.textContent)&&!a.querySelector("img,svg")):[];
+    let apres=liens[liens.length-1]||null;
+    const ref=apres||nav||doc.querySelector("header"),cs=ref&&doc.defaultView.getComputedStyle(ref);
+    /* Pour les pages en plus : un en-tête clair posé sur une grande photo a besoin d'un fond. */
+    if(cs){const lum=c=>{const m=(c||"").match(/[\d.]+/g);return m?(0.299*m[0]+0.587*m[1]+0.114*m[2])/255:0},hd=doc.querySelector("header")||nav;
+      let fond=hd,opaque="";while(fond&&!opaque){const bg=doc.defaultView.getComputedStyle(fond).backgroundColor;if(!/rgba\(.*, 0\)|transparent/.test(bg))opaque=bg;fond=fond.parentElement}
+      const sous=doc.defaultView.getComputedStyle(hd);doc.body.setAttribute("data-hood-tete",JSON.stringify({clair:lum(cs.color)>.6&&(!opaque||lum(opaque)>.6),pose:/absolute|fixed/.test(sous.position)||[...hd.querySelectorAll("nav")].some(n=>/absolute|fixed/.test(doc.defaultView.getComputedStyle(n).position)),h:Math.min(160,Math.ceil(hd.getBoundingClientRect().height)||80)}))}
+    pages.forEach(pg=>{
+      let a;if(apres){const li=apres.parentElement.tagName==="LI"?apres.parentElement:apres,c=li.cloneNode(true);a=c.tagName==="A"?c:c.querySelector("a");li.after(c);[c,...c.querySelectorAll("*")].forEach(x=>{x.removeAttribute("data-hood-edit");x.classList.remove("active","actif","current","hood-fait","hood-sel")});apres=a}
+      else{/* plus aucun onglet dans le menu : on le pose à côté du nom, sur la même ligne */
+        a=doc.createElement("a");a.style.cssText="color:inherit;text-decoration:none;margin-left:auto;padding-left:1em;white-space:nowrap";const hd=doc.querySelector("header");let m=brandEl(doc);
+        while(m&&hd&&hd.contains(m)&&m.parentElement!==hd&&!/flex|grid/.test(doc.defaultView.getComputedStyle(m.parentElement).display))m=m.parentElement;
+        if(nav&&norm1(nav.textContent))nav.append(a);else if(m&&hd&&hd.contains(m)&&m!==hd)m.after(a);else (hd||doc.body).append(a);apres=a;a.setAttribute("data-hood-page",pg.s)}
+      a.textContent=norm1(pg.o);a.style.whiteSpace="nowrap";a.setAttribute("href",pg.s+".html");a.setAttribute("data-hood-page",pg.s);["target","rel","data-hood-cta"].forEach(x=>a.removeAttribute(x))});
+  }
+  /* Une page en plus : l'en-tête, le menu et le bas de page du site, et ses blocs au milieu. */
+  function pagePlus(d,pg){
+    const n=d.cloneNode(true),b=n.body;let tete={};try{tete=JSON.parse(b.getAttribute("data-hood-tete")||"{}")}catch(e){}
+    const garder=[n.querySelector("header"),n.querySelector("nav"),n.querySelector("footer")].filter(Boolean);
+    const elaguer=x=>{[...x.childNodes].forEach(c=>{if(c.nodeType!==1){if(c.nodeType===3)c.remove();return}if(garder.includes(c)||/^(STYLE|SCRIPT|LINK)$/.test(c.tagName))return;if(garder.some(g=>c.contains(g)))elaguer(c);else c.remove()})};elaguer(b);
+    const m=n.createElement("main");m.style.cssText="max-width:1100px;margin:0 auto;padding:40px 20px 56px"+(tete.pose?";padding-top:"+((tete.h||80)+40)+"px":"");
+    m.innerHTML=`<h1 style="font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 24px">${esc(norm1(pg.o))}</h1>`+blocs().filter(x=>x.pg===pg.s).map(x=>`<section id="hood-${esc(x.id)}" style="padding:20px 0">${norm1(x.t).toLowerCase()===norm1(pg.o).toLowerCase()?"":`<h2 style="margin:0 0 10px">${esc(norm1(x.t))}</h2>`}${blocHtml(x)}</section>`).join("");
+    const ft=n.querySelector("footer");if(ft)ft.before(m);else b.append(m);
+    if(tete.clair){const hd=n.querySelector("header")||n.querySelector("nav");if(tete.pose){const f=n.createElement("div");f.style.cssText=`position:absolute;left:0;right:0;top:0;height:${tete.h||80}px;background:#1d1f24`;b.prepend(f)}else if(hd)hd.style.backgroundColor="#1d1f24"}
+    n.querySelectorAll("a[href^='#']").forEach(a=>{const h=a.getAttribute("href");if(h.length>1&&!n.getElementById(h.slice(1)))a.setAttribute("href","./"+(h==="#top"?"":h))});
+    n.querySelectorAll('a[data-hood-page="'+pg.s+'"]').forEach(a=>a.setAttribute("aria-current","page"));
+    const ti=n.querySelector("title");if(ti)ti.textContent=norm1(pg.o)+" · "+txt("nom");
+    n.querySelectorAll('meta[name="description"],link[rel="canonical"],meta[property^="og:"],script[type="application/ld+json"]').forEach(x=>x.remove());
+    b.removeAttribute("data-hood-tete");return "<!DOCTYPE html>\n"+n.documentElement.outerHTML}
   function affinageVisible(doc){
     const A=afm(),ti=["chaleureux","serieux","chic"].indexOf(afVal("ton"));
     if(ti>=0&&A.t&&A.t[ti]){const p=heroSub(doc);if(p)p.textContent=avecVille(A.t[ti],txt("ville")||"votre ville").replace("{nom}",txt("nom")||"votre commerce")}
@@ -1418,7 +1520,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   /* ---- Retouches directement sur le site (comme le prototype) ----
      Chaque endroit modifiable a une clé stable (type:rang) ; la retouche garde le texte d'avant,
      et ne s'applique que si l'endroit a toujours ce texte (sinon elle est ignorée, rien ne casse). */
-  const RT_MAX=30;
+  let RT_MAX=30;/* 80 une fois le site en ligne : la liste garde toutes les retouches depuis la création (HOO-273) */
   function finTitres(){$("rt").hidden=!retouche;$("fin-choix").hidden=retouche;
     $("fin-h1").innerHTML=retouche?"Retouchez <em>votre site</em>.":"Votre site est <em>prêt</em>.";
     $("fin-lead").textContent=retouche?"Cliquez dans votre site sur un titre, un texte, un onglet du menu ou une photo, et changez-le. Chaque endroit a quelques règles, pour que le site reste beau.":"Regardez-le en entier, sur téléphone et sur ordinateur. Puis choisissez ce que vous voulez faire.";
@@ -1464,6 +1566,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const RT_Q={tarifs:"prix",horaires:"horaires",zone:"zone",marques:"marques",apropos:"histoire"};
   function rtChoisir(k){
     const d=frame.contentDocument;if(!d)return;
+    if(md&&k.startsWith("q:")){mdShow(RT_Q[k.slice(2)]);return}
     if(k.startsWith("q:")){const q=RT_Q[k.slice(2)],i=afList().indexOf(q);
       if(i>=0){afShow(i);$("err").textContent="";note("Changez votre réponse ici : l'aperçu suit. Puis « Continuer » jusqu'à « Votre site est prêt ».");return}
       $("rt-msg").textContent="Cette partie se règle par vos réponses aux questions.";return}
@@ -1473,6 +1576,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     d.querySelectorAll(".hood-sel").forEach(e=>e.classList.remove("hood-sel"));x.el.classList.add("hood-sel");
     $("rt-ed").hidden=false;$("rt-lab").textContent=RT_LAB[x.type];$("rt-msg").textContent="";
     const ph=x.type==="photo";$("rt-zone-txt").hidden=ph;$("rt-zone-photo").hidden=!ph;$("rt-ok").hidden=ph;$("rt-orig").hidden=!r;
+    /* HOO-274 : l'équipe pose la photo reçue du client d'un clic */
+    $("rt-recues").innerHTML=ph&&md&&md.recues?md.recues.filter(f=>apercus[f]).map((f,i)=>`<button type="button" class="th" style="padding:0;border:0;cursor:pointer" data-recue="${f}" aria-label="Mettre la photo ${i+1} reçue du client"><img src="${esc(apercus[f])}" alt=""></button>`).join(""):"";
     $("rt-regles").innerHTML=(ph?["Une photo à vous, nette et bien éclairée","Au moins 1 000 pixels ; en largeur de préférence","JPG, PNG ou WebP"]
       :[`${rtSel.max} mots au maximum`,x.type==="menu"?"Le menu mène toujours à la même partie du site ; seul le nom de l'onglet change":x.type==="texte"?"Écrivez simplement : on relit l'orthographe avec vous si besoin":"Une phrase courte, qui se lit d'un coup d'œil","Pas de lien internet ni de numéro de carte"]).map(t=>`<li>${esc(t)}</li>`).join("");
     if(ph){$("rt-photo").disabled=!COMPTE.actif;$("rt-photo-hint").textContent=COMPTE.actif?"Au moins 1 000 pixels, en largeur de préférence.":"Vous nous l'enverrez juste après votre paiement."}
@@ -1481,7 +1586,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   }
   function rtCompte(){const n=mots($("rt-txt").value),m=rtSel?rtSel.max:0;$("rt-wc").textContent=`${n} / ${m} mots`;
     $("rt-wc").classList.toggle("over",n>m);$("rt-txt").classList.toggle("bad",n>m)}
-  function rtEnregistrer(l){$("af-retouches").value=l.length?JSON.stringify(l.slice(0,RT_MAX)):"";modifie=true;sauver();rtListeDraw();render()}
+  function rtEnregistrer(l){$("af-retouches").value=l.length?JSON.stringify(l.slice(0,RT_MAX)):"";modifie=true;sauver();rtListeDraw();if(md)mdDessiner();render()}
   function rtFermer(){rtSel=null;$("rt-ed").hidden=true;try{frame.contentDocument.querySelectorAll(".hood-sel").forEach(e=>e.classList.remove("hood-sel"))}catch(e){}}
   function rtValider(){
     if(!rtSel)return;const v=norm1(sansBalises($("rt-txt").value));
@@ -1516,6 +1621,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       /* 19 Nov. 2026 : un bouton d'action montre où il mène sur le vrai site, sans quitter l'aperçu */
       const ty=a.getAttribute("data-hood-cta");
       if(/^(mentions légales|confidentialité)$/i.test((a.textContent||"").trim())){toast(doc,"On écrit cette page pour vous, juste avant la mise en ligne.");return}
+      if(a.hasAttribute("data-hood-page")){toast(doc,"Sur votre site, cet onglet ouvre la page « "+norm1(a.textContent)+" ».");return}
       if(ty){const d=ctaDest(ty,doc);if(d)toast(doc,"Sur votre site, ce bouton "+d.desc+(d.manque?".  ⚠ À compléter.":"."));
         if((a.getAttribute("href")||"")!=="#hood-contact")return}
       const h=a.getAttribute("href")||"";if(!/^#./.test(h))return;
@@ -1541,6 +1647,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     affinageVisible(doc);
     boutonsDuSite(doc);
     retouchesSurLeSite(doc);
+    ajoutsApres(doc);
     aCompleterNoter(doc);
   }
   /* HOO-192 : modèle « vitrine » (proposé en premier pour « Autre métier »). Ce que le client n'a pas donné n'apparaît pas :
@@ -1718,7 +1825,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(frame.dataset.fini){/* déjà construit : rien à redessiner */
       frame.contentWindow.scrollTo(0,lastScroll);return}
     decorate(d);frame.contentWindow.scrollTo(0,lastScroll);
-    if(step===7){const k=afList()[+$("af-i").value];if(k==="photos")placesDessiner();if(k==="boutons")boutonsDessiner()}
+    if(step===7){const k=md?md.ecran:afList()[+$("af-i").value];if(k==="photos"){placesDessiner();if(md)mdGalerie()}if(k==="boutons")boutonsDessiner()}
     if(placeCible){const c=placeCible;placeCible="";setTimeout(()=>placeMontrer(c),60)}}catch(e){}});
   /* Pendant l'affinage, l'aperçu montre la partie du site dont parle la question. */
   const CIBLE={prix:"tarifs",horaires:"horaires",zone:"zone",marques:"marques",histoire:"apropos"};
@@ -1983,7 +2090,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   /* HOO-148 : sans adresse saisie, l'adresse tirée du nom n'est montrée qu'une fois le registre l'a dite libre
      (sinon « google.fr » s'affichait). En attendant, ou si elle est prise ou invérifiable : « votre-adresse.fr ». */
   const domDefautEtat={};let domDefautTimer=0;
-  function urlApercu(){const d=txt("domaine");if(d)return $("af-dom-dispo").value==="pris"||!domValide(d)?"votre-adresse."+domExt():domFull();
+  function urlApercu(){if(md&&md.domaine)return md.domaine;const d=txt("domaine");if(d)return $("af-dom-dispo").value==="pris"||!domValide(d)?"votre-adresse."+domExt():domFull();
     const n=slug(txt("nom")).slice(0,63).replace(/-+$/,"");if(!domValide(n))return "votre-adresse.fr";
     if(domDefautEtat[n]===true)return n+".fr";
     if(!(n in domDefautEtat)){clearTimeout(domDefautTimer);domDefautTimer=setTimeout(()=>{if(n in domDefautEtat)return;domDefautEtat[n]=null;
@@ -2256,7 +2363,118 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     inp.addEventListener("change",()=>{const fs=[...inp.files];inp.value="";upAdd(k,fs)})});
   function upInit(){if(COMPTE.actif)return;
     const sm=$("af-photos-mine").closest("label").querySelector("small");if(sm)sm.textContent="Vous nous les envoyez juste après votre validation";form.querySelectorAll(".upz .drop").forEach(e=>e.hidden=true);form.querySelectorAll(".upz .up-off").forEach(e=>e.hidden=false)}
+  /* ==== HOO-273 : le client modifie son site en ligne ====
+     Ouvert depuis l'espace client (/maquette?modifier=1&projet=…), ou par l'équipe depuis le pilotage (&equipe=1).
+     Rien n'est enregistré avant « Publier ». Seuls les changements partent, champ par champ ; la base les vérifie, puis le
+     serveur reconstruit le site. Le domaine, le modèle et les mentions légales n'y sont pas. */
+  let md=null;
+  const MD_CHAMP=/^(tel|adresse|af-contact|af-fiche-google|af-lien-rdv|af-insta|af-communes|af-marques|af-(horaires|prix|taxe|zone|depuis|eq|v)-[a-z0-9]+|af-photos-(mine|ours|mix|liste|places)|af-pas-histoire|af-h-[0-6](-[a-d])?|af-p[np]-\d+|af-retouches|af-gal-plus|af-blocs)$/;
+  const mdZone=k=>/^(tel|adresse|af-contact)$/.test(k)?"coordonnees":/^af-(fiche-google|lien-rdv|insta)$/.test(k)?"liens":/^af-h(oraires)?-/.test(k)?"horaires":/^af-(prix|taxe|pn|pp)-/.test(k)?"prix"
+    :/^af-photos-/.test(k)?"photos":k==="af-gal-plus"?"galerie":k==="af-retouches"?"retouches":k==="af-blocs"||k==="af-pages"?"blocs":"presentation";
+  const MD_NOM={photos:"Photos",horaires:"Horaires",prix:"Prix",coordonnees:"Coordonnées",boutons:"Boutons et liens",zone:"Zone d'intervention",marques:"Marques",histoire:"Notre histoire",blocs:"Vos blocs"};
+  function mdEtat(){const c={};form.querySelectorAll("input,textarea,select").forEach(el=>{if(!el.id||el.type==="file"||!(MD_CHAMP.test(el.id)||(md.equipe&&el.id==="af-pages")))return;
+    c[el.id]=el.type==="radio"||el.type==="checkbox"?el.checked:String(el.value).trim()});return c}
+  /* Une zone touchée part en entier : passer de « comme sur ma fiche Google » à des heures précises envoie toutes les heures. */
+  function mdPatch(){const c=mdEtat(),z=new Set(Object.keys(c).filter(k=>c[k]!==md.base[k]).map(mdZone)),p={};
+    Object.keys(c).forEach(k=>{if(z.has(mdZone(k))&&(c[k]!==md.base[k]||["horaires","prix"].includes(mdZone(k))))p[k]=c[k]});return p}
+  function mdLignes(){const c=mdEtat(),b=md.base,L=[],ch=re=>Object.keys(c).some(k=>re.test(k)&&c[k]!==b[k]),q=s=>{s=norm1(s);return s.length>60?s.slice(0,58)+"…":s};
+    if(ch(/^af-h(oraires)?-/))L.push("Horaires");if(ch(/^af-(prix|taxe|pn|pp)-/))L.push("Prix");
+    if(c.tel!==b.tel)L.push("Téléphone : "+(c.tel||"retiré"));if(c.adresse!==b.adresse)L.push("Adresse : "+(c.adresse||"retirée"));if(c["af-contact"]!==b["af-contact"])L.push("E-mail : "+(c["af-contact"]||"retiré"));
+    if(ch(/^af-(fiche-google|lien-rdv|insta)$/))L.push("Liens des boutons");if(ch(/^af-photos-/))L.push("Photos");if(ch(/^af-gal-plus$/))L.push("Photos de la galerie");
+    const lire=s=>{try{return JSON.parse(s||"[]")}catch(e){return []}},ra=lire(b["af-retouches"]),rb=lire(c["af-retouches"]);
+    rb.forEach(x=>{const a=ra.find(y=>y.k===x.k);if(!a||JSON.stringify(a)!==JSON.stringify(x))L.push((RT_LAB[x.k.split(":")[0]]||"Texte")+(x.photo?" : nouvelle photo":" : « "+q(x.apres)+" »"))});
+    ra.forEach(x=>{if(!rb.some(y=>y.k===x.k))L.push((RT_LAB[x.k.split(":")[0]]||"Texte")+" : remis comme à l'origine")});
+    if(ch(/^af-pages$/))L.push("Page en plus");if(ch(/^af-blocs$/))L.push("Vos blocs");if(ch(/^af-(communes|marques|pas-histoire|zone-|depuis-|eq-|v-)/))L.push("Présentation");return L}
+  function mdDessiner(){const l=mdLignes(),pub=$("md-publier");
+    $("md-liste").innerHTML=l.length?`<b>Vos changements (${l.length})</b><ul>${l.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul>`:"";
+    pub.disabled=!l.length||md.occupe||(md.restantes===0&&!md.equipe);
+    $("md-reste").textContent=md.equipe||(md.restantes===0&&!$("md-msg").hidden)?"":md.restantes>0?`Il vous reste ${md.restantes} publication${md.restantes>1?"s":""} ce mois-ci.`+(l.length?" Regroupez vos changements avant de publier.":""):"Vous avez utilisé vos publications du mois."+(md.prochaine?" La prochaine est possible le "+md.prochaine+".":"");}
+  function mdMessage(html,ko){const m=$("md-msg");m.innerHTML=html;m.hidden=!html;m.classList.toggle("ko",!!ko);if(html)m.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  function mdShow(k){
+    md.ecran=k;const acc=k==="modif";form.querySelectorAll(".aq").forEach(el=>el.hidden=el.dataset.aq!==k);
+    $("af-next").hidden=$("af-skip").hidden=true;$("af-back").hidden=acc;$("anav").hidden=acc;$("af-back").textContent="← C'est bon, revenir";$("af-mention").hidden=true;
+    $("meta").textContent=acc?"Modifier mon site":MD_NOM[k]||"Modifier mon site";$("side-title").textContent="Votre site";$("err").textContent="";
+    retouche=acc;rtSel=null;$("rt").hidden=!acc;$("rt-ed").hidden=true;
+    afTexts();afMore();afRows();upDraw("photos");if(k==="blocs")mdBlocs();if(acc)mdDessiner();
+    render();scrollCible(k);const q=form.querySelector(".aq:not([hidden])");if(q)q.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  function mdRetour(){/* les mêmes contrôles que le questionnaire, avant de revenir */
+    const k=md.ecran,er=(m,id)=>{$("err").textContent=m;if(id){$(id).classList.add("bad");$(id).focus()}};
+    ["af-fiche-google","tel","af-contact","af-lien-rdv"].forEach(i=>$(i).classList.remove("bad"));
+    if(k==="horaires"&&afVal("horaires")==="google"&&!ficheOk(txt("af-fiche-google")))return er("Collez le lien de votre fiche Google : sur Google Maps, « Partager », puis « Copier le lien ».","af-fiche-google");
+    if(k==="horaires"&&afVal("horaires")==="write"&&!JOURS.some((j,i)=>$("af-h-"+i).checked))return er("Cochez au moins un jour d'ouverture, ou choisissez « Pas d'horaires sur le site ».");
+    if(k==="prix"&&afVal("prix")==="write"&&!prixLignes().length)return er("Écrivez au moins une ligne avec son prix, ou choisissez « Pas de prix sur mon site ».");
+    if(k==="coordonnees"&&txt("tel")&&!/^(\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/.test(txt("tel")))return er("Ce numéro ne semble pas valide : 10 chiffres, par exemple 04 74 00 00 00.","tel");
+    if(k==="coordonnees"&&txt("af-contact")&&!COMPTE.emailValide(txt("af-contact")))return er("Cette adresse e-mail ne semble pas complète.","af-contact");
+    if(k==="boutons"&&txt("af-lien-rdv")&&!urlOk(txt("af-lien-rdv")))return er("Ce lien ne semble pas complet : il commence par https://","af-lien-rdv");
+    if(k==="blocs"){const m=mdBlocsManque();if(m)return er(m)}
+    mdShow("modif")}
+  /* Une photo de plus (galerie, bloc) : mêmes règles que les autres photos. */
+  async function mdPhoto(f0,dire){
+    if(!UP.photos.types.includes(f0.type)){dire("Ce format n'est pas accepté : JPG, PNG ou WebP.");return ""}
+    if(f0.size>25*1048576){dire("Cette photo est trop lourde.");return ""}
+    const d=await taille(f0).catch(()=>null);if(!d){dire("Cette photo n'a pas pu être lue.");return ""}
+    if(Math.max(d.w,d.h)<1000){URL.revokeObjectURL(d.u);dire(`Cette photo est trop petite (${d.w} × ${d.h} pixels) : il faut au moins 1 000 pixels.`);return ""}
+    const f=await alleger(f0,d).catch(()=>null);if(!f){dire("Cette photo n'a pas pu être allégée. Essayez-en une autre.");return ""}
+    dire("Envoi en cours…");const r=await COMPTE.deposerPhoto(f,"photo").catch(()=>({motif:"reseau"}));
+    if(!r||!r.fichier){dire(MD_MOTIF[r&&r.motif]||"La photo n'a pas pu être envoyée. Réessayez.");return ""}
+    apercus[r.fichier]=d.u;dire("");return r.fichier}
+  const vignettes=(l,att)=>l.map((f,i)=>`<div class="th">${apercus[f]?`<img src="${esc(apercus[f])}" alt="">`:"✓"}<button type="button" ${att}="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join("");
+  function mdGalerie(dit){let g=null;try{g=galerieDuSite(frame.contentDocument)}catch(e){}const box=$("md-gal"),l=listeJson("af-gal-plus");
+    box.hidden=!g&&!l.length;if(box.hidden)return;
+    box.innerHTML=`<b>Ajouter des photos à votre galerie</b><span class="hint">6 au plus, à la suite des autres.</span><div class="thumbs">${vignettes(l,"data-gal-x")}</div>`
+      +(l.length<6?`<label class="filebtn" style="justify-self:start">Ajouter une photo<input type="file" id="md-gal-f" accept="image/jpeg,image/png,image/webp" multiple></label>`:"")+`<p class="hint" id="md-gal-m" role="status">${esc(dit||"")}</p>`;
+    const poser=(x,m)=>{$("af-gal-plus").value=x.length?JSON.stringify(x):"";mdGalerie(m);render()};
+    box.querySelectorAll("[data-gal-x]").forEach(b=>b.addEventListener("click",()=>{const x=listeJson("af-gal-plus");x.splice(+b.dataset.galX,1);poser(x)}));
+    const f=$("md-gal-f");if(f)f.addEventListener("change",async()=>{const fs=[...f.files];f.disabled=true;let m="";for(const x of fs){if(listeJson("af-gal-plus").length>=6){m="6 photos au plus.";break}const n=await mdPhoto(x,t=>{m=t;$("md-gal-m").textContent=t});if(n)$("af-gal-plus").value=JSON.stringify([...listeJson("af-gal-plus"),n])}mdGalerie(m);render()})}
+  function mdBlocsPoser(l){$("af-blocs").value=l.length?JSON.stringify(l):""}
+  function mdBlocs(dit,ou){const l=blocs(),pages=pagesPlus();
+    $("md-blocs").innerHTML=l.map((b,i)=>`<div class="md-bloc" data-bloc="${i}"><span class="hint">${b.pg?"Page « "+esc((pages.find(g=>g.s===b.pg)||{o:b.pg}).o)+" »":"Page d'accueil"}</span>
+      <label class="f">Titre<input type="text" maxlength="80" data-b="t" value="${esc(b.t)}"></label><label class="f">Texte<textarea rows="5" maxlength="1500" data-b="x">${esc(b.x||"")}</textarea></label><div class="rt-wc" data-mots></div>
+      <div class="thumbs">${vignettes(b.p||[],"data-bx")}</div>${(b.p||[]).length<6?`<label class="filebtn" style="justify-self:start">Ajouter une photo<input type="file" accept="image/jpeg,image/png,image/webp"></label>`:""}<p class="rt-msg" role="status">${ou===i?esc(dit||""):""}</p></div>`).join("");
+    $("md-blocs").querySelectorAll(".md-bloc").forEach(el=>{const i=+el.dataset.bloc,compter=()=>{const n=mots(el.querySelector("textarea").value),w=el.querySelector("[data-mots]");w.textContent=n+" / 150 mots";w.classList.toggle("over",n>150)};compter();
+      el.querySelectorAll("[data-b]").forEach(x=>x.addEventListener("input",()=>{const m=blocs();m[i][x.dataset.b]=sansBalises(x.value);mdBlocsPoser(m);compter();onChange(true)}));
+      el.querySelectorAll("[data-bx]").forEach(x=>x.addEventListener("click",()=>{const m=blocs();m[i].p.splice(+x.dataset.bx,1);mdBlocsPoser(m);mdBlocs();render()}));
+      const f=el.querySelector("input[type=file]");if(f)f.addEventListener("change",async()=>{let dit="";const n=await mdPhoto(f.files[0],t=>{dit=t;el.querySelector(".rt-msg").textContent=t});const m=blocs();if(n){m[i].p=[...(m[i].p||[]),n];mdBlocsPoser(m)}mdBlocs(dit,i);render()})})}
+  function mdBlocsManque(){for(const b of blocs()){if(!norm1(b.t))return "Chaque bloc a besoin d'un titre.";if(mots(b.x)>150)return `Le texte du bloc « ${b.t} » est trop long : ${mots(b.x)} mots, 150 au maximum.`;if(/https?:\/\/|www\./i.test(b.t+" "+b.x))return "Pas de lien internet dans les textes des blocs."}return ""}
+  const MD_MOTIF={eteint:"Les modifications sont fermées pour l'instant. Réessayez un peu plus tard.",pas_en_ligne:"Votre site n'est pas encore en ligne : vous pourrez le modifier juste après.",abonnement:"Votre abonnement n'est pas en cours : écrivez-nous à contact@hood-web.com.",
+    en_cours:"Une publication est déjà en route. Réessayez dans une minute.",plafond_jour:"Trop de publications aujourd'hui. Réessayez demain.",projet:"Votre session a expiré. Retournez dans votre espace et reconnectez-vous.",connexion:"Votre session a expiré. Retournez dans votre espace et reconnectez-vous.",
+    champ_refuse:"Un de vos changements contient un caractère ou un lien que le site n'accepte pas. Retirez les liens et les signes < et >.",champs:"Vos changements sont trop nombreux pour une seule publication. Publiez-les en deux fois.",photo_absente:"Une photo n'est pas arrivée jusqu'à nous. Ajoutez-la de nouveau.",
+    bloc_en_plus:"Un bloc en plus se demande depuis votre espace, avec « Faites-le pour moi ».",rien:"Rien n'a changé par rapport à votre site en ligne.",plafond_projet:"Nombre maximum de photos atteint pour votre site. Écrivez-nous, on fait de la place.",plafond_site:"L'envoi de photos est complet pour aujourd'hui. Réessayez demain."};
+  /* Les refus du contrôle « Avant la mise en ligne », en mots simples. */
+  const mdProbleme=p=>/^boutons sans destination : /.test(p)?p.replace(/^boutons sans destination : (.*?)(?: \(donner.*)?$/,"Un bouton ne mène nulle part : $1. Donnez le lien ou le numéro dans « Boutons et liens » ou « Coordonnées ».")
+    :/^liens vers une partie absente/.test(p)?"Un lien de votre menu mène à une partie qui n'est plus sur le site. Remettez cette partie, ou écrivez-nous.":/^note ou nombre d'avis/.test(p)?"Une note ou un nombre d'avis est écrit dans un texte : retirez-le, il vieillit vite. Vos avis passent par Google."
+    :/^numéro fictif/.test(p)?"Le numéro de téléphone n'est pas complet.":/photos sont trop lourdes/.test(p)?p.charAt(0).toUpperCase()+p.slice(1)+".":"Notre contrôle a trouvé un point à revoir : "+p.replace(/\s*\(.*\)\s*$/,"")+".";
+  async function mdPublier(){
+    if(md.occupe)return;const patch=mdPatch();if(!Object.keys(patch).length)return;
+    md.occupe=true;rtFermer();mdDessiner();$("md-publier").textContent="Publication en cours…";mdMessage("Votre site se met à jour. Cela prend moins d'une minute : gardez cette page ouverte.");
+    let r=null;try{r=md.equipe?await md.equipe({hood:"edite",patch}):await COMPTE.modifierSite("publier",md.projet,{champs:patch})}catch(e){r=null}
+    md.occupe=false;$("md-publier").textContent="Publier";
+    if(r&&r.resultat==="ok"){Object.assign(md.base,mdEtat());if(typeof r.restantes==="number")md.restantes=r.restantes;
+      mdMessage(`<b>C'est en ligne.</b> <a href="https://${esc(md.domaine)}" target="_blank" rel="noopener">Voir mon site</a><br><span class="hint">Vous voyez encore l'ancien ? Rechargez la page du site. Une erreur ? « Revenir à la version d'avant », dans votre espace.</span>`)}
+    else if(r&&r.resultat==="refusee")mdMessage(`<b>Pas encore publié.</b> Rien n'a changé en ligne, et rien n'est décompté.<ul>${(r.problemes||[]).slice(0,6).map(p=>`<li>${esc(mdProbleme(String(p)))}</li>`).join("")}</ul>`,1);
+    else if(r&&r.motif){if(r.motif==="plafond_mois"){md.restantes=0;md.prochaine=r.prochaine_le?new Date(r.prochaine_le+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):""}
+      mdMessage(esc(r.motif==="plafond_mois"?"Vous avez utilisé vos publications du mois."+(md.prochaine?" La prochaine est possible le "+md.prochaine+".":""):MD_MOTIF[r.motif]||"La publication n'est pas passée. Réessayez dans une minute."),1)}
+    else mdMessage("<b>Un souci de notre côté.</b> Votre site n'a pas changé et rien n'est décompté. Réessayez dans une minute.",1);
+    mdDessiner()}
+  function mdOuvrir(d,equipe){
+    md={projet:d.projet||"",domaine:d.domaine||"",restantes:d.publications_restantes,prochaine:d.prochaine_le?new Date(d.prochaine_le+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"",equipe:equipe||null,ecran:"modif",base:{}};
+    valide=true;RT_MAX=80;document.body.classList.add("modifier");/* « valide » : le questionnaire n'enregistre plus rien */
+    const c=d.champs||{},base=/^https:\/\/site-[a-z0-9-]{3,80}\.pages\.dev\/photos\/$/.test(d.adresse_photos||"")?d.adresse_photos:"";
+    if(base)[...new Set((JSON.stringify(c).match(/(?:photo|logo)-\d{10,16}-[a-z0-9]{6}\.(?:jpg|png|webp)/g)||[]))].forEach(f=>{if(!apercus[f])apercus[f]=base+f});
+    remplir(c);if(c["af-logo-fichier"]&&apercus[c["af-logo-fichier"]])logoURL=apercus[c["af-logo-fichier"]];
+    $("md-rt").append($("rt"));["tel","adresse","af-contact"].forEach(id=>{const l=$(id).closest("label")||$(id).parentElement;$("md-coord").append(l)});
+    const ph=$("af-prix-photo");if(!ph.checked)ph.closest("label").classList.add("md-cache");
+    md.base=mdEtat();(d.avant||(()=>{}))();
+    const zones=["photos",...afList().filter(k=>["prix","horaires","zone","marques","histoire","boutons"].includes(k)),"coordonnees",...(blocs().length?["blocs"]:[])];
+    $("md-choix").innerHTML=zones.map(z=>`<button type="button" data-md="${z}">${MD_NOM[z]}</button>`).join("");
+    $("md-choix").addEventListener("click",e=>{const b=e.target.closest("[data-md]");if(b&&!md.occupe){mdMessage("");mdShow(b.dataset.md)}});
+    if(d.lignes&&d.lignes.length){md.recues=d.recues||[];$("md-demande").hidden=false;$("md-demande").innerHTML="<b>La demande du client</b>"+d.lignes.map(x=>`<p style="margin:0;font-size:15px"><b>${esc(x.quoi)}</b>${x.ou?" · "+esc(x.ou):""}${x.texte?`<br><span style="white-space:pre-line">${esc(x.texte)}</span>`:""}</p>`).join("")+(md.recues.length?'<span class="hint">Photo reçue : cliquez dans le site sur la photo à remplacer, elle vous est proposée.</span>':"")}
+    $("md-publier").addEventListener("click",mdPublier);$("rt").hidden=false;if(equipe)$("md-sortir").hidden=true;
+    window.addEventListener("beforeunload",e=>{if(md.occupe||mdLignes().length){e.preventDefault();e.returnValue=""}});
+    show(7)}
   function afShow(i){
+    if(md){mdShow(md.ecran);return}
     const l=afList();i=Math.min(Math.max(i,0),l.length-1);/* HOO-269 : jamais un écran de fin avant que les précédents soient complets (ex. : retour de la page de paiement). */
     if(AF_FIN.includes(l[i]))for(const p of AF_FIN.slice(0,AF_FIN.indexOf(l[i])))if(finManque(p)){i=l.indexOf(p);break}
     $("af-i").value=i;const k=l[i],nf=AF_FIN.indexOf(k);suivi("finalisation_ecran",{ecran:k,position:i+1,total:l.length});
@@ -2278,6 +2496,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(apercuFinal||k==="valider"){apercuFinal=k==="valider";render()}
   }
   function afGo(d,passer){
+    if(md){mdRetour();return}
     const kq=afList()[+$("af-i").value];
     $("af-fiche-google").classList.remove("bad");
     if(d>0&&!passer&&kq==="horaires"&&afVal("horaires")==="google"&&!ficheOk(txt("af-fiche-google"))){
@@ -2307,6 +2526,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   $("rt-orig").addEventListener("click",()=>{if(!rtSel)return;const l=rtListe().filter(r=>r.k!==rtSel.k);rtFermer();rtEnregistrer(l)});
   $("rt-txt").addEventListener("input",()=>{rtCompte();$("rt-msg").textContent=""});
   $("rt-txt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();rtValider()}});
+  $("rt-recues").addEventListener("click",e=>{const b=e.target.closest("[data-recue]");if(!b||!rtSel)return;const l=rtListe().filter(x=>x.k!==rtSel.k);l.push({k:rtSel.k,photo:b.dataset.recue});rtFermer();rtEnregistrer(l)});
   $("rt-photo").addEventListener("change",()=>{const f=$("rt-photo").files[0];$("rt-photo").value="";rtPhoto(f)});
   $("af-skip").addEventListener("click",()=>afGo(1,true));
   $("af-back").addEventListener("click",()=>afGo(-1));
@@ -2478,7 +2698,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     $("email-wrap").hidden=false;
     document.querySelectorAll('[data-compte="off"]').forEach(e=>e.hidden=true);
     document.querySelectorAll('[data-compte="on"]').forEach(e=>e.hidden=false);
-    if(/[?&]reprendre=1\b/.test(location.search)){
+    if(/[?&]modifier=1\b/.test(location.search)&&!/[?&]equipe=1\b/.test(location.search)){
+      form.inert=true;const pid=new URLSearchParams(location.search).get("projet");
+      COMPTE.monSite(pid).then(d=>{if(!d||!d.modifiable||!d.champs){location.replace("/espace");return}COMPTE.deposerPhoto=f=>COMPTE.deposerPhotoSite(pid,f);mdOuvrir(d);form.inert=false})
+        .catch(()=>location.replace("/espace"));
+    }else if(/[?&]reprendre=1\b/.test(location.search)){
       /* Depuis l'espace client : le visiteur a demandé à reprendre. Formulaire figé quelques instants ;
          une réponse qui arrive après qu'il a commencé autre chose n'écrase rien. */
       repriseEnCours=true;form.inert=true;form.setAttribute("aria-busy","true");
@@ -2497,11 +2721,12 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   }
   /* Pour le test automatique des 61 métiers (tests/parcours-metiers.mjs) : lecture seule. */
   window.__hood={metier:()=>val("metier"),modele:()=>String(tplKey()),modeles:()=>tplList().map(String),etape:()=>step};
+  const modeModif=/[?&]modifier=1\b/.test(location.search);
   upInit();
-  render();show(1);setDevice("phone");
+  if(!modeModif)render();show(1);setDevice("phone");
   /* HOO-190 : après un rechargement, on reprend l'étape et les saisies gardées dans l'onglet.
      La reprise demandée depuis l'espace client (?reprendre=1) reste prioritaire : elle s'applique ensuite. */
-  try{const p=JSON.parse(sessionStorage.getItem(CLE_LOCAL)||"null");
+  try{const p=modeModif?null:JSON.parse(sessionStorage.getItem(CLE_LOCAL)||"null");
     if(p&&p.champs&&Object.keys(p.champs).length){COMPTE.retrouverVisite&&COMPTE.retrouverVisite();remplir(p.champs);if(p.champs.email&&!$("email").value)$("email").value=p.champs.email;
       render();show(Math.min(Math.max(+p.etape||1,1),7));modifie=false}}catch(e){}
   localPret=true;
@@ -2580,7 +2805,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
      Seules les origines du pilotage sont écoutées et reçoivent la réponse. Rien n'est envoyé ni enregistré ailleurs. */
   const PILOTAGE_ORIGINES=["https://hood-pilotage.steve-8ad.workers.dev","https://admin.hood-web.com","https://pilotage.hood-web.com"];
   const PHOTO_NOM=/^(?:photo|logo)-\d{10,16}-[a-z0-9]{6}\.(?:jpg|png|webp)$/;
-  if(new URLSearchParams(location.search).has("livrer")&&new URLSearchParams(location.search).has("pilotage")&&window.parent!==window){
+  const paramsUrl=new URLSearchParams(location.search),modeServeur=paramsUrl.has("livrer")&&paramsUrl.has("serveur")&&window.parent===window;
+  if(modeServeur||(paramsUrl.has("livrer")&&paramsUrl.has("pilotage")&&window.parent!==window)){
     let file=Promise.resolve();
     const construirePourPilotage=async m=>{
       const c=m.champs;
@@ -2588,7 +2814,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       const mentions=typeof m.mentions==="string"?m.mentions.replace(/\s+/g," ").trim().slice(0,1400).replace(/[.\s]+$/,""):"";
       const ed=m.editeur;if(mentions.length<40||(ed&&!["nom","adresse","siren","gerant","email"].every(k=>String(ed[k]||"").trim())))return {ok:false,problemes:["mentions légales incomplètes (titulaire du domaine)"]};
       Object.keys(apercus).forEach(k=>delete apercus[k]);
-      const noms=(Array.isArray(m.photos)?m.photos:[]).filter(f=>typeof f==="string"&&PHOTO_NOM.test(f)).slice(0,13);
+      const noms=(Array.isArray(m.photos)?m.photos:[]).filter(f=>typeof f==="string"&&PHOTO_NOM.test(f)).slice(0,61);
       noms.forEach(f=>{apercus[f]="photos/"+f});
       /* Logo du client (HOO-269) : envoyé au paiement, ou ajouté par l'équipe dans « Infos reçues ». */
       const lg=typeof c["af-logo-fichier"]==="string"&&noms.includes(c["af-logo-fichier"])&&/^logo-/.test(c["af-logo-fichier"])?c["af-logo-fichier"]:"";
@@ -2601,17 +2827,40 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       if(/data-hood-a-completer|Photos?\s+Unsplash\s*:/i.test(html))pb.push("case « à compléter » ou crédits de photos encore dans le fichier");
       const utilisees=Object.keys(apercus).filter(f=>html.includes("photos/"+f));
       return pb.length?{ok:false,modele,problemes:pb}:{ok:true,modele,html,photos:utilisees,fichiers:fin.fichiers}};
-    window.addEventListener("message",e=>{
+    /* HOO-273 : /maquette?livrer=1&serveur=1, ouvert par le navigateur de Cloudflare quand un client publie (fonction
+       site-modifier de la base). Le résultat est écrit dans la page, en base64 ; rien n'est envoyé ni enregistré d'ici. */
+    if(modeServeur)window.hoodServeur=m=>Promise.resolve().then(()=>construirePourPilotage(m||{})).catch(x=>{console.warn("HOOD serveur :",x);return {ok:false,problemes:["le site n'a pas pu être construit"]}}).then(res=>{
+      const o=new TextEncoder().encode(JSON.stringify(res));let s="";for(let i=0;i<o.length;i+=32768)s+=String.fromCharCode.apply(null,o.subarray(i,i+32768));
+      document.head.innerHTML="";const pre=document.createElement("pre");pre.id="hood-construit";pre.textContent=btoa(s);document.body.replaceChildren(pre)});
+    else window.addEventListener("message",e=>{
       if(!PILOTAGE_ORIGINES.includes(e.origin)||e.source!==window.parent)return;
       const m=e.data;if(!m||m.hood!=="construire"||typeof m.id!=="string"||m.id.length>40)return;
       file=file.then(()=>construirePourPilotage(m)).catch(x=>{console.warn("HOOD pilotage :",x);return {ok:false,problemes:["le site n'a pas pu être construit"]}})
         .then(r=>{window.parent.postMessage(Object.assign({hood:"construit",id:m.id},r),e.origin)})});
     let ref="";try{ref=new URL(document.referrer).origin}catch(e){}
-    if(PILOTAGE_ORIGINES.includes(ref))window.parent.postMessage({hood:"pret"},ref);
+    if(!modeServeur&&PILOTAGE_ORIGINES.includes(ref))window.parent.postMessage({hood:"pret"},ref);
+  }
+  /* HOO-274 : l'équipe modifie le site d'un client depuis le pilotage (/maquette?modifier=1&equipe=1, dans un cadre du pilotage).
+     Le pilotage envoie l'état du site, reçoit les changements et les photos, et publie. Rien ne part d'ici vers la base. */
+  if(modeModif&&/[?&]equipe=1\b/.test(location.search)&&window.parent!==window){
+    let origine="",n=0;const attente={},demander=(m,tr)=>new Promise((ok,ko)=>{const id="e"+(++n);attente[id]=ok;window.parent.postMessage(Object.assign({id},m),origine,tr||[]);setTimeout(()=>{if(attente[id]){delete attente[id];ko(new Error("delai"))}},170000)});
+    window.addEventListener("message",e=>{if(!PILOTAGE_ORIGINES.includes(e.origin)||e.source!==window.parent)return;const m=e.data;if(!m)return;
+      if(m.hood==="reponse"&&attente[m.id]){attente[m.id](m.r);delete attente[m.id];return}
+      if(m.hood!=="editer"||md||!m.champs)return;origine=e.origin;
+      (Array.isArray(m.photos)?m.photos:[]).forEach(p=>{if(p&&PHOTO_NOM.test(p.fichier||"")&&p.octets)apercus[p.fichier]=URL.createObjectURL(new Blob([p.octets],{type:/png$/.test(p.fichier)?"image/png":/webp$/.test(p.fichier)?"image/webp":"image/jpeg"}))});
+      COMPTE.actif=true;COMPTE.deposerPhoto=async f=>{const o=await f.arrayBuffer();return demander({hood:"photo",octets:o},[o])};
+      /* Une demande payée : ses blocs et sa page sont déjà posés, l'équipe vérifie et publie. */
+      const court=(s,n)=>String(s||"").slice(0,n);
+      mdOuvrir({domaine:m.domaine,champs:m.champs,adresse_photos:m.adresse_photos,
+        lignes:(Array.isArray(m.lignes)?m.lignes:[]).slice(0,20).map(x=>({quoi:court(x.quoi,60),ou:court(x.ou,200),texte:court(x.texte,1500)})),
+        recues:(Array.isArray(m.recues)?m.recues:[]).filter(f=>PHOTO_NOM.test(f)).slice(0,20),avant:()=>{
+        if(Array.isArray(m.pages)&&m.pages.length)$("af-pages").value=JSON.stringify([...pagesPlus(),...m.pages]);if(Array.isArray(m.blocs)&&m.blocs.length)$("af-blocs").value=JSON.stringify([...blocs(),...m.blocs])}},
+        x=>demander(x));});
+    let ref="";try{ref=new URL(document.referrer).origin}catch(e){}if(PILOTAGE_ORIGINES.includes(ref))window.parent.postMessage({hood:"pret"},ref);
   }
   /* Site déjà validé dans ce navigateur (réserve R6 de Justine) : on réaffiche « C'est validé ! » */
   try{const v=JSON.parse(localStorage.getItem("hood_valide")||"null");
-    if(v&&v.dom&&!/[?&]reprendre=1\b/.test(location.search)){valide=true;$("ok-dom").textContent=String(v.dom).slice(0,70);document.body.classList.add("deja-valide");oublierLocal();show(9)}}catch(e){}
+    if(v&&v.dom&&!modeModif&&!/[?&]reprendre=1\b/.test(location.search)){valide=true;$("ok-dom").textContent=String(v.dom).slice(0,70);document.body.classList.add("deja-valide");oublierLocal();show(9)}}catch(e){}
   $("ok-nouveau").addEventListener("click",()=>{try{localStorage.removeItem("hood_valide")}catch(e){}oublierLocal();COMPTE.oublierJeton&&COMPTE.oublierJeton();location.href="/maquette"});
 })();
 </script>

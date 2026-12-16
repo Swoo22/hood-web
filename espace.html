@@ -34,10 +34,20 @@ ul.f{list-style:none;margin:0;padding:0}
 ul.f li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 ul.f li:first-child{border-top:0}
 a{color:var(--accent)}
+/* HOO-273 et HOO-275 : modifier son site, ou le demander */
+a.btn{color:#fff}.btn.clair{background:none;color:var(--accent);border:1.5px solid var(--accent)}.btn.petit{font-size:14px;padding:10px 14px;margin:0}.btn:disabled{opacity:.5;cursor:wait}.ko{color:#b3400a}
+@media (prefers-color-scheme:dark){.ko{color:#ff9b66}}
+.hist{margin-top:18px}.hist summary{cursor:pointer;font-weight:700}
+#ms-form{margin-top:16px;display:grid;gap:14px}#ms-form label{margin:0;font-size:14px}#ms-form p{margin:0}
+#ms-form input[type=text],#ms-form textarea,#ms-form select{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#ms-form input[type=file]{position:absolute;width:1px;height:1px;opacity:0}#ms-form label.petit{position:relative;justify-self:start}#ms-form label.petit:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.dem{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}.dt{display:flex;justify-content:space-between;gap:12px}.plus{display:flex;flex-wrap:wrap;gap:8px}
+.ph{display:flex;flex-wrap:wrap;gap:8px}.ph:empty{display:none}.ph span{position:relative}.ph img{width:88px;height:66px;object-fit:cover;border-radius:8px;display:block}.ph button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:16px;line-height:1;cursor:pointer}
+#ms-form label.ck{display:flex;gap:10px;font-weight:400}.ck input{width:20px;height:20px;flex:none}#dem-ok{justify-self:start;margin:0}
 [hidden]{display:none!important}
 </style>
 <script>if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)</script>
-<script src="suivi-tests.js?v=20261201a"></script>
+<script src="suivi-tests.js?v=20261216a"></script>
 <script src="/parrain.js?v=20261128a"></script>
 </head>
 <body>
@@ -99,7 +109,8 @@ a{color:var(--accent)}
   </div>
 </div>
 
-<script src="compte.js?v=20261208a"></script>
+<script src="compte.js?v=20261216a"></script>
+<script src="mon-site.js?v=20261216a"></script>
 <script>
 (function(){
   const C=window.HOOD_COMPTE,$=id=>document.getElementById(id);
@@ -107,6 +118,13 @@ a{color:var(--accent)}
   const vue=id=>["chargement","connexion","espace","bientot","ouvrir"].forEach(v=>$(v).hidden=v!==id);
   const euros=c=>(c/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
   const jour=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+
+  /* HOO-273 : une fois le site en ligne et l'outil ouvert, le bloc « Mon site » sert à le modifier. Sinon, rien ne change. */
+  const q0=new URLSearchParams(location.search);let retour=/^(payee|annulee)$/.test(q0.get("demande")||"")?q0.get("demande"):"";const voulu=/^[0-9a-f-]{36}$/.test(q0.get("projet")||"")?q0.get("projet"):"";
+  async function enLigne(id){const r=retour;retour="";const b=document.createElement("div");let ok=false;try{ok=await window.HOOD_MON_SITE(b,id,r)}catch(e){}
+    if(ok){$("projet").replaceChildren(b);if(q0.has("demande"))history.replaceState(null,"",location.pathname)}return ok}
+  async function gerer(d,id){if(await enLigne(id)){const p=document.createElement("p");p.className="small";p.innerHTML='<button type="button" class="link">← Tous mes sites</button>';p.firstChild.addEventListener("click",()=>afficher(d));$("projet").prepend(p)}
+    else{const b=$("projet").querySelector(`[data-gerer="${id}"]`);if(b)b.replaceWith("Mise en ligne en préparation")}}
 
   function afficher(d){
     $("sortir").hidden=false;
@@ -119,8 +137,9 @@ a{color:var(--accent)}
       $("projet").innerHTML='<ul class="f">'+liste.map(x=>{const e=Math.min(Math.max(x.etape||1,1),6);
         const etat=x.statut==="paye"?"Payé : mise en ligne en préparation":x.statut==="commande"?"Site validé":e>=6?"Première version prête":`Questionnaire : étape ${e} sur 5`;
         return `<li><span><b>${esc(x.nom||"Site sans nom")}</b><br><span class="small">${etat} · modifié le ${esc(jour(x.maj_le))}</span></span>`+
-          (x.statut!=="en_cours"?"":`<a href="/maquette?reprendre=1&amp;projet=${encodeURIComponent(x.id)}">${e>=6?"Revoir et finaliser":"Reprendre"}</a>`)+`</li>`}).join("")+
+          (x.statut==="paye"?`<button type="button" class="link" data-gerer="${esc(x.id)}">Gérer</button>`:x.statut!=="en_cours"?"":`<a href="/maquette?reprendre=1&amp;projet=${encodeURIComponent(x.id)}">${e>=6?"Revoir et finaliser":"Reprendre"}</a>`)+`</li>`}).join("")+
         '</ul><p class="small" style="margin-top:12px"><a href="/maquette">Créer le site d\'un autre commerce</a></p>';
+      $("projet").querySelectorAll("[data-gerer]").forEach(b=>b.addEventListener("click",()=>gerer(d,b.dataset.gerer)));
     }else{
       const c=(p.reponses&&p.reponses.champs)||{};
       const nom=c.nom?esc(c.nom):"Votre site";
@@ -131,6 +150,7 @@ a{color:var(--accent)}
           <p class="small"><b>Commande payée. Merci !</b>${dom?` Adresse de votre site : <b>${dom}</b>.`:""}</p>
           <p class="small">Votre site est en ligne sous 72 heures après votre paiement, tel que vous l'avez validé. Ensuite, 5 changements sont offerts pendant 30 jours.</p>
           <p class="small" style="margin-top:12px"><a href="/maquette">Créer le site d'un autre commerce</a></p>`;
+        enLigne(p.id);
       }else if(p.statut==="commande"){
         $("projet").innerHTML=`<p><b>${nom}</b></p><p class="small">Site validé. On le prépare avec vos réponses et on vous écrit pour la suite.</p>`;
       }else{
@@ -146,6 +166,7 @@ a{color:var(--accent)}
     $("factures").innerHTML=f.length?'<ul class="f">'+f.map(x=>`<li><span>${esc(x.libelle)}<br><span class="small">N° ${esc(x.numero)}, ${esc(jour(x.date))}</span></span><span><b>${esc(euros(x.montant_centimes))}</b> · <a href="${esc(x.lien)}" target="_blank" rel="noopener">Voir la facture</a></span></li>`).join("")+"</ul>"
       :'<p class="small">Aucune facture pour l\'instant. Elle apparaît ici quelques minutes après votre paiement ; le reçu Stripe arrive aussi par e-mail.</p>';
     vue("espace");
+    if(liste.length>1&&voulu&&retour&&liste.some(x=>x.id===voulu))gerer(d,voulu);
     parrainage();
   }
 
