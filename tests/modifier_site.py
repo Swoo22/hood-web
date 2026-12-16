@@ -193,6 +193,9 @@ async def principal():
         await capture(page, "2-plafond")
         patch = (await page.evaluate("() => window.__appels"))[1]
         x = patch[2]["champs"]
+        if os.environ.get("PATCH"):  # à rejouer dans la base : supabase/tests/72_modifications_historique.sql du dépôt Hood
+            with open(os.environ["PATCH"], "w", encoding="utf-8") as h:
+                h.write(json.dumps(x, ensure_ascii=False, indent=1))
         ok(patch[0] == "publier" and patch[1] == PROJET and x["tel"] == "02 35 00 11 22" and x["af-horaires-write"] is True and x["af-h-0-a"] == "09:00", "Publier : téléphone et horaires complets")
         ok(json.loads(x["af-retouches"])[0]["apres"] == "Fleuriste à Rouen" and json.loads(x["af-blocs"])[0]["x"] == "Un texte plus court.", "Publier : retouche et bloc")
         ok(not [k for k in x if re.search(r"tit|legal|domaine|modele|photos|email|^nom$", k)], f"Publier : seulement ce qui a changé {sorted(x)[:4]}…")
