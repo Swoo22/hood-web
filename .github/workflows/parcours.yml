@@ -40,3 +40,5 @@ jobs:
           python tests/contact_lien_email.py
           # HOO-254 : chaque facture de l'espace client dans sa monnaie, jamais « € » derrière une autre monnaie
           python tests/espace_monnaie.py
+          # HOO-257 : construire et contrôler le site d'un client sans personne devant l'écran (outils/construire_site.py)
+          python tests/construire_site.py
