@@ -22,10 +22,15 @@ from playwright.async_api import async_playwright
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PILOTAGE = "https://hood-pilotage.steve-8ad.workers.dev"
 PHOTO = "photo-1765880000000-ab12cd.jpg"
+LOGO = "logo-1765880000001-cd34ef.png"
+# HOO-269 : l'éditeur (titulaire du domaine) sert aux pages « Mentions légales » et « Confidentialité ».
+EDITEUR = {"nom": "FLEURS ESSAI SARL", "adresse": "12 rue Jeanne d'Arc, 76000 Rouen", "siren": "732 829 320",
+           "gerant": "Jeanne Essai", "email": "gerant@fleurs-essai.fr", "tel": "02 35 12 34 56"}
 CHAMPS = {"_metier": "fleuriste", "m-fleuriste": True, "_modele": "V01A-fleuriste.html", "nom": "Fleurs Essai",
           "ville": "Rouen", "adresse": "12 rue Jeanne d'Arc", "tel": "02 35 12 34 56",
           "s1": "Bouquets du jour", "s2": "Mariages", "s3": "Deuil", "s4": "Plantes vertes",
-          "af-photos-mine": True, "af-photos-liste": json.dumps([PHOTO])}
+          "af-photos-mine": True, "af-photos-liste": json.dumps([PHOTO]), "af-contact": "contact@fleurs-essai.fr",
+          "af-logo-fichier": LOGO}
 MENTIONS = ("Site édité par FLEURS ESSAI SARL, siège : 12 rue Jeanne d'Arc, 76000 Rouen, SIREN 732 829 320. "
             "Contact : 02 35 12 34 56. Directeur de la publication : Jeanne Essai. Hébergeur : Cloudflare, Inc., "
             "101 Townsend St, San Francisco, CA 94107, États-Unis.")
@@ -78,23 +83,31 @@ async def main():
         await page.goto(PILOTAGE + "/essai")
         await page.wait_for_function("() => window.recus.some(r => r && r.hood === 'pret')", timeout=30000)
 
-        r = await demander(page, {"hood": "construire", "id": "a1", "champs": CHAMPS, "photos": [PHOTO, "../piege.jpg"], "mentions": MENTIONS})
+        r = await demander(page, {"hood": "construire", "id": "a1", "champs": CHAMPS, "photos": [PHOTO, LOGO, "../piege.jpg"], "mentions": MENTIONS, "editeur": EDITEUR})
         if not r.get("ok"):
             pb.append("construction refusée : " + "; ".join(r.get("problemes") or []))
         else:
             html = r["html"]
             if "data-hood-a-completer" in html:
                 pb.append("une case « à compléter » reste dans le fichier")
-            if "Directeur de la publication : Jeanne Essai" not in html or "SIREN 732 829 320" not in html:
-                pb.append("mentions légales absentes du fichier")
-            if "photos/" + PHOTO not in html or r.get("photos") != [PHOTO]:
+            pages = r.get("fichiers") or {}
+            ml, conf = pages.get("/mentions-legales.html", ""), pages.get("/confidentialite.html", "")
+            if "Jeanne Essai" not in ml or "732 829 320" not in ml or "Cloudflare" not in ml or "FLEURS ESSAI SARL" not in conf:
+                pb.append("pages « Mentions légales » / « Confidentialité » absentes ou incomplètes")
+            if 'href="mentions-legales.html"' not in html or 'href="confidentialite.html"' not in html or 'href="#mentions"' in html:
+                pb.append("liens du pied de page pas reliés aux pages légales")
+            if "Unsplash" in html or "#hood-contact" in html:
+                pb.append("crédits photo ou lien « Écrire » sans e-mail restés dans le fichier")
+            if 'src="photos/' + LOGO + '"' not in html:
+                pb.append("logo du client absent")
+            if "photos/" + PHOTO not in html or sorted(r.get("photos") or []) != sorted([PHOTO, LOGO]):
                 pb.append("photo du client absente ou mal rangée : " + json.dumps(r.get("photos")))
             if "piege" in html:
                 pb.append("un nom de photo non conforme est passé")
             if r.get("modele") != "V01A-fleuriste.html":
                 pb.append("modèle inattendu : " + str(r.get("modele")))
 
-        r = await demander(page, {"hood": "construire", "id": "a2", "champs": CHAMPS, "photos": [], "mentions": "SARL"})
+        r = await demander(page, {"hood": "construire", "id": "a2", "champs": CHAMPS, "photos": [], "mentions": MENTIONS, "editeur": {**EDITEUR, "siren": ""}})
         if r.get("ok") or r.get("html"):
             pb.append("construit sans mentions légales suffisantes")
 
