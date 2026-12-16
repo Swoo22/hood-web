@@ -665,7 +665,7 @@ body.s6 .step[data-step="6"] .lead{margin-bottom:0}
           <div class="fields">
             <div class="sum" id="sum"></div>
             <div id="a-completer" hidden><p class="hint" style="margin:0"><b>Il manque : <span></span>.</b> Votre site part sans. On les ajoute dès que vous nous les envoyez.</p><button type="button" class="linkbtn" id="ac-go">Je complète maintenant</button></div>
-            <label class="ck" id="ligne-wrap"><input type="checkbox" id="af-ligne-ok"><span>Mon site me plaît, mettez-le en ligne.<small>Sous 72 h. Ensuite, 5 changements sont offerts pendant 30 jours.</small></span></label>
+            <label class="ck" id="ligne-wrap"><input type="checkbox" id="af-ligne-ok"><span>Mon site me plaît, mettez-le en ligne.<small>Sous 72 h. Puis 5 changements offerts pendant 30 jours.</small></span></label>
             <label class="ck" id="cgv-wrap" hidden><input type="checkbox" id="cgv-ok"><span>J'accepte les <a href="/cgv" target="_blank" rel="noopener">conditions générales de vente</a> et je commande pour mon activité professionnelle.</span></label>
             <button type="button" class="btn primary wide" id="pay">Payer 290 €</button>
             <div class="pay-err" id="pay-err" role="alert" hidden></div>
@@ -1026,12 +1026,48 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     d.querySelectorAll("table").forEach(t=>{if(t.isConnected&&!t.querySelector("td,th"))t.remove()});
     /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui */
     d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe"))p.remove()});
+    /* HOO-269 : un onglet du menu vers une partie qui vient d'être retirée part avec elle (ex. : « Horaires ») */
+    d.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href").slice(1);if(!h||h==="top"||h==="mentions")return;let id=h;try{id=decodeURIComponent(h)}catch(e){}if(!d.getElementById(id)&&!d.getElementsByName(id).length)(a.parentElement.tagName==="LI"&&a.parentElement.children.length===1?a.parentElement:a).remove()});
     let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&e.children.length===0){e.remove();encore=true}})}
   }
+  /* ---- « Mentions légales » et « Confidentialité » du site du client (retour de Steve, 16 déc. 2026, HOO-269) ----
+     Les deux liens du bas de page ouvrent une vraie page, plein écran, avec tout dedans. Avant, ils menaient à un bloc posé
+     juste en dessous : rien ne semblait se passer. Sans script (:target), donc valable partout, et chaque page a son adresse
+     (…/#mentions, …/#confidentialite). Les crédits photos passent dans « Mentions légales » : la licence d'Unsplash ne les
+     impose pas (unsplash.com/license, lue le 16 déc. 2026). Confidentialité : informations demandées par la CNIL (« Informer
+     les personnes », cnil.fr, lue le 16 déc. 2026). N'y écrire que ce que le site fait vraiment, et sans « votre adresse »,
+     « votre e-mail »… : le contrôle avant la mise en ligne y verrait un texte d'attente. */
+  const LG_CSS='.hood-lg{display:none}.hood-lg:target,.hood-lg.ouvert{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;overflow:auto;background:#fff;color:#1c1c1c;text-align:left;font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.hood-lg :is(div,h2,h3,p,a,span){all:revert;font-family:inherit;color:inherit;letter-spacing:normal;text-transform:none}.hood-lg>.hood-lg-c{max-width:680px;margin:0 auto;padding:0 20px 64px;overflow-wrap:anywhere}.hood-lg .hood-lg-x{display:block;position:sticky;top:0;background:#fff;padding:18px 0 14px;font-weight:600;text-decoration:none}.hood-lg .hood-lg-c h2{font-size:28px;line-height:1.2;margin:10px 0 18px}.hood-lg .hood-lg-c h3{font-size:17px;margin:22px 0 4px}.hood-lg .hood-lg-c p{margin:0 0 10px}.hood-lg .hood-lg-p{font-size:13px;color:#6b6b6b;margin-top:26px}';
+  const LG_A_FAIRE='<span data-hood-a-completer="mentions légales">éditeur du site (dénomination, statut, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : '+'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930</span>';
+  function pagesLegales(d){
+    const pied=d.querySelector("footer")||d.body;if(!pied.id)pied.id="hood-pied";
+    d.querySelectorAll("p.ment,#mentions,#confidentialite").forEach(x=>x.remove());
+    let credits="";d.querySelectorAll(".demo").forEach(x=>{const m=/Photos Unsplash\s*:\s*(.+)/.exec(x.textContent.replace(/\s+/g," "));if(m)credits=m[1].trim();x.remove()});
+    const src=d.documentElement.innerHTML,unsplash=src.includes("images.unsplash.com"),carte=!!d.querySelector("[data-carte=google]");
+    const page=(id,titre,corps)=>{const s=d.createElement("div");s.id=id;s.className="hood-lg";s.setAttribute("role","region");s.setAttribute("aria-label",titre);
+      s.innerHTML='<div class="hood-lg-c"><a class="hood-lg-x" href="#'+esc(pied.id)+'">← Retour au site</a><h2>'+titre+'</h2>'+corps+'</div>';d.body.appendChild(s)};
+    page("mentions","Mentions légales",'<div data-hood-lg="mentions"><p>'+LG_A_FAIRE+'</p></div>'+(unsplash?'<p class="hood-lg-p">Photos d’illustration : Unsplash'+(credits?" ("+esc(credits)+")":"")+'.</p>':""));
+    page("confidentialite","Confidentialité",
+      '<h3>Qui est responsable de ce site</h3><div data-hood-lg="responsable"><p>L’entreprise nommée dans les <a href="#mentions">mentions légales</a>.</p></div>'+
+      '<h3>Quand vous visitez le site</h3><p>L’hébergeur, Cloudflare (États-Unis), reçoit des données techniques : adresse IP, date et page consultée. Elles servent à afficher le site et à le protéger (intérêt légitime). Nous n’en gardons pas de copie.</p>'+
+      (unsplash?'<p>Les photos d’illustration viennent d’Unsplash (Canada), qui reçoit aussi l’adresse IP.</p>':"")+
+      (carte?'<p>La carte Google s’affiche seulement si vous cliquez dessus. Google reçoit alors l’adresse IP et peut déposer ses propres cookies.</p>':"")+
+      '<h3>Quand vous nous contactez</h3><p>Vos coordonnées servent à vous répondre et, si vous devenez client, à suivre votre commande. Nous les gardons le temps de cet échange, puis le temps demandé par la loi. Elles ne sont pas revendues.</p>'+
+      '<h3>Cookies</h3><p>Ce site n’utilise aucun cookie de publicité ni de mesure d’audience.</p>'+
+      '<h3>Vos droits</h3><p>Vous pouvez demander à voir, corriger ou effacer ces données, limiter leur usage ou vous y opposer : il suffit de nous écrire. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>');
+    const st=d.createElement("style");st.setAttribute("data-hood-legal","");st.textContent=LG_CSS;d.head.appendChild(st);
+    const dans=x=>!x.closest(".hood-lg"),lien=re=>[...d.querySelectorAll("a")].filter(a=>dans(a)&&re.test((a.textContent||"").trim()));
+    let m=lien(/^mentions légales$/i),c=lien(/^confidentialité$/i);
+    if(!m.length){const p=d.createElement("p");p.style.cssText="margin:12px 0 0;font-size:13px";p.innerHTML='<a href="#mentions" style="color:inherit">Mentions légales</a>';pied.appendChild(p);m=lien(/^mentions légales$/i)}
+    if(!c.length){const a=m[0].cloneNode(true);a.removeAttribute("id");a.textContent="Confidentialité";m[0].after(" · ",a);c=[a]}
+    m.forEach(a=>a.setAttribute("href","#mentions"));c.forEach(a=>a.setAttribute("href","#confidentialite"))}
   /* HOO-269 : au moment de payer, l'aperçu est le site tel qu'il partira en ligne (rubriques vides retirées, mentions légales
      remplies), construit par la même fonction que la livraison. */
   function mettreMentions(html,texte){const d=new DOMParser().parseFromString(html,"text/html");
-    d.querySelectorAll('[data-hood-a-completer="mentions légales"]').forEach(x=>x.replaceWith(d.createTextNode(texte.replace(/[.\s]+$/,""))));
+    /* Même texte, mot pour mot, que celui validé ; seulement un paragraphe par sujet. */
+    const l=(texte.replace(/[.\s]+$/,"")+".").split(/(?<=\.) (?=(?:Contact|Directeur de la publication|Médiateur de la consommation|Hébergeur) : )/);
+    const mettre=(k,v)=>{const b=d.querySelector('[data-hood-lg="'+k+'"]');if(b)b.replaceChildren(...v.map(x=>{const p=d.createElement("p");p.textContent=x;return p}))};
+    mettre("mentions",l);mettre("responsable",l.filter((x,i)=>!i||/^Contact : /.test(x)).map(x=>x.replace(/^Site édité par /,"")));
     return "<!DOCTYPE html>\n"+d.documentElement.outerHTML}
   let apercuFinal=false;
   async function siteFinal(){return mettreMentions(await htmlLivre(true),txt("af-legal-texte"))}
@@ -1050,16 +1086,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       d.querySelectorAll(".s0").forEach(x=>{if(/Maquette préparée par HOOD/i.test(x.textContent))x.remove()});
       const tw2=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx2=[];while(tw2.nextNode())nx2.push(tw2.currentNode);
       nx2.forEach(t=>{const v=t.nodeValue.replace(/\s*·\s*Site de démonstration, non référencé\.?/gi,"");if(v!==t.nodeValue)t.nodeValue=v});
-      d.querySelectorAll("p.ment,#mentions").forEach(m=>{if(/maquette de démonstration/i.test(m.textContent))m.innerHTML='Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930</span>.'});
-      /* Mentions légales obligatoires (LCEN) : les modèles n'ont qu'un lien « # ». On ajoute une partie #mentions avec une case
-         « à compléter » (le contrôle bloque tant qu'elle reste) et on y relie les liens « Mentions légales » et « Confidentialité ». */
-      if(!d.getElementById("mentions")){
-        const m=d.createElement("div");m.id="mentions";m.setAttribute("data-hood-mentions","");
-        m.style.cssText="max-width:960px;margin:0 auto;padding:18px 20px 26px;font-size:12px;line-height:1.5;opacity:.8";
-        m.innerHTML='<p style="margin:0">Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930</span>.</p>';
-        const f=d.querySelector("footer");if(f)f.appendChild(m);else d.body.appendChild(m)}
-      d.querySelectorAll("a").forEach(a=>{if(/^(mentions légales|confidentialité)$/i.test((a.textContent||"").trim())&&(!a.getAttribute("href")||a.getAttribute("href")==="#"))a.setAttribute("href","#mentions")});
       if(sans)retirerManques(d);
+      pagesLegales(d);
       ok("<!DOCTYPE html>\n"+d.documentElement.outerHTML)}catch(e){ko(e)}finally{retouche=r;f.remove()}},{once:true});
     f.srcdoc=html;document.body.appendChild(f)}))}
   function servicesGroup(doc){
@@ -1441,6 +1469,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       if(retouche&&e.target.closest("[data-hood-edit]"))return;
       /* 19 Nov. 2026 : un bouton d'action montre où il mène sur le vrai site, sans quitter l'aperçu */
       const ty=a.getAttribute("data-hood-cta");
+      if(/^(mentions légales|confidentialité)$/i.test((a.textContent||"").trim())){toast(doc,"On écrit cette page pour vous, juste avant la mise en ligne.");return}
       if(ty){const d=ctaDest(ty,doc);if(d)toast(doc,"Sur votre site, ce bouton "+d.desc+(d.manque?".  ⚠ À compléter.":"."));
         if((a.getAttribute("href")||"")!=="#hood-contact")return}
       const h=a.getAttribute("href")||"";if(!/^#./.test(h))return;
@@ -1531,6 +1560,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* Témoignages de l'exemple : remplacés en entier */
     /* HOO-259 : le rappel des métiers du soin (« … ne remplace pas un avis ni un traitement médical ») n'est pas un témoignage : il reste. */
     doc.querySelectorAll("blockquote").forEach(b=>{if(b.closest("[data-hood]"))return;const t=b.textContent.trim();
+      /* HOO-269 : modèles du soin. La façon d'exercer (au cabinet, en visio, à domicile) n'est pas connue : on la retire ; le rappel
+         « ne remplace pas un avis médical » reste. Sans cela, le contrôle refusait ces 21 sites après le paiement. */
+      if(/Le cabinet$/.test(t)&&b.firstChild&&b.firstChild.nodeType===3){b.firstChild.nodeValue=b.firstChild.nodeValue.replace(/, au cabinet(?: ou (?:en visio|à domicile))?/,"");return}
       if(/^«|avis|google/i.test(t)&&!RAPPEL_SANTE.test(t)){b.textContent="";b.append(caseACompleter(doc,"vos avis clients","Vos vrais avis clients s'afficheront ici."))}});
     /* Zone d'intervention de l'exemple (ex. : « Lyon, Villeurbanne et Ouest lyonnais ») : celle du client, ou à compléter */
     /* Second contrôle de Justine (17 Nov. 2026) : ce que le client a tapé (nom, ville, adresse, téléphone, services, métier)
@@ -1634,7 +1666,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   new ResizeObserver(size).observe(vp);
   frame.addEventListener("load",()=>{try{const d=frame.contentDocument;
     if(frame.dataset.fini){/* déjà construit : on empêche seulement les liens de quitter la page */
-      d.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const h=a.getAttribute("href")||"",x=/^#./.test(h)&&d.getElementById(h.slice(1));if(x)x.scrollIntoView({behavior:"smooth"})},true);
+      d.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const h=a.getAttribute("href")||"",x=/^#./.test(h)&&d.getElementById(h.slice(1));if(!x)return;
+        d.querySelectorAll(".hood-lg.ouvert").forEach(p=>p.classList.remove("ouvert"));if(x.classList.contains("hood-lg")){x.classList.add("ouvert");x.scrollTop=0}else x.scrollIntoView({behavior:"smooth"})},true);
       frame.contentWindow.scrollTo(0,lastScroll);return}
     decorate(d);frame.contentWindow.scrollTo(0,lastScroll);
     if(step===7){const k=afList()[+$("af-i").value];if(k==="photos")placesDessiner();if(k==="boutons")boutonsDessiner()}
@@ -2066,7 +2099,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const d=legalDonnees(),ouvert=!!(carte.querySelector("details")&&carte.querySelector("details").open);carte.innerHTML="";
     const l=(tag,x)=>{const e=document.createElement(tag);e.textContent=x;carte.append(e)};
     l("b",d.nom);l("span",(d.forme==="EI"?"Entreprise individuelle":d.forme+(d.capital?", capital "+d.capital+" €":""))+(d.tva==="oui"?", avec TVA":", sans TVA"));l("span",d.adresse);l("span",d.tel+" · "+d.email);l("span","Responsable du site : "+d.gerant);
-    const dt=document.createElement("details");dt.open=ouvert;const s=document.createElement("summary");s.textContent="Lire le texte exact";const p=document.createElement("p");p.id="lg-texte";p.textContent=legalTexte(d);dt.append(s,p);carte.append(dt)}
+    const dt=document.createElement("details");dt.open=ouvert;const s=document.createElement("summary");s.textContent="Lire le texte exact";const p=document.createElement("p");p.id="lg-texte";p.textContent=legalTexte(d);
+    const c=document.createElement("p");c.textContent="La page « Confidentialité » est écrite aussi : vous la verrez dans l'aperçu, à l'écran suivant.";dt.append(s,p,c);carte.append(dt)}
   form.addEventListener("change",e=>{const n=e.target.name;if(n!=="lg-forme"&&n!=="lg-tva")return;$(n==="lg-forme"?"af-tit-forme":"af-tit-tva").value=e.target.value;$("err").textContent="";modifie=true;sauver();sauverLocal();legalDessiner()});
   ["af-tit-forme-autre","af-tit-capital","af-tit-mediateur","af-num-pro"].forEach(i=>$(i).addEventListener("input",legalDessiner));
   $("af-tit-capital").addEventListener("change",()=>{const m=/^(\d+)(?:[.,](\d{1,2}))?$/.exec($("af-tit-capital").value.replace(/[\s€]/g,"").replace(/\.(?=\d{3}(?:\D|$))/g,""));

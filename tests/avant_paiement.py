@@ -148,7 +148,14 @@ async def societe(nav):
         b.querySelectorAll('script,style').forEach(x => x.remove());
         return { cases: d.querySelectorAll('[data-hood-a-completer]').length, texte: b.textContent.replace(/\\s+/g, ' ') }; }""")
     verifier(fin["cases"] == 0 and "Vos horaires" not in fin["texte"], f"le site montré avant de payer a encore {fin['cases']} case(s) à compléter")
-    verifier(SARL in fin["texte"], "les mentions légales validées ne sont pas sur le site montré")
+    serre = lambda x: "".join(x.split())
+    verifier(serre(SARL) in serre(fin["texte"]), "les mentions légales validées ne sont pas sur le site montré")
+    cadre = p.frame_locator("#frame")
+    for nom, cle in (("Mentions légales", "#mentions"), ("Confidentialité", "#confidentialite")):
+        await cadre.locator("footer a", has_text=nom).first.click()
+        verifier(await cadre.locator(cle).is_visible(), f"aperçu final : « {nom} » n'ouvre rien")
+        await cadre.locator(cle + " .hood-lg-x").click()
+        verifier(not await cadre.locator(cle).is_visible(), f"aperçu final : « {nom} » ne se referme pas")
     # sans la case « mettez-le en ligne », puis sans les CGV
     await p.click("#pay", force=True)
     verifier("mettez-le en ligne" in (await p.text_content("#pay-err")), "on peut payer sans demander la mise en ligne")
