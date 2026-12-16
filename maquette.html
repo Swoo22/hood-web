@@ -2043,6 +2043,10 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   }
   /* HOO-269 : la forme juridique vient de l'annuaire (catégorie juridique de l'INSEE) ; inconnue, on la demande. */
   function formeInsee(c){c=String(c||"");return /^1/.test(c)?"EI":/^54/.test(c)?"SARL":/^57/.test(c)?"SAS":/^5[56]/.test(c)?"SA":/^52/.test(c)?"SNC":/^65/.test(c)?"société civile":/^92/.test(c)?"association":""}
+  /* Demande de Steve (16 déc. 2026) : l'annuaire donne parfois un second nom entre parenthèses (« Pedini (baconnet) ») ;
+     il ne doit pas partir dans les mentions légales. Vaut aussi pour un brouillon déjà enregistré et pour la saisie. */
+  function sansParentheses(s){return String(s||"").replace(/\([^()]*\)?|\)/g," ").replace(/\s+/g," ").trim()}
+  function gerantPropre(){const c=$("af-tit-gerant");if(/[()]/.test(c.value)){c.value=sansParentheses(c.value);modifie=true;sauver()}}
   function titChoisir(e){
     $("af-tit-forme").value=e.forme||"";$("af-tit-capital").value="";
     if(e.masque){$("af-tit-nom").value="";$("af-tit-siren").value=e.siren;$("af-tit-adresse").value=MASQUE(e.adresse)?"":e.adresse;
@@ -2064,7 +2068,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       if(r.ok){const j=await r.json();res=(j.results||[]).map(x=>({nom:String(x.nom_complet||x.nom_raison_sociale||"").slice(0,120),siren:String(x.siren||""),forme:formeInsee(x.nature_juridique),
         adresse:String((x.siege&&x.siege.adresse)||"").slice(0,200),
         gerant:(()=>{const d=(x.dirigeants||[]).find(y=>y&&y.type_dirigeant!=="personne morale"&&(y.prenoms||y.nom));if(!d)return "";
-          const cap=t=>String(t||"").toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());return (cap(String(d.prenoms||"").split(" ")[0])+" "+cap(d.nom)).trim().slice(0,100)})()})).map(x=>(x.masque=MASQUE(x.nom)||MASQUE(x.adresse)||!titNomOk(x.nom),x)).filter(x=>sirenOk(x.siren))}}catch(e){}
+          const cap=t=>String(t||"").toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase());return sansParentheses(cap(String(d.prenoms||"").split(" ")[0])+" "+cap(d.nom)).slice(0,100)})()})).map(x=>(x.masque=MASQUE(x.nom)||MASQUE(x.adresse)||!titNomOk(x.nom),x)).filter(x=>sirenOk(x.siren))}}catch(e){}
     if(id!==titSeq)return;
     box.innerHTML="";
     /* HOO-250 : l'annuaire limite le nombre de recherches (réponse 429) : un seul nouvel essai, 5 secondes plus tard. */
@@ -2078,6 +2082,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       b.addEventListener("click",()=>titChoisir(e));box.append(b)});
   }
   $("tit-q").addEventListener("input",()=>{clearTimeout(titTimer);titTimer=setTimeout(titChercher,500)});
+  $("af-tit-gerant").addEventListener("change",gerantPropre);
   $("tit-manuel").addEventListener("click",()=>{$("af-tit-source").value="manuel";titAfficher();$("af-tit-nom").focus()});
   ["af-tit-nom","af-tit-siren","af-tit-adresse"].forEach(i=>$(i).addEventListener("input",()=>{if(txt("af-tit-source")!=="annuaire")$("af-tit-source").value="manuel";$("af-tit-atteste").checked=false}));
   /* HOO-198 : message dès la saisie du SIREN ; un SIRET (14 chiffres) est ramené à ses 9 premiers chiffres, le SIREN. */
@@ -2090,7 +2095,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       else if(d.length===9&&!sirenOk(d))m="Ce numéro SIREN n'est pas valide : vérifiez les 9 chiffres."}
     $("tit-siren-msg").textContent=m;$("tit-siren-msg").style.color=info?"var(--muted)":"var(--danger)";$("af-tit-siren").classList.toggle("bad",!!m&&!info)}
   $("af-tit-siren").addEventListener("input",()=>sirenMsg(false));$("af-tit-siren").addEventListener("change",()=>sirenMsg(true));
-  function titInit(){titAfficher();if(!(txt("af-tit-nom")&&txt("af-tit-source"))&&!txt("tit-q")){$("tit-q").value=[txt("nom"),txt("ville")].filter(Boolean).join(" ");titChercher()}}
+  function titInit(){gerantPropre();titAfficher();if(!(txt("af-tit-nom")&&txt("af-tit-source"))&&!txt("tit-q")){$("tit-q").value=[txt("nom"),txt("ville")].filter(Boolean).join(" ");titChercher()}}
   function titValide(){return !!(titNomOk(txt("af-tit-nom"))&&!MASQUE(txt("af-tit-adresse"))&&sirenOk(txt("af-tit-siren"))&&txt("af-tit-adresse")&&txt("af-tit-gerant")&&telOk(txt("af-tit-tel"))&&C_EMAIL(txt("af-tit-email"))&&$("af-tit-atteste").checked)}
   const C_EMAIL=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||"").trim());
   function titManque(){if(!(txt("af-tit-nom")&&txt("af-tit-adresse")))return ["Indiquez l'entreprise titulaire du nom de domaine.",$("tit-man").hidden?$("tit-q"):$("af-tit-nom")];
@@ -2258,7 +2263,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(k==="horaires"&&!txt("af-fiche-google")&&ficheOk(txt("lien")))$("af-fiche-google").value=txt("lien");
     $("af-mention").hidden=k==="fin"||nf>=0;
     if(k==="photos")placesDessiner();if(k==="boutons")boutonsDessiner();
-    afTexts();afMore();afRows();upDraw("photos");upDraw("tarifs");if(k==="adresse")afAdresse();if(k==="entreprise")titInit();if(k==="legal")legalDessiner();if(k==="valider")afValider();
+    afTexts();afMore();afRows();upDraw("photos");upDraw("tarifs");if(k==="adresse")afAdresse();if(k==="entreprise")titInit();if(k==="legal"){gerantPropre();legalDessiner()}if(k==="valider")afValider();
     $("side-title").textContent=k==="valider"?"Votre site, tel qu'il sera en ligne":"Votre site";
     if(apercuFinal||k==="valider"){apercuFinal=k==="valider";render()}
   }

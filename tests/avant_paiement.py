@@ -36,7 +36,7 @@ SIMULATION = """() => { const C = window.HOOD_COMPTE; window.__payes = []; windo
   C.payer = async (etat, cgv) => { window.__payes.push({ etat: JSON.parse(JSON.stringify(etat)), cgv }); return { motif: window.__motif }; }; }"""
 ANNUAIRE = {"fleurs": {"siren": "732829320", "nom_complet": "FLEURS MARTIN", "nature_juridique": "5499",
                        "siege": {"adresse": "12 RUE JEANNE D'ARC 76000 ROUEN"},
-                       "dirigeants": [{"type_dirigeant": "personne physique", "prenoms": "JEANNE", "nom": "MARTIN"}]},
+                       "dirigeants": [{"type_dirigeant": "personne physique", "prenoms": "JEANNE", "nom": "MARTIN (LEFEVRE)"}]},
             "cabinet": {"siren": "552100554", "nom_complet": "CABINET DU PORT", "nature_juridique": "1000",
                         "siege": {"adresse": "3 RUE DE LA PAIX 76000 ROUEN"},
                         "dirigeants": [{"type_dirigeant": "personne physique", "prenoms": "PAUL", "nom": "DURAND"}]}}
@@ -116,6 +116,9 @@ async def societe(nav):
     await p.click("#tit-res button")
     verifier(await p.input_value("#af-tit-gerant") == "Jeanne Martin", "gérante non remplie depuis l'annuaire")
     verifier(await p.input_value("#af-tit-tel") == "02 35 12 34 56", "téléphone du commerce non repris")
+    await p.fill("#af-tit-gerant", "Jeanne Martin (née Lefèvre)")
+    await p.press("#af-tit-gerant", "Tab")
+    verifier(await p.input_value("#af-tit-gerant") == "Jeanne Martin", "parenthèses tapées à la main gardées dans le nom de la gérante")
     await p.fill("#af-tit-email", "jeanne@fleurs-martin.fr")
     await suivant(p, "entreprise", "sans l'accord de l'entreprise")
     await p.check("#af-tit-atteste")
