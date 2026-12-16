@@ -1112,13 +1112,15 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       /* HOO-269 : « Écrire », « Devis gratuit »… ouvrent un e-mail au commerce (avant : lien vers la partie contact, sans effet). */
       const mail=(()=>{const x=txt("af-contact");return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(x)?x.trim():""})();
       if(mail)d.querySelectorAll('a[href="#hood-contact"]').forEach(a=>{const devis=/devis/i.test(a.textContent);a.setAttribute("href","mailto:"+mail+(devis?"?subject="+encodeURIComponent("Demande de devis"):""))});
-      const tw3=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx3=[];while(tw3.nextNode())nx3.push(tw3.currentNode);
-      nx3.forEach(t=>{const v=t.nodeValue.replace(/\.\s+\.(?!\.)/g,".");if(v!==t.nodeValue)t.nodeValue=v});
       /* Crédits des photos du modèle (licence Unsplash, sans obligation de citer) : retirés du site livré. */
       /* Ligne de démonstration du modèle, crédits photos compris : jamais sur le site du client (décision de Steve, 16 déc. 2026 ;
          la licence d'Unsplash n'oblige pas à citer : unsplash.com/license, lue le 16 déc. 2026). */
       d.querySelectorAll(".demo").forEach(x=>x.remove());
       if(sans)retirerManques(d);
+      d.body.normalize();/* les morceaux de phrase laissés par les textes retirés se rejoignent, puis la ponctuation est remise d'aplomb */
+      const tw3=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx3=[];while(tw3.nextNode())nx3.push(tw3.currentNode);
+      nx3.forEach(t=>{let v=t.nodeValue.replace(/\.\s+\.(?!\.)/g,".").replace(/\s*,\s*(?=\.(?!\.)|[;!?])/g,"");
+        if(!t.previousSibling)v=v.replace(/^(\s*)[.,;]\s+(\S)/,(a,e,l)=>e+l.toUpperCase());if(v!==t.nodeValue)t.nodeValue=v});
       /* Phrase du modèle dont une partie est vide : « on répond. . Pas » devient « on répond. Pas ». */
       ok(("<!DOCTYPE html>\n"+d.documentElement.outerHTML).replace(/([^.\s>])\.(?:\s|&nbsp;)+\.(?=\s|<)/g,"$1."))}catch(e){ko(e)}finally{retouche=r;f.remove()}},{once:true});
     f.srcdoc=html;document.body.appendChild(f)}))}
@@ -1400,6 +1402,14 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         const tb=hd.parentElement.querySelector("table");
         if(tb){tb.innerHTML=rows;(tb.closest("section")||tb.parentElement).setAttribute("data-hood","horaires");fait++}
         else if(hd.nextElementSibling){hd.nextElementSibling.innerHTML=L.map(([j,t])=>esc(j)+" : "+esc(t)).join("<br>");(hd.closest("section")||hd.parentElement).setAttribute("data-hood","horaires");fait++}});
+      /* Retour de Steve (16 déc. 2026) : un tableau d'horaires sous un autre titre (« Disponibilités », « Atelier ouvert »…) affichait
+         « Lundi – samedi : voir nos horaires ». Il reçoit maintenant les vrais horaires, sans second tableau plus bas. */
+      [...doc.querySelectorAll("table")].filter(t=>t.matches(".hours")||t.querySelector('[data-hood-a-completer="vos horaires"]')).forEach(t=>{
+        fait++;if(t.closest('[data-hood="horaires"]'))return;t.innerHTML=rows;t.setAttribute("data-hood","horaires")});
+      /* Le bandeau du haut (« Dépannage : Lun. – sam. 8 h – 19 h ») : les vrais jours et heures s'ils tiennent en une ligne, sinon un renvoi. */
+      const ouvert=L.filter(x=>x[1]!=="Fermé"),bref=h==="google"?"Sur notre fiche Google":ouvert.length===1?[ouvert[0][0],...ouvert[0][1].split(", ")].map(esc).join("<br>"):"Voir plus bas";
+      doc.querySelectorAll(".strip .c").forEach(c=>{const b=c.querySelector("b");if(!b||!c.querySelector('[data-hood-a-completer="vos horaires"]'))return;
+        const l=c.querySelector(".lbl");if(l)l.textContent="Horaires";b.innerHTML=bref});
       if(!fait)ajoutSection(doc,"horaires","Horaires",`<table style="border-collapse:collapse">${rows.replace(/<td>/g,'<td style="padding:.35em 1.4em .35em 0">')}</table>`);
       /* Contrôle de Justine (17 Nov. 2026) : horaires donnés, plus aucune case « vos horaires » ailleurs (ex. : bloc « Aujourd'hui ») */
       doc.querySelectorAll('[data-hood-a-completer="vos horaires"]').forEach(x=>x.replaceWith(doc.createTextNode("voir nos horaires")))}
@@ -1633,7 +1643,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       [/(?:★\s*){1,5}(?:Vos avis Google)?(?:\d[,.]\d)?(?:\s*(?:\/\s*5|sur\s*5))?(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*(?:\/\s*5|sur\s*5|★)(?:\s*sur\s*Google)?(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis(?:\s+Google)?)?|\b\d[,.]\d\s*sur\s*Google(?:\s*[·•|–-]\s*\d[\d\s]{0,6}\s*avis)?|\b\d[\d\s]{0,6}\s+avis(?:\s+(?:Google|clients|vérifiés))?\b/g,()=>caseACompleter(doc,"vos avis Google")],
       [new RegExp(H+"(?:\\s*(?:[·,/]|et)\\s*"+H+")*","gi"),()=>caseACompleter(doc,"vos horaires")],
       [/Fermée?(?!\p{L})/gu,()=>caseACompleter(doc,"vos horaires")],
-      [/\s*(?:\b24\s?h\s?\/\s?24\b|\b7\s?j(?:ours)?\s?\/\s?7\b|\ben\s+\d{1,3}\s?min(?:utes)?\b|\b(?:en|sous)\s+\d{1,3}\s?(?:h(?:eures)?|jours?)\b)/gi,m=>m[0].trim()===m.input.trim()?caseACompleter(doc,"vos disponibilités"):""],
+      [/\s*,?\s*(?:\b24\s?h\s?\/\s?24\b(?:,\s*même tarif)?|\b7\s?j(?:ours)?\s?\/\s?7\b|\ben\s+\d{1,3}\s?min(?:utes)?\b|\b(?:en|sous)\s+\d{1,3}\s?(?:h(?:eures)?|jours?)\b)/gi,m=>m[0].trim()===m.input.trim()?caseACompleter(doc,"vos disponibilités"):""],
       [/\b0[1-9](?:[\s.]?00){4}\b/g,()=>caseACompleter(doc,"votre téléphone")],
       [/\b(?:Métro|Tram|RER|Gare|Station|Arrêt)\s+\p{Lu}[^·,;\n\uE000\uE001]{1,40}/gu,()=>caseACompleter(doc,"votre accès")],
       [/\b\d{5}\s+(?=\p{Lu}|\uE000)/gu,()=>""],
