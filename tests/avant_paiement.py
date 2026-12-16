@@ -138,7 +138,12 @@ async def societe(nav):
     await image(p, "5-on-met-en-ligne")
     # l'aperçu est le site final : rien à compléter, mentions remplies
     await p.wait_for_function("document.getElementById('frame').dataset.fini==='1'")
-    await p.wait_for_timeout(1500)
+    # deux dessins qui se croisent ne doivent rien laisser « à compléter » (défaut trouvé le 16 déc.)
+    for attente in (0, 30, 120):
+        await p.evaluate("document.getElementById('nom').dispatchEvent(new Event('input',{bubbles:true}))")
+        await p.evaluate("document.getElementById('af-ton-chaleureux')&&document.querySelector('input[name=opt]').dispatchEvent(new Event('change',{bubbles:true}))")
+        await p.wait_for_timeout(attente)
+    await p.wait_for_timeout(3500)
     fin = await p.evaluate("""() => { const d = document.getElementById('frame').contentDocument, b = d.body.cloneNode(true);
         b.querySelectorAll('script,style').forEach(x => x.remove());
         return { cases: d.querySelectorAll('[data-hood-a-completer]').length, texte: b.textContent.replace(/\\s+/g, ' ') }; }""")

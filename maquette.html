@@ -1034,8 +1034,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     d.querySelectorAll('[data-hood-a-completer="mentions légales"]').forEach(x=>x.replaceWith(d.createTextNode(texte.replace(/[.\s]+$/,""))));
     return "<!DOCTYPE html>\n"+d.documentElement.outerHTML}
   let apercuFinal=false;
-  async function siteFinal(){const avant=lvSansManques;lvSansManques=true;let html;try{html=await htmlLivre()}finally{lvSansManques=avant}return mettreMentions(html,txt("af-legal-texte"))}
-  function htmlLivre(){return buildHTML().then(html=>new Promise((ok,ko)=>{
+  async function siteFinal(){return mettreMentions(await htmlLivre(true),txt("af-legal-texte"))}
+  /* sans : retirer les rubriques vides. Donné à l'appel, jamais lu pendant la construction : deux constructions peuvent se croiser. */
+  function htmlLivre(sans=lvSansManques){return buildHTML().then(html=>new Promise((ok,ko)=>{
     const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.className="ph-no-capture";
     f.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
     f.addEventListener("load",()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
@@ -1058,7 +1059,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
         m.innerHTML='<p style="margin:0">Mentions légales : <span data-hood-a-completer="mentions légales">éditeur du site (dénomination, adresse du siège, SIREN, contact), directeur de la publication ; hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930</span>.</p>';
         const f=d.querySelector("footer");if(f)f.appendChild(m);else d.body.appendChild(m)}
       d.querySelectorAll("a").forEach(a=>{if(/^(mentions légales|confidentialité)$/i.test((a.textContent||"").trim())&&(!a.getAttribute("href")||a.getAttribute("href")==="#"))a.setAttribute("href","#mentions")});
-      if(lvSansManques)retirerManques(d);
+      if(sans)retirerManques(d);
       ok("<!DOCTYPE html>\n"+d.documentElement.outerHTML)}catch(e){ko(e)}finally{retouche=r;f.remove()}},{once:true});
     f.srcdoc=html;document.body.appendChild(f)}))}
   function servicesGroup(doc){
@@ -2487,9 +2488,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       (Array.isArray(m.photos)?m.photos:[]).filter(f=>typeof f==="string"&&PHOTO_NOM.test(f)).slice(0,12).forEach(f=>{apercus[f]="photos/"+f});
       remplir(c);lvChamps=c;await render();show(6);oublierLocal();
       const modele=tplKey();if(!modele)return {ok:false,problemes:["modèle introuvable"]};
-      const avant=lvSansManques;lvSansManques=true;let html;
-      try{html=await htmlLivre()}finally{lvSansManques=avant}
-      html=mettreMentions(html,mentions);
+      const html=mettreMentions(await htmlLivre(true),mentions);
       const pb=await controleLivraison(html);
       const utilisees=Object.keys(apercus).filter(f=>html.includes("photos/"+f));
       return pb.length?{ok:false,modele,problemes:pb}:{ok:true,modele,html,photos:utilisees}};
