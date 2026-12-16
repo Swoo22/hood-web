@@ -52,3 +52,9 @@ jobs:
           python tests/textes_propres.py
           # HOO-250 : titulaire du nom de domaine (annuaire des entreprises)
           python tests/titulaire_annuaire.py
+          # HOO-273 : modifier un site en ligne (construction par le serveur, éditeur du client, équipe)
+          python tests/modifier_site.py
+          # HOO-273 et HOO-275 : l'espace client (historique, retour en arrière, « Faites-le pour moi »)
+          python tests/espace_modifications.py
+          # HOO-273 : bloc et page en plus sur tous les modèles (menu, lisibilité, téléphone)
+          python tests/pages_en_plus.py

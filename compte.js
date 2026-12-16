@@ -211,6 +211,35 @@ window.HOOD_COMPTE = { url: "https://zkufkvquoityqhucgshb.supabase.co", cle: "sb
     return { code: r.data.code };
   };
 
+  /* HOO-273 : modifier un site en ligne. La base décide de tout (compte, site payé et en ligne, plafonds, champs permis) ;
+     tant qu'elle ne connaît pas ces fonctions, ou si c'est éteint, l'espace client reste comme avant. */
+  const idOk = p => typeof p === "string" && /^[0-9a-f-]{36}$/.test(p);
+  async function lireSite(fonction, projet) {
+    const sb = await charger(); if (!sb || !idOk(projet) || !(await C.session())) return null;
+    const r = await sb.rpc(fonction, { p_projet: projet });
+    return r.error ? null : r.data;
+  }
+  C.monSite = projet => lireSite("hood_mon_site", projet);
+  C.mesDemandes = projet => lireSite("hood_mes_demandes", projet);
+  C.deposerPhotoSite = async function (projet, file) {
+    const sb = await charger(); if (!sb || !idOk(projet) || !/^image\/(jpeg|png|webp)$/.test(file.type)) return { motif: "eteint" };
+    const r = await sb.rpc("hood_modification_depot", { p_projet: projet });
+    if (r.error || !r.data) return { motif: "reseau" };
+    if (!r.data.depot) return { motif: String(r.data.motif || "projet") };
+    const fichier = "photo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8).padEnd(6, "0") + "." + EXT[file.type];
+    const u = await sb.storage.from("photos-projets").upload(r.data.depot + "/" + fichier, file, { contentType: file.type, upsert: false });
+    return u.error ? { motif: "reseau" } : { fichier: fichier };
+  };
+  /* Publier, revenir en arrière, ou demander à HOOD : fonction serveur « site-modifier ». Rend sa réponse, ou null si elle ne répond pas. */
+  C.modifierSite = async function (action, projet, plus) {
+    const s = await C.session(); if (!s) return { motif: "connexion" };
+    try {
+      const r = await fetch(C.url + "/functions/v1/site-modifier", { method: "POST", signal: AbortSignal.timeout ? AbortSignal.timeout(150000) : undefined,
+        headers: { "content-type": "application/json", apikey: C.cle, authorization: "Bearer " + s.access_token }, body: JSON.stringify(Object.assign({ action: action, projet: projet }, plus || {})) });
+      return await r.json();
+    } catch (e) { return null; }
+  };
+
   /* Lien magique pour un client qui revient (pas de nouveau compte ici). */
   C.recevoirLien = async function (email) {
     const sb = await charger(); if (!sb) return false;
