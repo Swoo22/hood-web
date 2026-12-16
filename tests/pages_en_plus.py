@@ -77,7 +77,9 @@ async def main():
                 mauvais.append("bloc absent de l'accueil")
             if r["html"].count('href="cours-enfants.html"') < 2:
                 mauvais.append("onglet absent du menu ou du bas de page")
-            if accueil["haut"] > sans["haut"] + 12 or accueil["large"] > max(1, sans["large"]):
+            # Un en-tête sans menu (« registre ») gagne une ligne avec son premier onglet : c'est normal. Avant le cloisonnement (HOO-170),
+            # le site témoin gardait l'onglet du site précédent, et cet écart ne se voyait pas.
+            if accueil["haut"] > sans["haut"] + (12 if sans["nav"] else 30) or accueil["large"] > max(1, sans["large"]):
                 mauvais.append(f"menu abîmé : hauteur {sans['haut']} -> {accueil['haut']}, dépasse de {accueil['large']}")
             if plus["h1"] != 1 or plus["morts"] or "Dès 6 ans" not in r["fichiers"]["/cours-enfants.html"] or "mentions-legales.html" not in r["fichiers"]["/cours-enfants.html"]:
                 mauvais.append(f"page : {plus['h1']} grand titre, liens morts {plus['morts']}")
