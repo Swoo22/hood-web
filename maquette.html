@@ -1179,7 +1179,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function htmlLivre(sans=lvSansManques){return buildHTML().then(html=>new Promise((ok,ko)=>{
     const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.className="ph-no-capture";
     f.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
-    f.addEventListener("load",()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
+    f.addEventListener("load",async()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
       d.querySelectorAll("#hood-toast").forEach(x=>x.remove());
       /* HOO-253 : le fichier livré ne dit plus « Maquette préparée par HOOD · aperçu de votre futur site » (les crédits photos restent) */
       const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx=[];while(tw.nextNode())nx.push(tw.currentNode);
@@ -1207,8 +1207,14 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
          la licence d'Unsplash n'oblige pas à citer : unsplash.com/license, lue le 16 déc. 2026). */
       d.querySelectorAll(".demo").forEach(x=>x.remove());
       if(sans)retirerManques(d);
+      retouche=r;/* la suite ne dépend plus du mode retouche : il est rendu tout de suite, avant l'attente des polices */
       /* Mobile (16 déc.) : mesuré à 375 px, une case restée seule sur sa ligne d'une grille (sa voisine retirée) prend toute la largeur. */
       try{f.style.width="375px";const w=d.defaultView;
+        /* HOO-266 (17 déc.) : on attend que les polices du modèle soient prêtes avant de mesurer. Sinon, sur une machine chargée,
+           un titre est mesuré avec la police de secours, plus large : il était parfois réduit, parfois non, pour le même dossier.
+           La mise en page à 375 px est demandée d'abord, pour que le navigateur sache quelles polices charger ; 4 s au plus. */
+        void d.body.getBoundingClientRect().width;
+        if(d.fonts&&d.fonts.ready)await Promise.race([d.fonts.ready,new Promise(z=>setTimeout(z,4000))]);
         d.body.querySelectorAll("*").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"&&c.display!=="inline-grid")return;if(c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
           const kids=[...g.children].filter(k=>k.getBoundingClientRect().height>0),lg=g.getBoundingClientRect().width,rangs=new Map();
           kids.forEach(k=>{const y=Math.round(k.getBoundingClientRect().top);rangs.set(y,(rangs.get(y)||[]).concat(k))});
