@@ -1210,9 +1210,6 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
          la licence d'Unsplash n'oblige pas à citer : unsplash.com/license, lue le 16 déc. 2026). */
       d.querySelectorAll(".demo").forEach(x=>x.remove());
       if(sans)retirerManques(d);
-      /* 17 déc. (essai d'Aymeric) : sur ordinateur, une colonne restée seule (« Nos engagements », sa photo et son avis retirés) ne laisse plus la moitié de la page vide. */
-      try{const w=d.defaultView;d.body.querySelectorAll("section *").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"||c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
-        const k=[...g.children].filter(x=>x.getBoundingClientRect().height>0);if(k.length===1&&!k[0].querySelector("img,picture,video,iframe")&&![k[0],...k[0].querySelectorAll("*")].some(x=>/url\(/.test(w.getComputedStyle(x).backgroundImage)))g.setAttribute("data-hood-grille-seule","")})}catch(z){}
       /* Mobile (16 déc.) : mesuré à 375 px, une case restée seule sur sa ligne d'une grille (sa voisine retirée) prend toute la largeur. */
       try{f.style.width="375px";const w=d.defaultView;
         d.body.querySelectorAll("*").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"&&c.display!=="inline-grid")return;if(c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
@@ -1232,6 +1229,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
           for(const v of ["1","2"]){a.setAttribute("data-hood-uneligne",v);if(a.scrollWidth<=a.clientWidth+1&&a.getBoundingClientRect().right<=w.innerWidth)return}
           a.removeAttribute("data-hood-uneligne")});
       }catch(z){}finally{f.style.width="1280px"}
+      /* 17 déc. (essai d'Aymeric) : sur ordinateur, une colonne restée seule (« Nos engagements », sa photo et son avis retirés) ne laisse plus la moitié de la page vide. */
+      try{const w=d.defaultView;d.body.querySelectorAll("section *").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"||c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
+        const k=[...g.children].filter(x=>x.getBoundingClientRect().height>0);if(k.length===1&&!k[0].querySelector("img,picture,video,iframe")&&![k[0],...k[0].querySelectorAll("*")].some(x=>/url\(/.test(w.getComputedStyle(x).backgroundImage)))g.setAttribute("data-hood-grille-seule","")})}catch(z){}
       d.body.normalize();/* les morceaux de phrase laissés par les textes retirés se rejoignent, puis la ponctuation est remise d'aplomb */
       const tw3=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx3=[];while(tw3.nextNode())nx3.push(tw3.currentNode);
       nx3.forEach(t=>{let v=t.nodeValue.replace(/\.\s+\.(?!\.)/g,".").replace(/\s*,\s*(?=\.(?!\.)|[;!?])/g,"");
