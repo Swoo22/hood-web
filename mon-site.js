@@ -11,7 +11,8 @@
   const euros = c => (c / 100).toLocaleString("fr-FR", { minimumFractionDigits: c % 100 ? 2 : 0 }) + " €";
   const mots = s => (String(s || "").trim().match(/\S+/g) || []).length;
   const s_ = n => n > 1 ? "s" : "";
-  const CONTACT = 'Écrivez-nous à <a href="mailto:contact@hood-web.com">contact@hood-web.com</a>.';
+  /* Plus d'adresse contact@ affichée dans l'espace client (décision de Steve du 8 déc., HOO-243 à HOO-245) : le client répond à un de nos mails. */
+  const CONTACT = "Répondez simplement à l'un de nos mails : l'équipe vous répond.";
   const MOTIF = {
     eteint: "C'est fermé pour l'instant. Réessayez un peu plus tard.", connexion: "Votre session a expiré. Rechargez la page et reconnectez-vous.", projet: "Votre session a expiré. Rechargez la page et reconnectez-vous.",
     pas_en_ligne: "Votre site n'est pas encore en ligne.", abonnement: "Votre abonnement n'est pas en cours. " + CONTACT, en_cours: "Une publication est déjà en route. Réessayez dans une minute.",
@@ -67,7 +68,10 @@
 
     /* Revenir en arrière : deux clics, pour ne pas le faire par erreur. Ne compte pas dans les publications. */
     const br = $("ms-retour"); if (br) br.addEventListener("click", async () => {
-      if (!br.dataset.sur) { br.dataset.sur = "1"; br.textContent = "Confirmer : remettre la version d'avant en ligne"; return; }
+      if (!br.dataset.sur) { br.dataset.sur = "1"; br.textContent = "Confirmer : remettre la version d'avant en ligne";
+        /* HOO-273 (relecture de Justine, 17 déc.) : la dernière version vient de HOOD (demande payée ou offerte) : le retour l'enlève du site. */
+        if (hist[0] && hist[0].par === "HOOD" && !hist[0].retour) info("Attention : la dernière version a été faite par HOOD, à votre demande. Si vous revenez à la version d'avant, ce changement disparaît de votre site.", 1);
+        return; }
       br.disabled = true; info("Votre site se met à jour. Cela prend moins d'une minute.");
       const r = await C.modifierSite("retour", projet);
       if (r && r.resultat === "ok") { await window.HOOD_MON_SITE(boite, projet); $("ms-info").innerHTML = "<b>La version d'avant est en ligne.</b>"; return; }
