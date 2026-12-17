@@ -163,7 +163,7 @@ async def main():
             d = dossier(n, "C10-salon-quartier.html", "coiffure", champs_page, complet)
             await p4.fill("#lv-json", json.dumps({"champs": d["champs"]}))
             await p4.click("#lv-ok")
-            await p4.wait_for_function("m => document.getElementById('nom').value.includes(m) && /^Modèle/.test(document.getElementById('lv-msg').textContent)", arg=mot(n), timeout=30000)
+            await p4.wait_for_function("m => /* la page se recharge entre deux dossiers : ses champs peuvent ne pas être encore là */ (document.getElementById('nom')?.value || '').includes(m) && /^Modèle/.test(document.getElementById('lv-msg')?.textContent || '')", arg=mot(n), timeout=30000)
         etat = await p4.evaluate("() => [...document.querySelectorAll('#form input,#form textarea')].map(e => e.value).join(' ') + document.querySelector('iframe#frame, #frame').srcdoc")
         if mot(0) in etat:
             pb.append("outil manuel : des réponses du premier dossier restent dans la page du second")
@@ -188,7 +188,7 @@ async def main():
         await p5.wait_for_selector("#rp-oui", timeout=15000)
         await p5.evaluate("m => { for (const i of ['tel', 'adresse', 's1', 'af-contact', 'af-tit-nom', 'af-retouches', 'domaine']) document.getElementById(i).value = m }", mot(6))
         await p5.click("#rp-oui")
-        await p5.wait_for_function("m => document.getElementById('nom').value.includes(m)", arg=mot(5), timeout=15000)
+        await p5.wait_for_function("m => (document.getElementById('nom')?.value || '').includes(m)", arg=mot(5), timeout=15000)
         reste = await p5.evaluate("m => [...document.querySelectorAll('#form input,#form textarea')].filter(e => e.value.includes(m)).map(e => e.id)", mot(6))
         if reste:
             pb.append("« Reprendre ce site » garde des champs tapés avant : " + ", ".join(reste))
