@@ -1,7 +1,7 @@
 """HOO-273 et HOO-275 : l'espace client d'un site en ligne. Sans rien envoyer : la base et la fonction serveur sont imitées.
 
 1. Tout est éteint : l'espace client reste comme avant.
-2. « Modifier mon site », publications restantes, historique, retour en arrière en deux clics.
+2. « Modifier mon site », publications restantes, demandes en cours, historique détaillé, retour en arrière confirmé, avec la date de la version remise.
 3. « Faites-le pour moi » : prix calculé en direct, changements offerts déduits, ce qui manque est dit avant de payer, demande envoyée dans le format de la base.
 4. Retour de Stripe, plusieurs sites, téléphone.
 
@@ -19,9 +19,11 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAPTURES = os.environ.get("CAPTURES")
 A, B = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
 SITE = {"projet": A, "domaine": "fleurs-essai.fr", "modifiable": True, "publications_restantes": 3, "prochaine_le": None, "retour_possible": True,
-        "historique": [{"le": "2026-12-20T10:00:00Z", "par": "vous", "retour": False, "resume": "Horaires, 1 texte <b>x</b>"}]}
+        "historique": [{"le": "2026-12-20T10:00:00Z", "par": "vous", "retour": False, "resume": "Horaires, 1 texte <b>x</b>",
+                        "details": [{"quoi": "Texte", "avant": "Fleuriste à Rouen", "apres": "Fleuriste à Rouen <i>7 jours</i>"}, {"quoi": "Photo"}]}],
+        "retour_prevu": {"depart": True, "enleve_hood": False, "le": "2026-12-16T09:05:00Z"}}
 DEM = {"possible": True, "offerts": {"jusquau": "2027-01-15", "restants": 1}, "prix": {"changement": 1500, "bloc": 4500, "page": 12000}, "pages": [],
-       "demandes": [{"le": "2026-12-18T10:00:00Z", "statut": "a_faire", "montant_centimes": 4500, "changements": 0, "blocs": 1, "pages": 0, "echeance_le": "2026-12-21T10:00:00Z"}]}
+       "demandes": [{"le": "2026-12-18T10:00:00Z", "statut": "a_faire", "montant_centimes": 4500, "changements": 0, "blocs": 1, "pages": 0, "echeance_le": "2026-12-21T10:00:00Z", "lignes": [{"n": "bloc", "t": "Nos <b>ateliers</b>"}]}]}
 ESPACE = {"email": "gerant@fleurs-essai.fr", "projet": {"id": A, "statut": "paye", "maj_le": "2026-12-16T10:00:00Z", "reponses": {"champs": {"nom": "Fleurs Essai", "domaine": "fleurs-essai"}}}, "projets": [], "factures": []}
 echecs = 0
 
@@ -87,23 +89,52 @@ async def principal():
         t = await page.inner_text("#projet")
         ok("Il vous reste 3 publications ce mois-ci" in t and "1 changement offert jusqu'au 15 janvier" in t and "72 heures après votre paiement" not in t, "Modifier, publications restantes, changement offert")
         ok(await page.get_attribute("#ms-modifier", "href") == f"/maquette?modifier=1&projet={A}", "« Modifier mon site » ouvre l'éditeur")
+        t = await page.inner_text("#ms-encours")
+        ok("1 bloc" in t and "Nos <b>ateliers</b>" in t and "au plus tard le 21 décembre" in t and "45 €" in t, "Demandes en cours : visibles sans rien ouvrir, avec ce qui a été demandé")
         await page.click(".hist summary")
         t = await page.inner_text(".hist")
-        ok("Demande : 1 bloc" in t and "au plus tard le 21 décembre" in t and "45 €" in t and "<b>x</b>" in t and "par vous" in t, "Historique : demandes et publications, rien n'est interprété")
+        ok("<b>x</b>" in t and "« Fleuriste à Rouen <i>7 jours</i> », avant : « Fleuriste à Rouen »" in t and "Photo" in t and "par vous" in t and " h 00" in t, "Historique : ce qui a changé, avant et après, avec l'heure ; rien n'est interprété")
+        await capture(page, "5-espace-historique")
         await page.evaluate("() => { __r = [{motif:'en_cours'},{resultat:'ok',restantes:3}] }")
+        retours = "() => __a.filter(a => a[0] === 'retour').length"
         await page.click("#ms-retour")
-        ok(not [a for a in await page.evaluate("() => __a") if a[0] == "retour"], "Retour en arrière : un seul clic ne fait rien")
-        await page.click("#ms-retour")
+        t = await page.inner_text("#ms-sur")
+        ok(await page.evaluate(retours) == 0 and "la version de départ, du 16 décembre à" in t and "ne compte pas" in t and "disparaît" not in t, "Retour en arrière : la version remise est nommée, un seul clic ne fait rien")
+        await capture(page, "6-retour")
+        await page.click("#ms-non")
+        ok(not await page.is_visible("#ms-sur") and await page.evaluate(retours) == 0, "Retour en arrière : « Annuler » referme, rien n'est envoyé")
+        await page.click("#ms-retour"); await page.click("#ms-oui")
         await page.wait_for_function("() => /Réessayez dans une minute/.test(document.getElementById('ms-info').textContent)")
-        await page.click("#ms-retour"); await page.click("#ms-retour")
-        await page.wait_for_function("() => /version d'avant est en ligne/.test(document.getElementById('ms-info').textContent)")
-        ok(True, "Retour en arrière : confirmé, puis en ligne")
+        await page.click("#ms-retour"); await page.click("#ms-oui")
+        await page.wait_for_function("() => /version de départ, du 16 décembre.* est en ligne/.test(document.getElementById('ms-info').textContent)")
+        ok(await page.evaluate(retours) == 2, "Retour en arrière : confirmé, puis en ligne")
+        await ctx.close()
+
+        # Déjà revenu une fois : on ne laisse pas croire que le bouton refait la même chose.
+        ctx, page = await ouvrir(nav, {**SITE, "historique": [{"le": "2026-12-21T10:00:00Z", "par": "vous", "retour": True, "resume": "1 texte"}] + SITE["historique"]}, DEM)
+        t = await page.inner_text("#ms-retour"); await page.click("#ms-retour")
+        ok(t == "Revenir encore en arrière" and "encore plus loin" in await page.inner_text("#ms-sur"), "Retour en arrière : après un premier retour, le bouton dit qu'il remonte encore plus loin")
+        await ctx.close()
+
+        # HOO-273 (relecture de Justine, 17 déc.) : la dernière version vient de HOOD (demande payée) : le client est prévenu avant de confirmer.
+        par_hood = {"historique": [{"le": "2026-12-21T10:00:00Z", "par": "HOOD", "retour": False, "resume": "1 bloc"}] + SITE["historique"]}
+        for site, nom in (({**SITE, **par_hood, "retour_prevu": {**SITE["retour_prevu"], "enleve_hood": True}}, "base à jour"), ({**SITE, **par_hood, "retour_prevu": None}, "base pas encore à jour")):
+            ctx, page = await ouvrir(nav, site, DEM)
+            await page.click("#ms-retour")
+            t = await page.inner_text("#ms-sur")
+            ok("faite par HOOD" in t and "disparaît de votre site" in t and await page.evaluate(retours) == 0, f"Retour en arrière : avertissement quand la dernière version vient de HOOD ({nom})")
+            if nom == "base à jour":
+                await ctx.close()
 
         await page.click("#ms-demander")
-        await page.click('[data-plus="changement"]')
+        ok(await page.is_visible('[data-c="0.c"]') and await page.locator(".dem select").count() == 1, "« Faites-le pour moi » s'ouvre prêt à écrire un changement")
+        await page.click('[data-plus="page"]')
+        ok(await page.locator("#ms-form .dem").count() == 1 and "120 €" in await page.inner_text("#dem-total"), "Une page seule : le changement resté vide s'en va")
+        await page.click('[data-retirer="0"]'); await page.click('[data-plus="changement"]')
+        ok(not await page.is_visible("#dem-cgv") and "Rien à payer" in await page.inner_text("#ms-form"), "À 0 € : aucune case à cocher")
         ok("0 €" in await page.inner_text("#dem-total") and await page.inner_text("#dem-ok") == "Envoyer ma demande", "Prix : le changement offert est gratuit")
         await page.click('[data-plus="changement"]'); await page.click('[data-plus="bloc"]'); await page.click('[data-plus="page"]')
-        ok("180 €" in await page.inner_text("#dem-total") and "Payer 180 €" in await page.inner_text("#dem-ok"), "Prix : 1 changement payé, 1 bloc, 1 page = 180 €")
+        ok("180 €" in await page.inner_text("#dem-total") and "Payer 180 €" in await page.inner_text("#dem-ok") and await page.is_visible("#dem-cgv"), "Prix : 1 changement payé, 1 bloc, 1 page = 180 €")
         msg = lambda: page.inner_text("#dem-msg")
         await page.click("#dem-ok")
         ok("Quel texte, et où" in await msg(), "Ce qui manque est dit, rien ne part")
@@ -143,12 +174,16 @@ async def principal():
         # Offert : pas de paiement. Téléphone.
         ctx, page = await ouvrir(nav, {**SITE, "publications_restantes": 0, "prochaine_le": "2027-01-01"}, DEM, mobile=True)
         ok("La prochaine est possible le 1 janvier" in await page.inner_text("#projet"), "Plus de publication : la date de la prochaine")
-        await page.click("#ms-demander"); await page.click('[data-plus="changement"]')
-        await page.select_option('[data-c="0.q"]', "mentions"); await page.fill('[data-c="0.c"]', "Nouveau gérant : Paul Essai"); await page.check("#dem-cgv")
+        await page.click("#ms-demander")
+        await page.select_option('[data-c="0.q"]', "mentions"); await page.fill('[data-c="0.c"]', "Nouveau gérant : Paul Essai")
         ok(await page.evaluate("() => document.documentElement.scrollWidth - innerWidth") <= 1, "Téléphone : rien ne dépasse")
         await capture(page, "8-demande-telephone")
         await page.evaluate("() => { __r = [{resultat:'ok'}] }"); await page.click("#dem-ok")
         await page.wait_for_function("() => /Demande reçue/.test(document.getElementById('ms-info').textContent)")
+        await page.wait_for_timeout(300)
+        vu = await page.evaluate("() => { const b = document.getElementById('ms-info').getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight && document.activeElement.id === 'ms-info' }")
+        ok(vu, "Après l'envoi, « Demande reçue » est à l'écran")
+        await capture(page, "9-demande-recue-telephone")
         a = [x for x in await page.evaluate("() => __a") if x[0] == "demander"][0]
         ok(a[2]["montant"] == 0 and a[2]["lignes"] == [{"n": "changement", "q": "mentions", "c": "Nouveau gérant : Paul Essai"}], "Changement offert : envoyé sans paiement")
         await ctx.close()
