@@ -47,11 +47,14 @@
   }
 
   window.HOOD_MON_SITE = async function (boite, projet, retourPaiement) {
+    /* HOO-288 : revenu de Stripe sans payer, le client retrouve tout de suite ses changements offerts (la page de paiement est fermée d'abord). */
+    if (retourPaiement === "annulee") await C.modifierSite("abandonner", projet);
     const [site, dem] = await Promise.all([C.monSite(projet).catch(() => null), C.mesDemandes(projet).catch(() => null)]);
     if (!site) return false;
     const peutModifier = !!site.modifiable, peutDemander = !!(dem && dem.possible), hist = site.historique || [], demandes = (dem && dem.demandes) || [];
     if (!peutModifier && !peutDemander && !hist.length && !demandes.length) return false;
-    const n = site.publications_restantes, off = peutDemander && dem.offerts ? dem.offerts : { restants: 0 };
+    const n = site.publications_restantes, OFF = d => d && d.possible && d.offerts ? d.offerts : { restants: 0 };
+    let off = OFF(dem);
     const etat = d => d.statut === "faite" ? "Fait le " + jour(d.faite_le) : d.statut === "annulee" ? "Annulée" : "En cours, au plus tard le " + jour(d.echeance_le);
     /* Essai d'Aymeric, 17 déc. : dire ce qui a été demandé et ce qui a changé, pas seulement « 1 texte ». */
     const cite = s => "« " + esc(s) + " »";
@@ -62,7 +65,7 @@
     const cible = prevu.le ? (prevu.depart ? "la version de départ, du " : "la version du ") + moment(prevu.le) : "la version d'avant";
     const contenu = d => [d.changements ? d.changements + " changement" + s_(d.changements) : "", d.blocs ? d.blocs + " bloc" + s_(d.blocs) : "", d.pages ? d.pages + " page" + s_(d.pages) : ""].filter(Boolean).join(", ");
     boite.innerHTML = `<p><b>${esc(site.domaine)}</b> · <a href="https://${esc(site.domaine)}" target="_blank" rel="noopener">Voir mon site</a></p>
-      <p class="small" id="ms-info" role="status">${retourPaiement === "payee" ? "<b>Merci, c'est payé.</b> On applique votre demande sous 72 heures." : retourPaiement === "annulee" ? "Le paiement n'a pas été fait : rien n'est commandé." : ""}</p>
+      <p class="small" id="ms-info" role="status">${retourPaiement === "payee" ? "<b>Merci, c'est payé.</b> On applique votre demande sous 72 heures." : retourPaiement === "annulee" ? "Le paiement n'a pas été fait : rien n'est commandé." + (off.restants > 0 ? " Vos changements offerts sont gardés." : "") : ""}</p>
       ${peutModifier ? `<a class="btn" id="ms-modifier" href="/maquette?modifier=1&amp;projet=${encodeURIComponent(projet)}">Modifier mon site</a>
       <p class="small" style="margin-top:8px">${n > 0 ? `Il vous reste ${n} publication${s_(n)} ce mois-ci, compris${n > 1 ? "es" : "e"} dans votre abonnement.` : `Vous avez utilisé vos publications du mois. La prochaine est possible le ${esc(jour(site.prochaine_le))}.`}</p>` : ""}
       ${peutDemander ? `<p style="margin-bottom:0"><button type="button" class="btn clair" id="ms-demander" aria-expanded="false">Faites-le pour moi</button></p>
@@ -144,8 +147,13 @@
       : l.n === "bloc" ? { n: l.n, pg: l.pg, t: net(l.t), x: net(l.x), p: ph(l.p) } : { n: l.n, o: net(l.o), b: l.b.map(b => ({ t: net(b.t), x: net(b.x), p: ph(b.p) })) };
     const neuf = { changement: () => ({ n: "changement", q: "texte", ou: "", c: "", p: [] }), bloc: () => ({ n: "bloc", pg: "", t: "", x: "", p: [] }), page: () => ({ n: "page", o: "", b: [{ t: "", x: "", p: [] }] }) };
 
-    $("ms-demander").addEventListener("click", () => { const b = $("ms-demander"); if (!form.hidden) { form.hidden = true; b.setAttribute("aria-expanded", "false"); return; }
+    const relire = async () => { const d = await C.mesDemandes(projet).catch(() => null); if (d) { off = OFF(d); dem.en_attente = d.en_attente; } };
+    /* Retour du navigateur depuis Stripe : la page revient telle quelle, bouton compris. On le rend cliquable. */
+    window.addEventListener("pageshow", e => { const b = $("dem-ok"); if (e.persisted && b && b.disabled) { b.disabled = false; $("dem-msg").textContent = ""; } });
+    $("ms-demander").addEventListener("click", async () => { const b = $("ms-demander"); if (!form.hidden) { form.hidden = true; b.setAttribute("aria-expanded", "false"); return; }
       /* Le formulaire s'ouvre prêt à écrire : le cas le plus courant, un changement. Le bloc et la page se choisissent dessous. */
+      /* Un paiement commencé et pas terminé : on l'abandonne avant de rouvrir le formulaire, pour afficher le bon prix. */
+      if (dem.en_attente) { b.disabled = true; await C.modifierSite("abandonner", projet); await relire(); b.disabled = false; }
       info(""); if (!lignes.length) lignes.push(neuf.changement()); dessiner(); b.setAttribute("aria-expanded", "true"); form.scrollIntoView({ block: "nearest" }); const c = form.querySelector("select"); if (c) c.focus({ preventScroll: true }); });
     const vierge = l => l.n === "changement" && !l.ou.trim() && !l.c.trim() && !l.p.length;
     form.addEventListener("input", e => { const c = e.target.dataset.c; if (!c || e.target.tagName === "SELECT") return; const i = c.lastIndexOf("."); ou(c.slice(0, i))[c.slice(i + 1)] = e.target.value; });
@@ -170,7 +178,8 @@
       if (r && typeof r.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(r.url)) { location.href = r.url; return; }
       if (r && r.resultat === "ok") return refaire("<b>Demande reçue.</b> On l'applique sous 72 heures. Elle est dans « Vos demandes en cours ».");
       b.disabled = false;
-      $("dem-msg").innerHTML = r && r.motif === "ligne_refusee" ? `La partie ${Number(r.rang) || 1} de votre demande contient un lien ou un signe que le site n'accepte pas.` : r && r.motif === "prix_change" ? "Le prix a changé entre-temps. Rechargez la page." : (r && MOTIF[r.motif]) || PANNE;
+      if (r && r.motif === "prix_change") { const avant = total(); await relire(); return dessiner(total() === avant ? "Le prix a changé entre-temps. Rechargez la page." : `Le prix est maintenant de ${euros(total())}. Vérifiez, puis envoyez de nouveau.`); }
+      $("dem-msg").innerHTML = r && r.motif === "ligne_refusee" ? `La partie ${Number(r.rang) || 1} de votre demande contient un lien ou un signe que le site n'accepte pas.` : (r && MOTIF[r.motif]) || PANNE;
     });
     return true;
   };
