@@ -15,6 +15,7 @@ import asyncio
 import json
 import mimetypes
 import os
+import re
 import sys
 
 from playwright.async_api import async_playwright
@@ -34,6 +35,7 @@ CHAMPS = {"_metier": "fleuriste", "m-fleuriste": True, "_modele": "V01A-fleurist
 MENTIONS = ("Site édité par FLEURS ESSAI SARL, siège : 12 rue Jeanne d'Arc, 76000 Rouen, SIREN 732 829 320. "
             "Contact : 02 35 12 34 56. Directeur de la publication : Jeanne Essai. Hébergeur : Cloudflare, Inc., "
             "101 Townsend St, San Francisco, CA 94107, États-Unis.")
+TITRE_C10 = "Avec ou sans rendez-vous, du mardi au samedi"
 PARENT = """<!doctype html><meta charset=utf-8><body><script>
 window.recus=[];addEventListener('message',e=>{if(e.origin==='https://hood-web.com')recus.push(e.data)});
 const f=document.createElement('iframe');f.src='https://hood-web.com/maquette.html?livrer=1&pilotage=1';
@@ -123,6 +125,27 @@ async def main():
         r = await demander(page, {"hood": "construire", "id": "a2", "champs": CHAMPS, "photos": [], "mentions": MENTIONS, "editeur": {**EDITEUR, "siren": ""}})
         if r.get("ok") or r.get("html"):
             pb.append("construit sans mentions légales suffisantes")
+
+        # HOO-170 : deux dossiers à la suite dans la même page. Le second ne garde rien du premier, et un prix égal à
+        # celui du modèle (« 22 » chez Salon Margaux), tapé sans « € », n'est pas pris pour un prix recopié.
+        salon = {"_metier": "coiffure", "m-coiffure": True, "_modele": "C10-salon-quartier.html", "ville": "Nevers", "adresse": "1 rue du Commerce", "tel": "03 86 12 34 56",
+                 "s1": "Coupes", "s2": "Couleur", "s3": "Barbe", "s4": "Chignon", "o-tarifs": True, "af-prix-write": True, "af-prix-euro": True, "af-pn-0": "Coupe homme", "af-pp-0": "22"}
+        alice = {**salon, "nom": "Salon Alice", "af-insta": "@salon.alice.essai", "af-pn-1": "Balayage d'Alice", "af-pp-1": "97",
+                 "af-retouches": json.dumps([{"k": "section:0", "avant": TITRE_C10, "apres": "Chez Alice on prend son temps"}])}
+        for ident, champs in (("b1", alice), ("b2", {**salon, "nom": "Salon Berthe"})):
+            r = await demander(page, {"hood": "construire", "id": ident, "champs": champs, "photos": [], "mentions": MENTIONS, "editeur": EDITEUR})
+            if not r.get("ok"):
+                pb.append(f"[{champs['nom']}] construction refusée : " + "; ".join(r.get("problemes") or []))
+                continue
+            if r.get("modele") != "C10-salon-quartier.html":
+                pb.append(f"[{champs['nom']}] modèle inattendu : {r.get('modele')}")
+            if not re.search(r"22\s€", r["html"].replace("&nbsp;", " ")):
+                pb.append(f"[{champs['nom']}] le prix du client manque")
+            vus = [x for x in ("alice", "97") if re.search(r"(?<![\w.#-])" + x if x == "97" else x, re.sub(r"<style[\s\S]*?</style>", "", r["html"]), re.I)]
+            if ident == "b1" and len(vus) < 2:
+                pb.append("[Salon Alice] ses propres réponses manquent, l'essai ne prouve rien")
+            if ident == "b2" and "alice" in vus:
+                pb.append("[Salon Berthe] des réponses du dossier précédent sont sur son site")
 
         autre = await ctx.new_page()
         await autre.goto("https://exemple.com/")

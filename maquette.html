@@ -1005,6 +1005,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     const R={nom_commerce:nom,ville,adresse:adr,"téléphone":tel,horaires_jour:"Vos horaires",date_fin:fin,lien_fiche_google:ficheGoogle()||txt("lien")||"#","métier":m?m.m:"commerce",email_affiché:"Votre e-mail"};
     sv.forEach((s,i)=>{R["service_"+(i+1)]=s;R["description_service_"+(i+1)]=""});
     html=html.replace(/, visible jusqu'au \[date_fin\]\./g,".");html=html.replace(/\[([a-zé_0-9]+)\]/g,(a,v)=>v in R?esc(R[v]):a);
+    html=html.replace(/<h3>(?=Exemple de prestation [1-4])/g,'<h3 data-hood-service="">');
     html=html.replace(/Exemple de prestation ([1-4])/g,(a,d)=>esc(sv[+d-1]));
     html=html.replace(/À fournir \(David\)(, selon le métier)?\./g,"");
     return carteAuClic(html,[txt("adresse"),txt("ville")].filter(Boolean).join(", "));
@@ -1061,6 +1062,12 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* HOO-273 : une galerie à moitié remplie garde les photos du client ; seules les places vides partent (avant : toute la galerie). */
     const photosAcote=(x,c)=>x.getAttribute("data-hood-a-completer")==="vos photos"&&[...c.parentElement.children].some(y=>y!==c&&[y,...y.querySelectorAll("*")].some(z=>z.style.backgroundImage&&!z.hasAttribute("data-hood-a-completer")));
     const monter=x=>{let c=x;while(c.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER|NAV|ARTICLE|UL|OL|TBODY|TABLE)$/.test(c.parentElement.tagName)&&court(c.parentElement,c)&&!lienVivant(c.parentElement,c)&&c.parentElement.children.length<=4&&!photosAcote(x,c))c=c.parentElement;return c};
+    const mot=e=>e.textContent.replace(/\s+/g," ").trim();
+    const sansLien=e=>{const c=e.cloneNode(true);c.querySelectorAll("a").forEach(a=>{if(/^#?$/.test((a.getAttribute("href")||"").trim()))a.remove()});return mot(c)};/* « Tous les tarifs » à côté du titre ne compte pas : ce lien vide part de toute façon */
+    const titres=[...d.body.querySelectorAll("h2,h3,h4,h5")].filter(h=>mot(h)).map(h=>{let b=h;while(b.parentElement&&!/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(b.parentElement.tagName)&&sansLien(b.parentElement)===mot(h))b=b.parentElement;return [h,b,mot(h)]});
+    /* HOO-170, 16 déc. 2026 : un service sans prix reste sur le site, seul son prix part. Avant, la carte entière disparaissait (nom court).
+       Son nom (data-hood-service) n'est pas un titre resté seul : il garde son bloc et sa partie. */
+    d.querySelectorAll("[data-hood-prix-service]").forEach(x=>{if(x.querySelector("[data-hood-a-completer]"))x.remove();else x.removeAttribute("data-hood-prix-service")});
     d.querySelectorAll("[data-hood-a-completer]").forEach(x=>{if(x.isConnected&&!["mentions légales","votre n° ADELI ou RPPS"].includes(x.getAttribute("data-hood-a-completer")))monter(x).remove()});
     d.querySelectorAll("a[data-hood-cta],a[class*=btn],a[class*=button],a[class*=cta]").forEach(a=>{const h=a.getAttribute("href");if(a.isConnected&&(!h||h==="#")&&!/\blogo\b/.test(a.className))a.remove()});
     d.querySelectorAll("table").forEach(t=>{if(t.isConnected&&!t.querySelector("td,th"))t.remove()});
@@ -1070,10 +1077,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       if(/\b(logo|brand)\b/.test(a.className||"")||a.querySelector("img")||(marque&&(a===marque||a.contains(marque)||marque.contains(a)))){a.setAttribute("href","./");return}
       const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
     const w=d.defaultView,visuel=e=>!!e.querySelector("img,svg,iframe,video,picture,canvas")||[e,...e.querySelectorAll("*")].some(x=>{try{return /url\(/.test(w.getComputedStyle(x).backgroundImage||"")}catch(z){return false}});
-    /* un titre resté seul dans son bloc (ex. « Horaires » sans tableau) part avec lui ; une galerie de photos n'est pas vide (HOO-273) */
-    d.body.querySelectorAll("h2,h3,h4,h5").forEach(h=>{const p=h.parentElement;if(!h.isConnected||!p||/^(BODY|MAIN|SECTION|HEADER|FOOTER)$/.test(p.tagName))return;if(p.textContent.replace(/\s+/g," ").trim()===h.textContent.replace(/\s+/g," ").trim()&&!p.querySelector("img,a[href]:not([href='#']),iframe")&&!visuel(p))p.remove()});
+    /* Un titre qui perd tout ce qu'il annonçait (ex. « Horaires » sans tableau) part avec son bloc. Un titre déjà seul dans son bloc avant
+       le nettoyage reste, sauf si le contenu à côté est parti (HOO-170 : les titres écrits par le client disparaissaient). */
+    titres.forEach(([h,b,t])=>{if(!h.isConnected||!b.isConnected||mot(h)!==t||h.hasAttribute("data-hood-service"))return;
+      const g=b.parentElement;if(!g||/^(BODY|MAIN)$/.test(g.tagName)||mot(g)!==t||g.querySelector("img,a[href]:not([href='#']),iframe,[data-hood-service]")||visuel(g))return;/* une galerie de photos n'est pas vide (HOO-273) */
+      (/^(SECTION|HEADER|FOOTER)$/.test(g.tagName)?b:g).remove()});
     /* HOO-269 : une partie dont tout le contenu a été retiré ne laisse pas de bande vide (titre seul, ou plus rien de visible). */
-    d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected)return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
+    d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected||sec.querySelector("[data-hood-service]"))return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
       const feuilles=[...sec.querySelectorAll("*")].filter(x=>!x.children.length&&x.textContent.trim()).length;
       /* Mobile (16 déc.) : une partie sans titre ni texte, réduite à un petit titre et une ou deux étiquettes (« Nos engagements · Devis gratuit »), part aussi. */
       const maigre=!sec.querySelector("h1,h2,h3")&&![...sec.querySelectorAll("p,li,td,blockquote")].some(x=>x.textContent.trim().length>40)&&feuilles<=3;
@@ -1081,6 +1091,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&!decor(e)&&e.children.length===0){e.remove();encore=true}})}
     /* HOO-269 : les liens (menu, boutons) vers une partie absente ou retirée partent. */
     d.querySelectorAll("a[href^='#']").forEach(a=>{let id="";try{id=decodeURIComponent((a.getAttribute("href")||"").slice(1))}catch(z){}if(!a.isConnected||!id||id==="top"||d.getElementById(id))return;const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
+    d.querySelectorAll("[data-hood-service]").forEach(x=>x.removeAttribute("data-hood-service"));
   }
   /* ---- « Mentions légales » et « Confidentialité » du site du client (retour de Steve, 16 déc. 2026) ----
      Les deux liens du bas de page ouvrent chacun une vraie page : mentions-legales.html et confidentialite.html (mécanisme
@@ -1202,11 +1213,13 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
        (s'il a rempli au moins un service) ; un prix du modèle devient « Votre prix », y compris dans la case prix sans « € » (« 15 », « offerte »). */
     const n=u.filter(Boolean).length;
     const estPrix=x=>{const t=x.textContent.trim();return /^(dès\s+)?\d[\d\s,.]*\s*€|^sur devis$|^\d[\d\s,.]*\s*€/i.test(t)||(/(^|\s)(pr|prix|price|tarif)(\s|$)/i.test(x.className||"")&&t.length>0&&t.length<=20)};
+    /* Le prix d'un service est marqué : sans prix donné, « Retirer ce qui manque encore » enlève le prix seul, jamais le service (voir retirerManques). */
+    const aDonner=x=>{x.textContent="Votre prix";x.setAttribute("data-hood-prix-service","")};
     b.cards.forEach((card,i)=>{const s=i<4?u[i]:"";
       if(!s){if(n){card.style.display="none";card.setAttribute("data-hood-masque","")}
-        else card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&estPrix(x))x.textContent="Votre prix"});return}
-      const h=card.querySelector("h3");if(h)h.textContent=s;
-      card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&x!==h){const t=x.textContent.trim();if(estPrix(x))x.textContent="Votre prix";else if(t.length>20&&x.tagName!=="H3")x.textContent=""}})});
+        else card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&estPrix(x))aDonner(x)});return}
+      const h=card.querySelector("h3");if(h){h.textContent=s;h.setAttribute("data-hood-service","")}
+      card.querySelectorAll("*").forEach(x=>{if(x.children.length===0&&x!==h){const t=x.textContent.trim();if(estPrix(x))aDonner(x);else if(t.length>20&&x.tagName!=="H3")x.textContent=""}})});
     return b;
   }
   /* HOO-189 (décision du 20 nov.) : le site affiche toujours le métier choisi par le client, jamais la spécialité du modèle.
@@ -2704,17 +2717,25 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
     }).catch(()=>{compteDemande=false});
   }
   /* HOO-190 : remplissage du formulaire, commun à la reprise par le compte et au rechargement de l'onglet. */
+  /* HOO-170, cloisonnement (Steve, 16 déc. 2026 : « il ne faut pas que deux clients aient des infos qui se croisent ») :
+     la valeur de départ de chaque champ est notée au chargement de la page. Tout champ absent d'un dossier y revient :
+     rien de ce qui a été tapé avant, ou vient d'un autre dossier, ne reste. */
+  const departChamps=new Map();
+  function noterDepart(){form.querySelectorAll("input,textarea,select").forEach(el=>{if(el.id&&el.type!=="file"&&!departChamps.has(el.id))departChamps.set(el.id,el.value)})}
   function remplir(c){
     const m=Object.keys(c).find(id=>/^m-/.test(id));
+    noterDepart();
+    if(!(m&&$(m)))form.querySelectorAll('input[name="metier"]:checked').forEach(x=>{x.checked=false});/* second dossier sans métier connu : surtout pas celui du premier */
     if(m&&$(m)){$(m).checked=true;$(m).dispatchEvent(new Event("change",{bubbles:true}))}
     buildFamilySteps();
     form.querySelectorAll("input,textarea,select").forEach(el=>{
       if(!el.id||el.type==="file"||["q","email","recap"].includes(el.id))return;
-      if(el.type==="radio"||el.type==="checkbox"){if(el.name!=="metier"&&!["af-tit-atteste","af-ligne-ok"].includes(el.id))el.checked=!!c[el.id]}else if(c[el.id]!==undefined)el.value=c[el.id]});
+      if(el.type==="radio"||el.type==="checkbox"){if(el.name!=="metier"&&!["af-tit-atteste","af-ligne-ok"].includes(el.id))el.checked=!!c[el.id]}else el.value=c[el.id]!==undefined?c[el.id]:departChamps.get(el.id)||""});
     /* Le modèle est enregistré par son nom de fichier (ex. : V01A-fleuriste.html), jamais recalculé. */
     if(c._modele){const t=[...form.querySelectorAll('input[name="tpl"]')].find(x=>x.value===c._modele);if(t)t.checked=true}
     secteurDuChoix();
     $("autre-wrap").hidden=val("metier")!=="autre";
+    afTexts();/* HOO-170 : la phrase de « Votre histoire » est refaite avec ces réponses ; sinon elle manquait sur le site construit, ou venait du dossier précédent */
   }
   function restaurer(p,email){
     remplir((p&&p.reponses&&p.reponses.champs)||{});
@@ -2765,6 +2786,7 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
   const modeModif=/[?&]modifier=1\b/.test(location.search);
   upInit();
   if(!modeModif)render();show(1);setDevice("phone");
+  noterDepart();
   /* HOO-190 : après un rechargement, on reprend l'étape et les saisies gardées dans l'onglet.
      La reprise demandée depuis l'espace client (?reprendre=1) reste prioritaire : elle s'applique ensuite. */
   try{const p=modeModif?null:JSON.parse(sessionStorage.getItem(CLE_LOCAL)||"null");
@@ -2778,11 +2800,26 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
      Bloque si le site garde une case « à compléter », un texte d'attente, une variable du modèle, un numéro fictif,
      ou un avis, une note, un témoignage, un prix ou une année recopiés du modèle d'exemple (et non fournis par le client). */
   let lvChamps=null;
+  /* HOO-170, cloisonnement : avant de rendre un site, tout numéro, e-mail, Instagram ou photo qu'il contient doit venir de CE dossier
+     (réponses, mentions légales, photos reçues). Le nom et l'adresse du commerce d'exemple du modèle sont refusés aussi. */
+  function infosEtrangeres(pages,m){
+    const sien=JSON.stringify([m.champs,m.mentions,m.editeur]).toLowerCase(),chiffres=t=>String(t).replace(/(?:\+|00)33\s?(?:\(0\))?/g,"0").replace(/\D/g,""),siens=new Set((JSON.stringify([m.champs,m.mentions,m.editeur]).match(/(?:(?:\+|00)33\s?(?:\(0\))?|0)[1-9](?:[\s.-]?\d{2}){4}/g)||[]).map(chiffres));
+    const pb=new Set(),e=CATI[tplKey()]||{};
+    pages.forEach(h=>{const d=new DOMParser().parseFromString(h,"text/html");d.querySelectorAll("script,style").forEach(x=>x.remove());
+      const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),morceaux=[];while(w.nextNode())morceaux.push(w.currentNode.nodeValue.replace(/\s+/g," "));
+      const brut=morceaux.join(" | ")+" | "+[...d.querySelectorAll("a[href]")].map(a=>{try{return decodeURIComponent(a.getAttribute("href"))}catch(x){return a.getAttribute("href")}}).join(" | ");
+      (brut.match(/(?<!\d)(?:(?:\+|00)33\s?(?:\(0\))?|0)[1-9](?:[\s.-]?\d{2}){4}(?!\d)/g)||[]).forEach(t=>{if(!siens.has(chiffres(t)))pb.add("numéro "+t.trim())});
+      (brut.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24}/g)||[]).forEach(t=>{if(!sien.includes(t.toLowerCase()))pb.add("e-mail "+t)});
+      (brut.match(/instagram\.com\/[A-Za-z0-9._]+/gi)||[]).forEach(t=>{if(!sien.includes(t.split("/")[1].toLowerCase()))pb.add("compte "+t)});
+      (h.match(/photos\/(?:photo|logo)-\d{10,16}-[a-z0-9]{6}\.(?:jpg|png|webp)/g)||[]).forEach(t=>{if(!(m.photos||[]).includes(t.slice(7)))pb.add("photo "+t.slice(7))});
+      /* un nom d'un seul mot (« Bouteille ») est aussi un mot courant : seuls les noms de plusieurs mots sont sûrs */
+      [e.c,e.a].forEach(x=>{x=String(x||"").trim();if(/\S\s+\S/.test(x)&&brut.includes(x)&&!sien.includes(x.toLowerCase()))pb.add("commerce d'exemple « "+x+" »")})});
+    return [...pb]}
   async function controleLivraison(html){
     const pb=[],norm=t=>t.replace(/\s+/g," ").trim();
     const texteDe=d=>{const b=d.body?d.body.cloneNode(true):d.createElement("body");b.querySelectorAll("script,style,template,noscript").forEach(x=>x.remove());return norm(b.textContent)};
     const d=new DOMParser().parseFromString(html,"text/html"),T=texteDe(d);
-    const client=norm(Object.values(lvChamps||{}).filter(v=>typeof v==="string").join(" · "));
+    const client=norm(Object.values(lvChamps||{}).filter(v=>typeof v==="string").concat(lvChamps?prixLignes().map(x=>x[1]):[]).join(" · "));/* HOO-170 : ses prix aussi tels qu'affichés (« 22 » devient « 22 € »), sinon un prix égal à celui du modèle était refusé */
     const cases=[...new Set([...d.querySelectorAll("[data-hood-a-completer]")].map(x=>x.getAttribute("data-hood-a-completer")))];
     if(cases.length)pb.push("cases « à compléter » encore présentes : "+cases.join(", "));
     const attente=[...new Set(TEMOINS.flatMap(([re])=>(T.match(new RegExp(re.source,re.flags.includes("g")?re.flags:re.flags+"g"))||[])))].filter(m=>!client.includes(m));
@@ -2822,9 +2859,12 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
     $("lv-ok").addEventListener("click",async()=>{
       try{const j=JSON.parse($("lv-json").value);const c=(j&&j.champs)||(j&&j.reponses&&j.reponses.champs)||j;
         if(!c||typeof c!=="object"||!(c._metier||c.metier))throw new Error("champs");
+        /* HOO-170 : un dossier par page. Le suivant repart d'une page neuve, rechargée avec ses seules réponses. */
+        if(lvChamps){sessionStorage.setItem("hood_livrer",$("lv-json").value);lvChamps=null;location.reload();return}
         remplir(c);lvChamps=c;await render();show(6);oublierLocal();$("lv-dl").disabled=false;$("lv-ctl-f").disabled=false;$("lv-ctl").textContent="";
         $("lv-msg").textContent="Modèle : "+tplKey()+". Métier : "+val("metier")+". Vérifiez l'aperçu, puis téléchargez."}
       catch(e){console.warn("HOOD livraison :",e);$("lv-dl").disabled=true;$("lv-msg").textContent="Réponses illisibles : collez le contenu exact de la colonne « reponses »."}});
+    try{const j=sessionStorage.getItem("hood_livrer");sessionStorage.removeItem("hood_livrer");if(j){$("lv-json").value=j;$("lv-ok").click()}}catch(e){}
     $("lv-ctl-f").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const out=$("lv-ctl");
       try{const pb=await controleLivraison(await f.text());
         out.style.color=pb.length?"#b00020":"#137a3b";
@@ -2865,6 +2905,7 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
       let fin;try{fin=finaliser(await htmlLivre(true),mentions)}finally{logoURL=logoAvant}
       const html=fin.html;
       const pb=await controleLivraison(html);
+      const autres=infosEtrangeres([html,...Object.values(fin.fichiers||{})],m);if(autres.length)pb.push("information qui n'est pas dans le dossier de ce client : "+autres.join(", "));
       if(/data-hood-a-completer|Photos?\s+Unsplash\s*:/i.test(html))pb.push("case « à compléter » ou crédits de photos encore dans le fichier");
       const utilisees=Object.keys(apercus).filter(f=>html.includes("photos/"+f));
       return pb.length?{ok:false,modele,problemes:pb}:{ok:true,modele,html,photos:utilisees,fichiers:fin.fichiers}};
