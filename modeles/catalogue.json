@@ -5626,5 +5626,257 @@
    "Massage habillé",
    "Bon cadeau"
   ]
+ },
+ {
+  "fichier": "V61A-kinesitherapeute.html",
+  "verticale": "Masseur-kinésithérapeute",
+  "nom": "Cabinet Garnier",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Garnier · Masseur-kinésithérapeute · 31000 Toulouse",
+  "commerce": "Cabinet Garnier",
+  "metier": "Masseur-kinésithérapeute",
+  "lieu": "31000 Toulouse",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "31000 Toulouse",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F0F3F7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3550",
+   "#3F7FB5"
+  ],
+  "exemples": [
+   "Séance au cabinet",
+   "Séance à domicile",
+   "Rééducation après une opération",
+   "Kinésithérapie respiratoire"
+  ]
+ },
+ {
+  "fichier": "V61B-kinesitherapeute.html",
+  "verticale": "Masseur-kinésithérapeute",
+  "nom": "Kiné Capucins",
+  "style": "Style Impact",
+  "titre": "Kiné Capucins · Masseur-kinésithérapeute · 33800 Bordeaux",
+  "commerce": "Kiné Capucins",
+  "metier": "Masseur-kinésithérapeute",
+  "lieu": "33800 Bordeaux",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "33800 Bordeaux",
+  "logo": "KINÉ",
+  "couleurs": [
+   "#F0F3F7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3550",
+   "#3F7FB5"
+  ],
+  "exemples": [
+   "Séance au cabinet",
+   "Séance à domicile",
+   "Rééducation après une opération",
+   "Kinésithérapie respiratoire"
+  ]
+ },
+ {
+  "fichier": "V61C-kinesitherapeute.html",
+  "verticale": "Masseur-kinésithérapeute",
+  "nom": "Cabinet Ancre",
+  "style": "Style Moderne",
+  "titre": "Cabinet Ancre · Masseur-kinésithérapeute · 56100 Lorient",
+  "commerce": "Cabinet Ancre",
+  "metier": "Masseur-kinésithérapeute",
+  "lieu": "56100 Lorient",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "56100 Lorient",
+  "logo": "ancre",
+  "couleurs": [
+   "#F0F3F7",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#1F3550",
+   "#3F7FB5"
+  ],
+  "exemples": [
+   "Séance au cabinet",
+   "Séance à domicile",
+   "Rééducation après une opération",
+   "Kinésithérapie respiratoire"
+  ]
+ },
+ {
+  "fichier": "V62A-infirmier.html",
+  "verticale": "Infirmier libéral",
+  "nom": "Cabinet Roussel",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Roussel · Infirmier libéral · 59000 Lille",
+  "commerce": "Cabinet Roussel",
+  "metier": "Infirmier libéral",
+  "lieu": "59000 Lille",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "59000 Lille",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F1F5F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#24413A",
+   "#3E8E7E"
+  ],
+  "exemples": [
+   "Soins à domicile",
+   "Prise de sang",
+   "Pansements",
+   "Injections"
+  ]
+ },
+ {
+  "fichier": "V62B-infirmier.html",
+  "verticale": "Infirmier libéral",
+  "nom": "Soins Croix-Rousse",
+  "style": "Style Impact",
+  "titre": "Soins Croix-Rousse · Infirmier libéral · 69004 Lyon",
+  "commerce": "Soins Croix-Rousse",
+  "metier": "Infirmier libéral",
+  "lieu": "69004 Lyon",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "69004 Lyon",
+  "logo": "SOINS",
+  "couleurs": [
+   "#F1F5F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#24413A",
+   "#3E8E7E"
+  ],
+  "exemples": [
+   "Soins à domicile",
+   "Prise de sang",
+   "Pansements",
+   "Injections"
+  ]
+ },
+ {
+  "fichier": "V62C-infirmier.html",
+  "verticale": "Infirmier libéral",
+  "nom": "Cabinet Halo",
+  "style": "Style Moderne",
+  "titre": "Cabinet Halo · Infirmier libéral · 21000 Dijon",
+  "commerce": "Cabinet Halo",
+  "metier": "Infirmier libéral",
+  "lieu": "21000 Dijon",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "21000 Dijon",
+  "logo": "halo",
+  "couleurs": [
+   "#F1F5F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#24413A",
+   "#3E8E7E"
+  ],
+  "exemples": [
+   "Soins à domicile",
+   "Prise de sang",
+   "Pansements",
+   "Injections"
+  ]
+ },
+ {
+  "fichier": "V63A-sage-femme.html",
+  "verticale": "Sage-femme",
+  "nom": "Cabinet Lemaire",
+  "style": "Style Éditorial",
+  "titre": "Cabinet Lemaire · Sage-femme · 67000 Strasbourg",
+  "commerce": "Cabinet Lemaire",
+  "metier": "Sage-femme",
+  "lieu": "67000 Strasbourg",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "67000 Strasbourg",
+  "logo": "Cabinet",
+  "couleurs": [
+   "#F7F1F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4A2E3B",
+   "#B5677F"
+  ],
+  "exemples": [
+   "Suivi de grossesse",
+   "Préparation à la naissance",
+   "Rééducation du périnée",
+   "Suivi gynécologique"
+  ]
+ },
+ {
+  "fichier": "V63B-sage-femme.html",
+  "verticale": "Sage-femme",
+  "nom": "Cabinet Vauban",
+  "style": "Style Impact",
+  "titre": "Cabinet Vauban · Sage-femme · 59000 Lille",
+  "commerce": "Cabinet Vauban",
+  "metier": "Sage-femme",
+  "lieu": "59000 Lille",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "59000 Lille",
+  "logo": "CABINET",
+  "couleurs": [
+   "#F7F1F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4A2E3B",
+   "#B5677F"
+  ],
+  "exemples": [
+   "Suivi de grossesse",
+   "Préparation à la naissance",
+   "Rééducation du périnée",
+   "Suivi gynécologique"
+  ]
+ },
+ {
+  "fichier": "V63C-sage-femme.html",
+  "verticale": "Sage-femme",
+  "nom": "Cabinet Nacre",
+  "style": "Style Moderne",
+  "titre": "Cabinet Nacre · Sage-femme · 44600 Saint-Nazaire",
+  "commerce": "Cabinet Nacre",
+  "metier": "Sage-femme",
+  "lieu": "44600 Saint-Nazaire",
+  "tel": "01 00 00 00 00",
+  "adresse": "12 rue du Marché",
+  "cp_ville": "44600 Saint-Nazaire",
+  "logo": "nacre",
+  "couleurs": [
+   "#F7F1F3",
+   "#FFFDF9",
+   "#1B1A18",
+   "#625D57",
+   "#4A2E3B",
+   "#B5677F"
+  ],
+  "exemples": [
+   "Suivi de grossesse",
+   "Préparation à la naissance",
+   "Rééducation du périnée",
+   "Suivi gynécologique"
+  ]
  }
 ]

@@ -1,13 +1,15 @@
 """HOO-259 : modèles du soin et du bien-être (relecture de Satoshi, 15 déc. 2026, PR #92).
 
 Pour un modèle par métier (ostéopathe, diététicienne, psychologue, sophrologue, hypnothérapeute,
-naturopathe, réflexologie), l'outil de livraison (/maquette.html?livrer=1) construit le site, puis on vérifie :
+naturopathe, réflexologie, kinésithérapeute, infirmier, sage-femme), l'outil de livraison (/maquette.html?livrer=1) construit le site, puis on vérifie :
 1. le rappel « ne remplace pas un avis (ni un traitement) médical » reste sur le site du client
    et n'est jamais remplacé par « Vos vrais avis clients s'afficheront ici. » ;
 2. « Formation : à compléter » et « N° ADELI / RPPS : à compléter » deviennent des cases « à compléter »,
    et le contrôle « Avant la mise en ligne » refuse le site en les citant ;
 3. avec « Retirer ce qui manque encore », la pastille « Formation » part, mais le numéro professionnel
-   reste une case à compléter (il faut le donner ou l'enlever à la main).
+   reste une case à compléter (il faut le donner ou l'enlever à la main) ;
+4. lot 2 (kinésithérapeute, infirmier, sage-femme) : les honoraires sont obligatoires sur leur site.
+   Sans prix donné, ils restent à compléter, même avec « Retirer ce qui manque encore », et le contrôle refuse.
 
 Lancer :  python3 -m http.server 8765 &  puis  python3 tests/rappel_sante.py
 """
@@ -28,7 +30,12 @@ CAS = [
     ("hypnotherapeute", "V58C-hypnotherapeute.html", "ne remplace pas un avis ni un traitement médical", ["votre formation"]),
     ("naturopathe", "V59B-naturopathe.html", "ne remplace pas un avis ni un traitement médical", ["votre formation"]),
     ("reflexologue", "V60A-reflexologue.html", "ne remplacent pas un avis ni un traitement médical", ["votre formation"]),
+    # Lot 2 (Simone, 16 déc. 2026) : honoraires obligatoires sur le site, ils restent à compléter et bloquent la mise en ligne
+    ("kine", "V61A-kinesitherapeute.html", None, ["votre n° ADELI ou RPPS", "vos prix"]),
+    ("infirmier", "V62B-infirmier.html", None, ["votre n° ADELI ou RPPS", "vos prix"]),
+    ("sagefemme", "V63C-sage-femme.html", None, ["votre n° ADELI ou RPPS", "vos prix"]),
 ]
+HONORAIRES = {"kine", "infirmier", "sagefemme"}
 CAPTURE = """() => { window.__html = null; if (window.__cap) return; window.__cap = 1;
   const o = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
@@ -100,6 +107,12 @@ async def main():
                 pb.append(f"{nom} : le numéro professionnel a été retiré au lieu de rester à compléter")
             if rappel and rappel not in info["texte"]:
                 pb.append(f"{nom} : le rappel médical a disparu avec « Retirer ce qui manque encore »")
+            if metier in HONORAIRES and "vos prix" not in info["cases"]:
+                pb.append(f"{nom} : les honoraires manquants ont été retirés au lieu de rester à compléter")
+            if metier in HONORAIRES:
+                t = await controler(page, net)
+                if not t.startswith("⛔") or "vos prix" not in t:
+                    pb.append(f"{nom} : sans honoraires, le contrôle ne refuse pas le site ({t[:120]})")
             if erreurs:
                 pb.append(f"{nom} : erreur JavaScript : " + erreurs[0])
             await page.close()
