@@ -174,6 +174,8 @@ async def principal():
         await page.fill("#rt-txt", "Fleuriste à Rouen pour tous vos bouquets, mariages")
         await page.click("#rt-ok")
         ok(await page.evaluate("() => document.querySelector('[data-aq=\"modif\"]').getBoundingClientRect().width") <= large + 1, "Éditeur : un changement au texte long n'élargit pas la colonne")
+        deborde = await page.evaluate("() => { const c = document.querySelector('[data-aq=\"modif\"]').getBoundingClientRect().right; return [...document.querySelectorAll('#md-liste li, #md-liste span')].some(x => x.getBoundingClientRect().right > c + 1 || x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).overflow === 'hidden') }")
+        ok(not deborde, "Éditeur : la ligne d'un changement reste dans la colonne, sans être coupée")
         await f.wait_for_selector("h1[data-hood-edit]", state="attached")
         await page.wait_for_timeout(800)
         await f.evaluate("() => document.querySelector('h1[data-hood-edit]').click()")
