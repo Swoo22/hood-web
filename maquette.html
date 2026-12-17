@@ -213,7 +213,7 @@ input.bad{border-color:var(--danger)}
 .checks.c1{grid-template-columns:minmax(0,1fr)}
 .checks.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ck small i{font-style:italic}
-.aq{display:grid;gap:16px}
+.aq{display:grid;gap:16px}body.modifier .aq{grid-template-columns:minmax(0,1fr)}/* un changement au texte long n'élargit pas la colonne */
 .aq h1{margin-bottom:0}
 .aq .lead{margin-bottom:4px}
 .more{display:grid;gap:10px}
@@ -1656,7 +1656,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     /* HOO-274 : l'équipe pose la photo reçue du client d'un clic */
     $("rt-recues").innerHTML=ph&&md&&md.recues?md.recues.filter(f=>apercus[f]).map((f,i)=>`<button type="button" class="th" style="padding:0;border:0;cursor:pointer" data-recue="${f}" aria-label="Mettre la photo ${i+1} reçue du client"><img src="${esc(apercus[f])}" alt=""></button>`).join(""):"";
     $("rt-regles").innerHTML=(ph?["Une photo à vous, nette et bien éclairée","Au moins 1 000 pixels ; en largeur de préférence","JPG, PNG ou WebP"]
-      :[`${rtSel.max} mots au maximum`,x.type==="menu"?"Le menu mène toujours à la même partie du site ; seul le nom de l'onglet change":x.type==="texte"?"Écrivez simplement : on relit l'orthographe avec vous si besoin":"Une phrase courte, qui se lit d'un coup d'œil","Pas de lien internet ni de numéro de carte"]).map(t=>`<li>${esc(t)}</li>`).join("");
+      :[`${rtSel.max} mots au maximum`,x.type==="menu"?"Le menu mène toujours à la même partie du site ; seul le nom de l'onglet change":x.type==="texte"?md?"Écrivez simplement et relisez-vous : votre texte part tel quel":"Écrivez simplement : on relit l'orthographe avec vous si besoin":"Une phrase courte, qui se lit d'un coup d'œil","Pas de lien internet ni de numéro de carte"]).map(t=>`<li>${esc(t)}</li>`).join("");
     if(ph){$("rt-photo").disabled=!COMPTE.actif;$("rt-photo-hint").textContent=COMPTE.actif?"Au moins 1 000 pixels, en largeur de préférence.":"Vous nous l'enverrez juste après votre paiement."}
     else{$("rt-txt").value=r&&!r.photo?r.apres:norm1(x.el.textContent);rtCompte();$("rt-txt").focus({preventScroll:true})}
     $("rt-ed").scrollIntoView({block:"nearest",behavior:"smooth"});
