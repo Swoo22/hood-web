@@ -1136,7 +1136,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   function htmlLivre(sans=lvSansManques){return buildHTML().then(html=>new Promise((ok,ko)=>{
     const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.className="ph-no-capture";
     f.style.cssText="position:fixed;left:-10000px;top:0;width:1280px;height:900px;border:0;visibility:hidden";
-    f.addEventListener("load",()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
+    f.addEventListener("load",async()=>{const r=retouche;try{retouche=false;const d=f.contentDocument;decorate(d);
       d.querySelectorAll("#hood-toast").forEach(x=>x.remove());
       /* HOO-253 : le fichier livré ne dit plus « Maquette préparée par HOOD · aperçu de votre futur site » (les crédits photos restent) */
       const tw=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx=[];while(tw.nextNode())nx.push(tw.currentNode);
@@ -1165,6 +1165,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       d.querySelectorAll(".demo").forEach(x=>x.remove());
       if(sans)retirerManques(d);
       /* Mobile (16 déc.) : mesuré à 375 px, une case restée seule sur sa ligne d'une grille (sa voisine retirée) prend toute la largeur. */
+      /* Les mesures se font avec les polices du modèle, pas celles de secours. */
+      await Promise.all([...d.fonts].map(x=>x.load().catch(()=>{})));
       try{f.style.width="375px";const w=d.defaultView;
         d.body.querySelectorAll("*").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"&&c.display!=="inline-grid")return;if(c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
           const kids=[...g.children].filter(k=>k.getBoundingClientRect().height>0),lg=g.getBoundingClientRect().width,rangs=new Map();

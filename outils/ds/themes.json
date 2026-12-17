@@ -1,0 +1,234 @@
+{
+  "B11-plombier-urgence": {
+    "nom": "Signal",
+    "variante": "photo",
+    "polices": {
+      "Archivo": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    "jetons": {
+      "--display": "'Archivo',system-ui,sans-serif",
+      "--body": "'Archivo',system-ui,sans-serif",
+      "--dw": "800",
+      "--dt": "-0.025em",
+      "--qw": "600",
+      "--r": "10px",
+      "--r-btn": "10px",
+      "--bg": "#F3F5F8",
+      "--surface": "#FFFFFF",
+      "--ink": "#0F1D2E",
+      "--muted": "#56616F",
+      "--line": "#DCE2EA",
+      "--ph": "#C9D3DF",
+      "--band": "#12305A",
+      "--on-band": "#F3F6FA",
+      "--on-band-muted": "#A9B8CC",
+      "--band-line": "rgba(243,246,250,.16)",
+      "--accent": "#FFC21A",
+      "--accent-text": "#8A5A00",
+      "--on-accent": "#0F1D2E",
+      "--hero-ink": "#FFFFFF",
+      "--hero-accent": "#FFC21A",
+      "--veil": "rgba(8,18,34,.86)",
+      "--foot": "#0B1626",
+      "--foot-ink": "#9FAEC2",
+      "--foot-strong": "#FFFFFF",
+      "--foot-line": "rgba(255,255,255,.12)",
+      "--bar-bg": "rgba(243,245,248,.92)"
+    }
+  },
+  "D3-bistrot": {
+    "nom": "Ardoise",
+    "variante": "photo ardoise",
+    "polices": {
+      "Gloock": [
+        400
+      ],
+      "Figtree": [
+        400,
+        500,
+        600
+      ]
+    },
+    "jetons": {
+      "--display": "'Gloock',Georgia,serif",
+      "--body": "'Figtree',system-ui,sans-serif",
+      "--dw": "400",
+      "--dt": "-0.01em",
+      "--qw": "400",
+      "--r": "3px",
+      "--r-btn": "3px",
+      "--bg": "#ECEAE3",
+      "--surface": "#F7F6F2",
+      "--ink": "#1D211F",
+      "--muted": "#5D615C",
+      "--line": "#D3D0C6",
+      "--ph": "#C9C5B8",
+      "--band": "#1E2A25",
+      "--on-band": "#F1EEE6",
+      "--on-band-muted": "#A3ADA6",
+      "--band-line": "rgba(241,238,230,.16)",
+      "--accent": "#8E1F33",
+      "--accent-text": "#8E1F33",
+      "--on-accent": "#FFFFFF",
+      "--hero-ink": "#FFFFFF",
+      "--hero-accent": "#E9C9CF",
+      "--veil": "rgba(16,20,18,.88)",
+      "--foot": "#141B18",
+      "--foot-ink": "#A3ADA6",
+      "--foot-strong": "#F1EEE6",
+      "--foot-line": "rgba(241,238,230,.12)",
+      "--bar-bg": "rgba(236,234,227,.92)"
+    }
+  },
+  "V01A-fleuriste": {
+    "nom": "Atelier",
+    "variante": "partage",
+    "polices": {
+      "Bricolage Grotesque": [
+        600,
+        700
+      ],
+      "DM Sans": [
+        400,
+        500,
+        600
+      ]
+    },
+    "jetons": {
+      "--display": "'Bricolage Grotesque',system-ui,sans-serif",
+      "--body": "'DM Sans',system-ui,sans-serif",
+      "--dw": "700",
+      "--dt": "-0.03em",
+      "--qw": "600",
+      "--r": "22px",
+      "--r-btn": "999px",
+      "--bg": "#FBF7F5",
+      "--surface": "#FFFFFF",
+      "--ink": "#1E3328",
+      "--muted": "#5D6A62",
+      "--line": "#ECE1DC",
+      "--ph": "#EBD6D6",
+      "--band": "#1E3328",
+      "--on-band": "#FBF7F5",
+      "--on-band-muted": "#A9BDB1",
+      "--band-line": "rgba(251,247,245,.16)",
+      "--accent": "#E37C95",
+      "--accent-text": "#B8405E",
+      "--on-accent": "#1E3328",
+      "--hero-ink": "#1E3328",
+      "--hero-accent": "#B8405E",
+      "--veil": "rgba(0,0,0,0)",
+      "--foot": "#16261E",
+      "--foot-ink": "#A9BDB1",
+      "--foot-strong": "#FBF7F5",
+      "--foot-line": "rgba(251,247,245,.12)",
+      "--bar-bg": "rgba(251,247,245,.92)"
+    }
+  },
+  "C10-salon-quartier": {
+    "nom": "Quartier",
+    "variante": "partage",
+    "polices": {
+      "Syne": [
+        800
+      ],
+      "DM Sans": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "jetons": {
+      "--display": "'Syne',system-ui,sans-serif",
+      "--body": "'DM Sans',system-ui,sans-serif",
+      "--dw": "700",
+      "--dt": "-0.025em",
+      "--qw": "700",
+      "--r": "16px",
+      "--r-btn": "12px",
+      "--bg": "#F2F0F7",
+      "--surface": "#FFFFFF",
+      "--ink": "#1C1728",
+      "--muted": "#625C71",
+      "--line": "#E0DCEA",
+      "--ph": "#D7D1E5",
+      "--band": "#2E2547",
+      "--on-band": "#F5F3FA",
+      "--on-band-muted": "#B4ACCA",
+      "--band-line": "rgba(245,243,250,.16)",
+      "--accent": "#2BB39A",
+      "--accent-text": "#137C69",
+      "--on-accent": "#FFFFFF",
+      "--hero-ink": "#1C1728",
+      "--hero-accent": "#137C69",
+      "--veil": "rgba(0,0,0,0)",
+      "--foot": "#1E1830",
+      "--foot-ink": "#B4ACCA",
+      "--foot-strong": "#F5F3FA",
+      "--foot-line": "rgba(245,243,250,.12)",
+      "--bar-bg": "rgba(242,240,247,.92)",
+      "--h-font": "'DM Sans',system-ui,sans-serif",
+      "--h1w": "800",
+      "--t-h1": "clamp(36px,7.6vw + 8px,92px)",
+      "--logo-t": "clamp(16px,4.2vw,20px)",
+      "--logo-w": "800"
+    }
+  },
+  "V38A-chef-domicile": {
+    "nom": "Table",
+    "variante": "photo",
+    "polices": {
+      "Newsreader": [
+        400,
+        500
+      ],
+      "DM Sans": [
+        400,
+        500,
+        600
+      ]
+    },
+    "italiques": {
+      "Newsreader": [
+        400
+      ]
+    },
+    "jetons": {
+      "--display": "'Newsreader',Georgia,serif",
+      "--body": "'DM Sans',system-ui,sans-serif",
+      "--dw": "400",
+      "--dt": "-0.015em",
+      "--qw": "400",
+      "--r": "4px",
+      "--r-btn": "4px",
+      "--bg": "#18211C",
+      "--surface": "#1F2A24",
+      "--ink": "#EEE8DC",
+      "--muted": "#A8AA9C",
+      "--line": "#2F3B34",
+      "--ph": "#2A362F",
+      "--band": "#101713",
+      "--on-band": "#EEE8DC",
+      "--on-band-muted": "#8F978C",
+      "--band-line": "rgba(238,232,220,.14)",
+      "--accent": "#D6B36A",
+      "--accent-text": "#D6B36A",
+      "--on-accent": "#18211C",
+      "--hero-ink": "#F6F1E7",
+      "--hero-accent": "#D6B36A",
+      "--veil": "rgba(12,17,14,.9)",
+      "--foot": "#0C110E",
+      "--foot-ink": "#8F978C",
+      "--foot-strong": "#EEE8DC",
+      "--foot-line": "rgba(238,232,220,.1)",
+      "--bar-bg": "rgba(24,33,28,.92)"
+    }
+  }
+}
