@@ -83,7 +83,8 @@
       "--foot-ink": "#A3ADA6",
       "--foot-strong": "#F1EEE6",
       "--foot-line": "rgba(241,238,230,.12)",
-      "--bar-bg": "rgba(236,234,227,.92)"
+      "--bar-bg": "rgba(236,234,227,.92)",
+      "--strip-link": "#E9C9CF"
     }
   },
   "V01A-fleuriste": {
