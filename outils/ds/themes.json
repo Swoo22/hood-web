@@ -132,56 +132,6 @@
       "--bar-bg": "rgba(251,247,245,.92)"
     }
   },
-  "C10-salon-quartier": {
-    "nom": "Quartier",
-    "variante": "partage",
-    "polices": {
-      "Syne": [
-        800
-      ],
-      "DM Sans": [
-        400,
-        500,
-        600,
-        700
-      ]
-    },
-    "jetons": {
-      "--display": "'Syne',system-ui,sans-serif",
-      "--body": "'DM Sans',system-ui,sans-serif",
-      "--dw": "700",
-      "--dt": "-0.025em",
-      "--qw": "700",
-      "--r": "16px",
-      "--r-btn": "12px",
-      "--bg": "#F2F0F7",
-      "--surface": "#FFFFFF",
-      "--ink": "#1C1728",
-      "--muted": "#625C71",
-      "--line": "#E0DCEA",
-      "--ph": "#D7D1E5",
-      "--band": "#2E2547",
-      "--on-band": "#F5F3FA",
-      "--on-band-muted": "#B4ACCA",
-      "--band-line": "rgba(245,243,250,.16)",
-      "--accent": "#2BB39A",
-      "--accent-text": "#137C69",
-      "--on-accent": "#FFFFFF",
-      "--hero-ink": "#1C1728",
-      "--hero-accent": "#137C69",
-      "--veil": "rgba(0,0,0,0)",
-      "--foot": "#1E1830",
-      "--foot-ink": "#B4ACCA",
-      "--foot-strong": "#F5F3FA",
-      "--foot-line": "rgba(245,243,250,.12)",
-      "--bar-bg": "rgba(242,240,247,.92)",
-      "--h-font": "'DM Sans',system-ui,sans-serif",
-      "--h1w": "800",
-      "--t-h1": "clamp(36px,7.6vw + 8px,92px)",
-      "--logo-t": "clamp(16px,4.2vw,20px)",
-      "--logo-w": "800"
-    }
-  },
   "V38A-chef-domicile": {
     "nom": "Table",
     "variante": "photo",

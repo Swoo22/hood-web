@@ -35,8 +35,12 @@ def construire(cle, theme):
     # Flèches collées aux liens : le soulignement suffit.
     corps = re.sub(r"\s*→\s*(?=</a>)", "", corps)
 
-    fontes = "".join(police(f, g) for f, gs in theme["polices"].items() for g in gs)
-    fontes += "".join(police(f, g, True) for f, gs in theme.get("italiques", {}).items() for g in gs)
+    if theme.get("polices") == "modele":
+        # Polices du modèle d'origine, déjà embarquées dans le fichier.
+        fontes = "".join(re.findall(r"@font-face\{[^}]*\}", src))
+    else:
+        fontes = "".join(police(f, g) for f, gs in theme["polices"].items() for g in gs)
+        fontes += "".join(police(f, g, True) for f, gs in theme.get("italiques", {}).items() for g in gs)
     jetons = ":root{" + ";".join(f"{k}:{v}" for k, v in theme["jetons"].items()) + "}"
     css = open(os.path.join(ICI, "base.css"), encoding="utf-8").read()
     classes = " ".join("v-" + v for v in variantes)
@@ -48,7 +52,25 @@ def construire(cle, theme):
     return len(html)
 
 
+def themes():
+    """Thème lu sur le modèle d'origine (themes-auto.json), retouché à la main dans themes.json :
+    un thème « complet » (avec polices) y remplace l'auto ; sinon ses jetons s'ajoutent aux jetons lus."""
+    auto = json.load(open(os.path.join(ICI, "themes-auto.json"), encoding="utf-8"))
+    main = json.load(open(os.path.join(ICI, "themes.json"), encoding="utf-8"))
+    tout = dict(auto)
+    for cle, t in main.items():
+        if "polices" in t:
+            tout[cle] = t
+        else:
+            base = json.loads(json.dumps(auto[cle]))
+            base["jetons"].update(t.get("jetons", {}))
+            if "variante" in t:
+                base["variante"] = t["variante"]
+            tout[cle] = base
+    return tout
+
+
 if __name__ == "__main__":
-    themes = json.load(open(os.path.join(ICI, "themes.json"), encoding="utf-8"))
-    for cle in sys.argv[1:] or themes:
-        print(cle, construire(cle, themes[cle]), "octets")
+    T = themes()
+    for cle in sys.argv[1:] or T:
+        print(cle, construire(cle, T[cle]), "octets")
