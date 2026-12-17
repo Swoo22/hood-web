@@ -1028,9 +1028,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
   const userSv=()=>["s1","s2","s3","s4"].map(id=>txt(id));
   const cache={};
   function getRaw(k){if(isEquipe(k))return Promise.resolve(TPL[k]);if(!cache[k])cache[k]=fetch("modeles/"+encodeURIComponent(k)).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});return cache[k]}
+  /* 17 déc. 2026 (essai d'Aymeric) : « 0478000000 » s'affiche « 04 78 00 00 00 ». Ce que le client a saisi n'est pas touché. */
+  const telLisible=t=>{const m=/^(\+33|0)([1-9])(\d{8})$/.exec(String(t||"").replace(/[\s.-]/g,""));return m?(m[1]==="0"?"0":"+33 ")+m[2]+" "+m[3].match(/../g).join(" "):t};
   function htmlEquipe(html){
     const m=metier();
-    const nom=txt("nom")||"Votre commerce",ville=txt("ville")||"votre ville",adr=txt("adresse")||"Votre adresse",tel=txt("tel")||"Votre numéro";
+    const nom=txt("nom")||"Votre commerce",ville=txt("ville")||"votre ville",adr=txt("adresse")||"Votre adresse",tel=telLisible(txt("tel"))||"Votre numéro";
     const sv=services();
     const R={nom_commerce:nom,ville,adresse:adr,"téléphone":tel,horaires_jour:"Vos horaires",date_fin:fin,lien_fiche_google:ficheGoogle()||txt("lien")||"#","métier":m?m.m:"commerce",email_affiché:"Votre e-mail"};
     sv.forEach((s,i)=>{R["service_"+(i+1)]=s;R["description_service_"+(i+1)]=""});
@@ -1056,7 +1058,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     return d.value.split("·").map(x=>x.trim()).find(x=>x&&!ex.includes(x.toLowerCase()))||""}
   function htmlAymeric(html,e){
     if(e.sp==null)e.sp=specialite(html,e);
-    const nom=txt("nom"),ville=txt("ville"),adr=txt("adresse"),tel=txt("tel");
+    const nom=txt("nom"),ville=txt("ville"),adr=txt("adresse"),tel=telLisible(txt("tel"));
     const T0=[],tok=v=>{T0.push(v);return "\u0001"+(T0.length-1)+"\u0001"};
     const swap=(from,to)=>{if(!from||to==null)return;const t=tok(to);variants(from).forEach(f=>{html=html.split(f).join(t)})};
     const cityOf=s=>s?s.replace(/^\d{5}\s+/,"").replace(/\s+(\d+(e|er)|et agglomération)$/,"").trim():"";
@@ -1122,6 +1124,7 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&!decor(e)&&e.children.length===0){e.remove();encore=true}})}
     /* HOO-269 : les liens (menu, boutons) vers une partie absente ou retirée partent. */
     d.querySelectorAll("a[href^='#']").forEach(a=>{let id="";try{id=decodeURIComponent((a.getAttribute("href")||"").slice(1))}catch(z){}if(!a.isConnected||!id||id==="top"||d.getElementById(id))return;const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
+    d.querySelectorAll(".hood-menu").forEach(x=>{if(!x.querySelector("a"))x.remove()});/* plus aucun onglet : pas de ☰ */
     d.querySelectorAll("[data-hood-service]").forEach(x=>x.removeAttribute("data-hood-service"));
     d.querySelectorAll("[data-hood-etiquette]").forEach(x=>x.removeAttribute("data-hood-etiquette"));
   }
@@ -1232,6 +1235,9 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
           for(const v of ["1","2"]){a.setAttribute("data-hood-uneligne",v);if(a.scrollWidth<=a.clientWidth+1&&a.getBoundingClientRect().right<=w.innerWidth)return}
           a.removeAttribute("data-hood-uneligne")});
       }catch(z){}finally{f.style.width="1280px"}
+      /* 17 déc. (essai d'Aymeric) : sur ordinateur, une colonne restée seule (« Nos engagements », sa photo et son avis retirés) ne laisse plus la moitié de la page vide. */
+      try{const w=d.defaultView;d.body.querySelectorAll("section *").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"||c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
+        const k=[...g.children].filter(x=>x.getBoundingClientRect().height>0);if(k.length===1&&!k[0].querySelector("img,picture,video,iframe")&&![k[0],...k[0].querySelectorAll("*")].some(x=>/url\(/.test(w.getComputedStyle(x).backgroundImage)))g.setAttribute("data-hood-grille-seule","")})}catch(z){}
       d.body.normalize();/* les morceaux de phrase laissés par les textes retirés se rejoignent, puis la ponctuation est remise d'aplomb */
       const tw3=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx3=[];while(tw3.nextNode())nx3.push(tw3.currentNode);
       nx3.forEach(t=>{let v=t.nodeValue.replace(/\.\s+\.(?!\.)/g,".").replace(/\s*,\s*(?=\.(?!\.)|[;!?])/g,"");
@@ -1704,7 +1710,24 @@ img,video,iframe{max-width:100%}
 section.hood-opt{padding-top:30px!important;padding-bottom:30px!important}section.hood-opt+section.hood-opt{padding-top:6px!important}
 [data-hood-seul]{grid-column:1/-1!important;border-left:0!important;padding-left:0!important}
 [data-hood-uneligne]{white-space:nowrap!important}[data-hood-uneligne="2"]{padding-left:10px!important;padding-right:10px!important}
-a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
+a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}
+@media (min-width:641px){[data-hood-grille-seule]{grid-template-columns:minmax(0,1fr)!important}}
+.hood-menu>summary{display:block;list-style:none;cursor:pointer}.hood-menu>summary::-webkit-details-marker{display:none}.hood-menu>summary::before{content:"";position:absolute;inset:-16px -14px}
+.hood-menu>div{position:absolute;left:0;right:0;top:100%;padding:6px 22px 12px;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.hood-menu>div a{display:block;padding:15px 0;text-shadow:none;color:inherit;text-decoration:none;font-size:17px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.hood-menu>div a+a{border-top:1px solid rgba(128,128,128,.3)}
+@media (min-width:900px){.hood-menu{display:none}}`;
+  /* 17 déc. 2026 (essai d'Aymeric) : sur téléphone, le ☰ des modèles n'était qu'un dessin, effacé du site livré : aucun menu, ni les
+     onglets des pages en plus. Il ouvre maintenant les onglets du menu de l'ordinateur (les boutons ont déjà leur barre en bas de
+     l'écran). <details> : marche sans script. Aux couleurs de la page, toujours lisibles. Sans onglet, pas de ☰. */
+  function menuTelephone(doc){
+    const bg=doc.querySelector("header .burger"),nav=doc.querySelector("header nav.desk");if(!bg||!nav||bg.closest(".hood-menu"))return;
+    const l=[...nav.querySelectorAll("a[href]")].filter(a=>!/btn|button|cta/i.test(a.className||"")&&norm1(a.textContent)&&!/^#?$/.test(a.getAttribute("href")));
+    if(!l.length){bg.remove();return}
+    const de=doc.createElement("details"),su=doc.createElement("summary"),p=doc.createElement("div"),cs=doc.defaultView.getComputedStyle(doc.body),vide=/rgba\(.*, 0\)|transparent/.test(cs.backgroundColor);
+    de.className="hood-menu";de.setAttribute("onclick","if(event.target.closest('a'))this.open=false");su.className="burger";su.setAttribute("aria-label","Menu");
+    p.style.cssText=`background:${vide?"#fff":cs.backgroundColor};color:${vide?"#1d1d1f":cs.color}`;
+    l.forEach(a=>{const c=doc.createElement("a");["href","data-hood-page"].forEach(x=>{if(a.hasAttribute(x))c.setAttribute(x,a.getAttribute(x))});c.textContent=norm1(a.textContent);p.append(c)});
+    de.append(su,p);bg.replaceWith(de)}
   function decorate(doc){
     if(!doc.getElementById("hood-mobile")){const st=doc.createElement("style");st.id="hood-mobile";st.textContent=CSS_MOBILE;(doc.head||doc.documentElement).appendChild(st)}
     doc.querySelectorAll("a,button").forEach(a=>{const t=(a.textContent||"").trim();if(t&&t.length<=18&&!a.querySelector("img,svg"))a.setAttribute("data-hood-court","")});
@@ -1743,6 +1766,7 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
     retouchesSurLeSite(doc);
     ajoutsApres(doc);
     aCompleterNoter(doc);
+    menuTelephone(doc);
   }
   /* HOO-192 : modèle « vitrine » (proposé en premier pour « Autre métier »). Ce que le client n'a pas donné n'apparaît pas :
      « Pas d'horaires » retire le bloc Horaires ; sans adresse, ni vue Street View, ni Itinéraire, ni bloc Adresse ;
