@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261216a" />
+  <link rel="preload" as="image" href="/img/hero/electricien.webp" imagesrcset="/img/hero/electricien-960.webp 960w, /img/hero/electricien.webp 1672w" imagesizes="100vw">
 <script>if(/\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/(index)?\.html$/,"")+location.search+location.hash)</script>
 <script src="suivi-tests.js?v=20261216a"></script>
 <script src="/parrain.js?v=20261128a"></script>
@@ -24,7 +25,6 @@
 .pm-ex figcaption{font-size:13px;color:var(--mute);margin-top:10px}.pm-ex b{color:var(--black)}
 .pm-faq{max-width:720px;margin:0 auto;padding:30px 20px 100px}.pm-faq h2{font-size:clamp(27px,3.4vw,38px);margin:0 0 14px}.pm-faq .faq-list details p{font-size:16px;color:#2a2d35}.pm-faq .faq-list summary{font-size:17px}
 @media(max-width:760px){.pm{padding-top:48px}.pm h2{margin-top:52px}.pm p,.pm li{font-size:16.5px}}
-@media(max-width:760px){.hero.hero-photo{padding-top:72px}}
 </style>
 </head>
 <body>
@@ -43,6 +43,9 @@
 
   <main>
     <section class="hero hero-photo" aria-labelledby="hero-titre">
+      <ul class="hero-slides" aria-hidden="true"><li class="is-active"><img src="/img/hero/electricien.webp" srcset="/img/hero/electricien-960.webp 960w, /img/hero/electricien.webp 1672w" sizes="100vw" alt="" style="--pos:100% 20%;--pos-m:76% 20%" fetchpriority="high" decoding="async"></li></ul>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <p class="hero-ia">Image d’illustration générée par IA</p>
       <div class="container hero-inner"><div class="hero-copy">
         <p class="hero-slogan">Vous mettez tout le monde au courant.<br><span class="hero-punch">Sauf vos futurs clients<span class="blue-period">.</span></span></p>
         <div class="hero-offer"><h1 id="hero-titre">Votre site internet d’électricien, avec vos travaux, vos prix et votre zone</h1></div>
