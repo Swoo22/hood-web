@@ -1055,6 +1055,8 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
      n'est qu'une étiquette courte, sans dépasser une partie de page. */
   let lvSansManques=false;
   function retirerManques(d){
+    /* Mobile/lecture (16 déc.) : un calque vide posé en absolu ou peint (dégradé sous le titre de l'accueil, voile, trait) est du décor, pas un manque. */
+    const decor=e=>{try{const c=d.defaultView.getComputedStyle(e);return c.position==="absolute"||c.position==="fixed"||c.backgroundImage!=="none"}catch(z){return false}};
     const court=(el,sauf)=>{const c=el.cloneNode(true);if(sauf){const s=[...c.querySelectorAll("*")].find(x=>x.isEqualNode(sauf));if(s)s.remove()}return c.textContent.replace(/\s+/g," ").trim().length<=28};
     const lienVivant=(el,sauf)=>[...el.querySelectorAll("a[href],button")].some(x=>!sauf.contains(x)&&!(x.tagName==="A"&&(x.getAttribute("href")||"#")==="#"));
     /* HOO-273 : une galerie à moitié remplie garde les photos du client ; seules les places vides partent (avant : toute la galerie). */
@@ -1082,8 +1084,11 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
       (/^(SECTION|HEADER|FOOTER)$/.test(g.tagName)?b:g).remove()});
     /* HOO-269 : une partie dont tout le contenu a été retiré ne laisse pas de bande vide (titre seul, ou plus rien de visible). */
     d.body.querySelectorAll("section").forEach(sec=>{if(!sec.isConnected||sec.querySelector("[data-hood-service]"))return;const t=sec.textContent.replace(/\s+/g," ").trim(),tit=[...sec.querySelectorAll("h1,h2,h3,h4,h5")].map(h=>h.textContent.replace(/\s+/g," ").trim()).join(" ").trim();
-      if((!t||t===tit)&&!visuel(sec)&&!sec.querySelector("a[href]:not([href='#']),button,form"))sec.remove()});
-    let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&e.children.length===0){e.remove();encore=true}})}
+      const feuilles=[...sec.querySelectorAll("*")].filter(x=>!x.children.length&&x.textContent.trim()).length;
+      /* Mobile (16 déc.) : une partie sans titre ni texte, réduite à un petit titre et une ou deux étiquettes (« Nos engagements · Devis gratuit »), part aussi. */
+      const maigre=!sec.querySelector("h1,h2,h3")&&![...sec.querySelectorAll("p,li,td,blockquote")].some(x=>x.textContent.trim().length>40)&&feuilles<=3;
+      if((!t||t===tit||maigre)&&!visuel(sec)&&!sec.querySelector("a[href]:not([href='#']),button,form"))sec.remove()});
+    let encore=true;while(encore){encore=false;d.body.querySelectorAll("div,span,p,li,blockquote,figure,dl,dd,dt,small,b,strong,em,i").forEach(e=>{if(e.isConnected&&!e.textContent.trim()&&!e.querySelector("img,svg,iframe,video,picture,input,button,a,canvas,hr,br")&&!e.style.backgroundImage&&!/\b(bg|img|photo|ph|media|overlay|veil|line|sep|dot)\b/i.test(e.className||"")&&!decor(e)&&e.children.length===0){e.remove();encore=true}})}
     /* HOO-269 : les liens (menu, boutons) vers une partie absente ou retirée partent. */
     d.querySelectorAll("a[href^='#']").forEach(a=>{let id="";try{id=decodeURIComponent((a.getAttribute("href")||"").slice(1))}catch(z){}if(!a.isConnected||!id||id==="top"||d.getElementById(id))return;const li=a.parentElement;if(li&&li.tagName==="LI"&&li.children.length===1)li.remove();else a.remove()});
     d.querySelectorAll("[data-hood-service]").forEach(x=>x.removeAttribute("data-hood-service"));
@@ -1170,6 +1175,25 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
          la licence d'Unsplash n'oblige pas à citer : unsplash.com/license, lue le 16 déc. 2026). */
       d.querySelectorAll(".demo").forEach(x=>x.remove());
       if(sans)retirerManques(d);
+      /* Mobile (16 déc.) : mesuré à 375 px, une case restée seule sur sa ligne d'une grille (sa voisine retirée) prend toute la largeur. */
+      try{f.style.width="375px";const w=d.defaultView;
+        d.body.querySelectorAll("*").forEach(g=>{const c=w.getComputedStyle(g);if(c.display!=="grid"&&c.display!=="inline-grid")return;if(c.gridTemplateColumns.trim().split(/\s+/).length<2)return;
+          const kids=[...g.children].filter(k=>k.getBoundingClientRect().height>0),lg=g.getBoundingClientRect().width,rangs=new Map();
+          kids.forEach(k=>{const y=Math.round(k.getBoundingClientRect().top);rangs.set(y,(rangs.get(y)||[]).concat(k))});
+          rangs.forEach(l=>{const k=l[0];if(l.length===1&&k.getBoundingClientRect().width<lg*.75&&!k.querySelector("img,picture,video,iframe")&&!/url\(/.test(w.getComputedStyle(k).backgroundImage))k.setAttribute("data-hood-seul","")})});
+        /* Un titre dont un mot dépasse la largeur (« PLOMBERI / E TEST ») est réduit juste assez pour tenir, sur téléphone seulement. */
+        const regles=[];let n=0;
+        d.body.querySelectorAll("h1,h2").forEach(h=>{const c=w.getComputedStyle(h),fs=parseFloat(c.fontSize),lg=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);if(!fs||lg<=0)return;
+          const sp=d.createElement("span");sp.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;text-transform:inherit";h.appendChild(sp);
+          let max=0;(h.textContent.replace(sp.textContent,"").trim().split(/\s+/)).forEach(m=>{sp.textContent=m;max=Math.max(max,sp.getBoundingClientRect().width)});sp.remove();
+          if(max>lg){const id="t"+(++n);h.setAttribute("data-hood-titre",id);regles.push(`[data-hood-titre="${id}"]{font-size:${Math.floor(fs*lg/max*.96)}px!important}`)}});
+        if(regles.length){const st=d.createElement("style");st.id="hood-mobile-titres";st.textContent="@media (max-width:640px){"+regles.join("")+"}";d.head.appendChild(st)}
+        /* Un bouton court coupé sur deux lignes tient sur une, si la place le permet (au besoin avec moins de marge intérieure). */
+        const lignes=e=>{const rg=d.createRange();rg.selectNodeContents(e);return new Set([...rg.getClientRects()].filter(x=>x.width>1).map(x=>Math.round(x.top))).size};
+        d.body.querySelectorAll("a[data-hood-court],button[data-hood-court]").forEach(a=>{if(a.getBoundingClientRect().height<=0||lignes(a)<2)return;
+          for(const v of ["1","2"]){a.setAttribute("data-hood-uneligne",v);if(a.scrollWidth<=a.clientWidth+1&&a.getBoundingClientRect().right<=w.innerWidth)return}
+          a.removeAttribute("data-hood-uneligne")});
+      }catch(z){}finally{f.style.width="1280px"}
       d.body.normalize();/* les morceaux de phrase laissés par les textes retirés se rejoignent, puis la ponctuation est remise d'aplomb */
       const tw3=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);const nx3=[];while(tw3.nextNode())nx3.push(tw3.currentNode);
       nx3.forEach(t=>{let v=t.nodeValue.replace(/\.\s+\.(?!\.)/g,".").replace(/\s*,\s*(?=\.(?!\.)|[;!?])/g,"");
@@ -1261,7 +1285,10 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(!anchor)anchor=doc.querySelector("main")?doc.querySelector("main").lastElementChild:doc.body.lastElementChild;
     const parent=anchor.parentElement;const ref=anchor.nextSibling;
     /* Le modèle a déjà cette partie : on la remplit (une seule partie « Tarifs », 19 Nov. 2026) */
-    const dejaLa=o=>{const m=sectionDuModele(doc,o);if(!m)return false;
+    const dejaLa=o=>{
+      /* Mobile (16 déc.) : le modèle affiche déjà la zone (bandeau « Zone d'intervention ») : pas de 2e partie « Zone d'intervention ». */
+      if(o==="zone"&&[...doc.querySelectorAll("body *")].some(e=>!e.closest(".hood-opt,footer,nav,script,style")&&!e.children.length&&/^zone d['’]intervention$/i.test((e.textContent||"").trim())))return true;
+      const m=sectionDuModele(doc,o);if(!m)return false;
       if(o==="tarifs"){if(prixLignes().length||afVal("prix")==="photo")remplirApres(m.h,m.sec,S.tarifs[1]);m.sec.setAttribute("data-hood","tarifs");return true}
       if(o==="apropos"){if(histoireTexte()){const p=[...m.sec.querySelectorAll("p")].filter(x=>!x.closest("[data-hood-a-completer]"));if(p[0]){p[0].textContent=histoireTexte();p.slice(1).forEach(x=>x.remove())}}m.sec.setAttribute("data-hood","apropos");return true}
       return true};
@@ -1269,6 +1296,10 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     opts.filter(o=>!((o==="rdv"||o==="resa")&&aDejaRdv)).filter(o=>S[o]&&!(o==="apropos"&&($("af-pas-histoire").checked||!histoireTexte()))&&!(o==="marques"&&!liste(txt("af-marques")).length)&&!dejaLa(o)).forEach(o=>{
       const sec=doc.createElement("section");sec.className="hood-opt";sec.dataset.hood=o;
       sec.innerHTML=`<div style="max-width:1100px;margin:0 auto"><h2>${S[o][0]}</h2>${S[o][1]}</div>`;parent.insertBefore(sec,ref);
+      /* Mobile (16 déc.) : le titre reprend la police, la graisse et la casse des titres du modèle, à une taille de titre de partie. */
+      const refH=[...doc.querySelectorAll("section h2")].find(x=>!x.closest(".hood-opt,footer,nav,header"));const h2n=sec.querySelector("h2");
+      if(refH&&h2n){const rc=doc.defaultView.getComputedStyle(refH);["fontFamily","fontWeight","fontStyle","textTransform"].forEach(k=>{h2n.style[k]=rc[k]});const ls=parseFloat(rc.letterSpacing);if(ls)h2n.style.letterSpacing=(ls/parseFloat(rc.fontSize)).toFixed(3)+"em";
+        h2n.style.fontSize=`clamp(24px,6.4vw,${Math.max(26,Math.min(44,Math.round(parseFloat(rc.fontSize)*.7)))}px)`;h2n.style.lineHeight="1.12";h2n.style.margin="0 0 .6em"}
       const cs=doc.defaultView.getComputedStyle(sec);
       if(parseFloat(cs.paddingLeft)<8){sec.style.paddingLeft="20px";sec.style.paddingRight="20px"}
       if(parseFloat(cs.paddingTop)<8){sec.style.paddingTop="36px";sec.style.paddingBottom="36px"}
@@ -1627,7 +1658,17 @@ const TPL={"vitrine": "<!doctype html><html lang=\"fr\"><head><meta charset=\"ut
     if(!l.length){box.innerHTML="";return}
     box.innerHTML=`<div class="rt-l"><b>Vos retouches (${l.length})</b><ul>${l.map((r,i)=>`<li><span>${esc(RT_LAB[r.k.split(":")[0]]||"Retouche")}${r.photo?" : photo changée":" : « "+esc(r.apres)+" »"}</span><button type="button" class="linkbtn" data-rt-annule="${i}">Annuler</button></li>`).join("")}</ul></div>`;
     box.querySelectorAll("[data-rt-annule]").forEach(b=>b.addEventListener("click",()=>{const m=rtListe();m.splice(+b.dataset.rtAnnule,1);rtFermer();rtEnregistrer(m)}))}
+  /* Lecture sur téléphone (retour d'Aymeric, 16 déc. 2026, plomberie-hood.fr) : mise en page, tailles et retours à la ligne. */
+  const CSS_MOBILE=`h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}p,li,blockquote{text-wrap:pretty;overflow-wrap:break-word}
+img,video,iframe{max-width:100%}
+@media (max-width:640px){html{-webkit-text-size-adjust:100%}
+section.hood-opt{padding-top:30px!important;padding-bottom:30px!important}section.hood-opt+section.hood-opt{padding-top:6px!important}
+[data-hood-seul]{grid-column:1/-1!important;border-left:0!important;padding-left:0!important}
+[data-hood-uneligne]{white-space:nowrap!important}[data-hood-uneligne="2"]{padding-left:10px!important;padding-right:10px!important}
+a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}`;
   function decorate(doc){
+    if(!doc.getElementById("hood-mobile")){const st=doc.createElement("style");st.id="hood-mobile";st.textContent=CSS_MOBILE;(doc.head||doc.documentElement).appendChild(st)}
+    doc.querySelectorAll("a,button").forEach(a=>{const t=(a.textContent||"").trim();if(t&&t.length<=18&&!a.querySelector("img,svg"))a.setAttribute("data-hood-court","")});
     /* Les liens de l'aperçu ne quittent pas la page ; les onglets du menu (#partie) y font défiler (retour de Steve, 12 Nov. 2026). */
     doc.addEventListener("click",e=>{const a=e.target.closest("a,button");if(!a)return;e.preventDefault();
       if(retouche&&e.target.closest("[data-hood-edit]"))return;
