@@ -93,11 +93,21 @@ async def principal():
         await page.evaluate("() => { __r = [{motif:'en_cours'},{resultat:'ok',restantes:3}] }")
         await page.click("#ms-retour")
         ok(not [a for a in await page.evaluate("() => __a") if a[0] == "retour"], "Retour en arrière : un seul clic ne fait rien")
+        ok("disparaît" not in await page.inner_text("#ms-info"), "Retour en arrière : pas d'avertissement quand la dernière version vient du client")
         await page.click("#ms-retour")
         await page.wait_for_function("() => /Réessayez dans une minute/.test(document.getElementById('ms-info').textContent)")
         await page.click("#ms-retour"); await page.click("#ms-retour")
         await page.wait_for_function("() => /version d'avant est en ligne/.test(document.getElementById('ms-info').textContent)")
         ok(True, "Retour en arrière : confirmé, puis en ligne")
+        await ctx.close()
+
+        # HOO-273 (relecture de Justine, 17 déc.) : la dernière version vient de HOOD (demande payée) : le client est prévenu avant de confirmer.
+        hood = {**SITE, "historique": [{"le": "2026-12-21T10:00:00Z", "par": "HOOD", "retour": False, "resume": "1 bloc"}] + SITE["historique"]}
+        ctx, page = await ouvrir(nav, hood, DEM)
+        await page.click("#ms-retour")
+        t = await page.inner_text("#ms-info")
+        ok("faite par HOOD" in t and "disparaît de votre site" in t and not [a for a in await page.evaluate("() => __a") if a[0] == "retour"],
+           "Retour en arrière : avertissement quand la dernière version vient de HOOD, rien n'est envoyé au premier clic")
 
         await page.click("#ms-demander")
         await page.click('[data-plus="changement"]')
