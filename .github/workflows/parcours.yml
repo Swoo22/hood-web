@@ -64,3 +64,5 @@ jobs:
           python tests/espace_modifications.py
           # HOO-273 : bloc et page en plus sur tous les modèles (menu, lisibilité, téléphone)
           python tests/pages_en_plus.py
+          # HOO-290 : le menu du téléphone, le numéro par paires, la colonne vide
+          python tests/menu_telephone.py
