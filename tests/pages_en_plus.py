@@ -56,6 +56,8 @@ async def main():
                 continue
             base = {"_metier": metier, "m-" + metier: True, "_modele": modele, "nom": "Fleurs Martin", "ville": "Rouen", "adresse": "12 rue Jeanne d'Arc", "tel": "02 35 12 34 56", "af-contact": "contact@fleurs-martin.fr",
                     "s1": "Premier service", "s2": "Deuxième service", "s3": "Troisième service", "s4": "Quatrième service", "af-num-pro": "10001234567", "metierAutre": "Atelier de test" if metier == "autre" else ""}
+            if metier in HONORAIRES:
+                base.update(TARIF)
             mauvais = []
             avant = await demander(page, {"hood": "construire", "id": f"{n}-a", "champs": base, "photos": [], "mentions": MENTIONS})
             r = await demander(page, {"hood": "construire", "id": f"{n}-b", "champs": {**base, **PAGE}, "photos": [], "mentions": MENTIONS})

@@ -58,6 +58,8 @@ async def main():
                     await lecteur.set_content(re.sub(r"<script.*?</script>", "", f.read(), flags=re.S), wait_until="domcontentloaded")
                 titres = await lecteur.evaluate(TITRES)
                 champs["af-retouches"] = json.dumps([{"k": f"section:{i}", "avant": x, "apres": f"Titre client {i}"} for i, x in enumerate(titres)])
+            if metier in ("kine", "infirmier", "sagefemme"):  # HOO-259 : honoraires obligatoires sur leur site, le client les donne
+                champs.update({"o-tarifs": True, "af-prix-write": True, "af-prix-euro": True, "af-pn-0": "Séance", "af-pp-0": "30"})
             if metier == "autre":
                 champs["metierAutre"] = "Atelier de test"
             r = await demander(page, {"hood": "construire", "id": f"s{n}", "champs": champs, "photos": [], "mentions": MENTIONS})

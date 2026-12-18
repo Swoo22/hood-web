@@ -21,7 +21,7 @@ sys.path.insert(0, ICI)
 src = open(os.path.join(ICI, "cloisonnement.py"), encoding="utf-8").read()
 exec(compile(src[:src.index("\nasync def main()")], "cloisonnement.py", "exec"))  # page_neuve, dossier, tout, demander, choisir
 
-SOIN = re.compile(r"à compléter|^(Ostéopathe|Psychologue|Sophrologue|Hypnothérapeute|Naturopathe|Réflexologue)\b")
+SOIN = re.compile(r"à compléter|^(Ostéopathe|Psychologue|Sophrologue|Hypnothérapeute|Naturopathe|Réflexologue|Masseur-kinésithérapeute|Infirmier|Infirmière|Sage-femme)\b")
 
 
 def etiquettes(modele):

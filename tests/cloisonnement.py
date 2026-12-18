@@ -45,6 +45,8 @@ def dossier(n, modele, metier, champs_page, complet):
          "s1": f"Premier {m}", "s2": f"Second {m}", "s3": f"Tiers {m}", "s4": f"Quart {m}", "af-num-pro": "10001234567"}
     if metier == "autre":
         c["metierAutre"] = f"atelier {m}"
+    if metier in ("kine", "infirmier", "sagefemme"):  # HOO-259 : honoraires obligatoires sur leur site, même pour un client presque vide
+        c.update({"o-tarifs": True, "af-prix-write": True, "af-pn-0": f"Séance {m}", "af-pp-0": str(7000 + n)})
     photos = []
     if complet:
         for i, sorte, nom in champs_page:
