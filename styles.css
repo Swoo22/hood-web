@@ -38,7 +38,8 @@
 .hero-slides li.is-active{opacity:1}
 .hero-slides img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,70% 40%);transform-origin:var(--pos,70% 40%);transform:scale(1.01);transition:transform 7s ease-out}
 .hero-slides li.is-active img{transform:scale(1.05)}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.86) 0%,rgba(10,11,14,.66) 38%,rgba(10,11,14,.18) 70%,rgba(10,11,14,.05) 100%),linear-gradient(0deg,rgba(10,11,14,.55) 0%,rgba(10,11,14,0) 35%)}
+/* HOO-292 — Voile allégé (18 déc.) : sombre seulement derrière le texte, la scène à droite reste claire. Avant : .86 / .66 / .18 / .05 et bas .55. */
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.78) 0%,rgba(10,11,14,.55) 36%,rgba(10,11,14,.08) 62%,rgba(10,11,14,0) 100%),linear-gradient(0deg,rgba(10,11,14,.4) 0%,rgba(10,11,14,0) 28%)}
 .hero-inner{position:relative;z-index:1;width:100%}
 .hero-photo .hero-copy{max-width:640px}
 .hero-photo .eyebrow{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);backdrop-filter:blur(6px)}
