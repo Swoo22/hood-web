@@ -188,6 +188,21 @@ async def principal():
         ok(a[2]["montant"] == 0 and a[2]["lignes"] == [{"n": "changement", "q": "mentions", "c": "Nouveau gérant : Paul Essai"}], "Changement offert : envoyé sans paiement")
         await ctx.close()
 
+        # HOO-288 : paiement abandonné. Les offerts reviennent, le prix affiché est le bon, rien n'est à recharger.
+        ctx, page = await ouvrir(nav, SITE, {**DEM, "offerts": {"jusquau": "2027-01-15", "restants": 0}, "en_attente": 1})
+        await page.evaluate("""() => { __r = [{resultat:'ok',rendues:1}]; const d = HOOD_COMPTE.mesDemandes; HOOD_COMPTE.mesDemandes = async p => { const x = await d(p); return {...x, en_attente: 0, offerts: {...x.offerts, restants: __a.some(a => a[0] === 'abandonner') ? 1 : 0}} } }""")
+        await page.click("#ms-demander"); await page.wait_for_selector('[data-c="0.c"]')
+        ok([a[0] for a in await page.evaluate("() => __a")][-1] == "abandonner" and "0 €" in await page.inner_text("#dem-total"), "Paiement abandonné : rouvrir le formulaire rend le changement offert, 0 € et pas 15 €")
+        await page.fill('[data-c="0.ou"]', "Sous le titre"); await page.fill('[data-c="0.c"]', "Ouvert le lundi.")
+        await page.evaluate("() => { __r = [{motif:'prix_change',montant_centimes:1500}]; HOOD_COMPTE.mesDemandes = async () => ({possible:true,offerts:{jusquau:'2027-01-15',restants:0}}) }")
+        await page.click("#dem-ok"); await page.wait_for_function("() => /maintenant de 15 €/.test(document.getElementById('dem-msg').textContent)")
+        ok("Payer 15 €" in await page.inner_text("#dem-ok") and await page.input_value('[data-c="0.c"]') == "Ouvert le lundi." and not await page.is_checked("#dem-cgv"), "Prix différent : le nouveau prix est dit et affiché, le texte est gardé, les CGV sont à recocher")
+        ok(not page.erreurs, f"Paiement abandonné : aucune erreur {page.erreurs[:1]}")
+        await ctx.close()
+        ctx, page = await ouvrir(nav, SITE, DEM, suite=f"?demande=annulee&projet={A}")
+        ok([a[0] for a in await page.evaluate("() => __a")][:1] == ["abandonner"] and "Vos changements offerts sont gardés" in await page.inner_text("#projet"), "Retour de Stripe sans payer : rendus avant même l'affichage")
+        await ctx.close()
+
         # Retour de Stripe, avec plusieurs sites
         deux = {**ESPACE, "projets": [{"id": B, "nom": "Autre", "statut": "en_cours", "etape": 3, "maj_le": "2026-12-16T10:00:00Z"}, {"id": A, "nom": "Fleurs", "statut": "paye", "etape": 7, "maj_le": "2026-12-16T10:00:00Z"}]}
         ctx, page = await ouvrir(nav, SITE, DEM, espace=deux, suite=f"?demande=payee&projet={A}")
