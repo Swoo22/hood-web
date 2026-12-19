@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voir mon futur site, HOOD</title><link rel="canonical" href="https://hood-web.com/maquette"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="HOOD"><meta property="og:title" content="Voir mon futur site, HOOD"><meta property="og:description" content="Répondez à quelques questions et voyez tout de suite le site de votre commerce. Gratuit et sans engagement."><meta property="og:url" content="https://hood-web.com/maquette"><meta property="og:image" content="https://hood-web.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Répondez à quelques questions et voyez tout de suite le site de votre commerce. Une seule offre : 290 €, premier mois compris, puis 10 € par mois.">
+<meta name="description" content="Répondez à quelques questions et voyez tout de suite le site de votre commerce. Une seule offre : 290 € pour votre site et son premier mois, puis 10 € par mois.">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2107,7 +2107,7 @@ a[data-hood-court],button[data-hood-court]{letter-spacing:.05em!important}}
   const incChecked=()=>[...form.querySelectorAll('#opts-inc input:checked')].map(i=>i.dataset.lab);
   function recap(kind){
     const m=metier(),k=tplKey(),L=[];
-    L.push(kind==="commande"?"Bonjour, ce site me plaît : je veux le finaliser avec vous. Offre L'Essentiel : 290 €, payés à la validation, premier mois compris, puis 10 € par mois.":kind==="rdv"?"Bonjour, j'aimerais en parler avec vous par téléphone ou en visio avant de commander.\nMes disponibilités : \nMon numéro : ":kind==="question"?"Bonjour, j'ai une question avant de commander : ":"Bonjour, voici ma maquette HOOD, avec ce que j'aimerais changer.");
+    L.push(kind==="commande"?"Bonjour, ce site me plaît : je veux le finaliser avec vous. Offre L'Essentiel : 290 €, payés à la validation, pour le site et son premier mois, puis 10 € par mois.":kind==="rdv"?"Bonjour, j'aimerais en parler avec vous par téléphone ou en visio avant de commander.\nMes disponibilités : \nMon numéro : ":kind==="question"?"Bonjour, j'ai une question avant de commander : ":"Bonjour, voici ma maquette HOOD, avec ce que j'aimerais changer.");
     L.push("");
     if(kind==="remarques"&&txt("remarques")){L.push("Ce que j'aimerais changer : "+txt("remarques"));L.push("")}
     L.push("Entreprise : "+txt("nom"));L.push("Métier : "+(m?m.lab:""));L.push("Ville : "+txt("ville"));
