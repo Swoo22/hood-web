@@ -119,7 +119,10 @@ ul.f li>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
   const C=window.HOOD_COMPTE,$=id=>document.getElementById(id);
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   const vue=id=>["chargement","connexion","espace","bientot","ouvrir"].forEach(v=>$(v).hidden=v!==id);
-  const euros=c=>(c/100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+  // HOO-254 : chaque facture dans sa monnaie (un client étranger peut payer dans la sienne).
+  // monnaie absente (serveur d'avant HOO-254) : euros, comme avant ; monnaie inconnue (null) ou illisible : pas de montant.
+  const montant=(c,m)=>{const cur=m===undefined?"EUR":(typeof m==="string"&&/^[a-z]{3}$/i.test(m)?m.toUpperCase():null);
+    if(!cur||typeof c!=="number")return "";try{return (c/100).toLocaleString("fr-FR",{style:"currency",currency:cur});}catch(e){return "";}};
   const jour=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 
   /* HOO-273 : une fois le site en ligne et l'outil ouvert, le bloc « Mon site » sert à le modifier. Sinon, rien ne change. */
@@ -166,7 +169,7 @@ ul.f li>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
       }
     }
     const f=d.factures||[];
-    $("factures").innerHTML=f.length?'<ul class="f">'+f.map(x=>`<li><span>${esc(x.libelle)}<br><span class="small">N° ${esc(x.numero)}, ${esc(jour(x.date))}</span></span><span><b>${esc(euros(x.montant_centimes))}</b> · <a href="${esc(x.lien)}" target="_blank" rel="noopener">Voir la facture</a></span></li>`).join("")+"</ul>"
+    $("factures").innerHTML=f.length?'<ul class="f">'+f.map(x=>`<li><span>${esc(x.libelle)}<br><span class="small">N° ${esc(x.numero)}, ${esc(jour(x.date))}</span></span><span>${(m=>m?`<b>${esc(m)}</b> · `:"")(montant(x.montant_centimes,x.monnaie))}<a href="${esc(x.lien)}" target="_blank" rel="noopener">Voir la facture</a></span></li>`).join("")+"</ul>"
       :'<p class="small">Aucune facture pour l\'instant. Elle apparaît ici quelques minutes après votre paiement ; le reçu Stripe arrive aussi par e-mail.</p>';
     vue("espace");
     if(liste.length>1&&voulu&&retour&&liste.some(x=>x.id===voulu))gerer(d,voulu);
