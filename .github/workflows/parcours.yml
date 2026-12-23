@@ -12,7 +12,7 @@ on:
 jobs:
   parcours:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,6 +42,8 @@ jobs:
           python tests/cloisonnement.py
           # HOO-170 (Steve, 16 déc. 2026) : le client choisit ses mentions, aucune imposée, aucune d'un autre métier
           python tests/mentions_au_choix.py
+          # HOO-291 (Steve, 17 déc. 2026) : une phrase qui engage le client n'est écrite que s'il a coché la case de son métier
+          python tests/vrai_chez_vous.py
           # HOO-164 : le contrôle « Avant la mise en ligne » refuse un site avec du contenu d'exemple
           python tests/controle_livraison.py
           # HOO-251 : la partie « Nous écrire » est un lien e-mail, jamais un faux formulaire « Envoyer »

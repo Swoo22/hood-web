@@ -26,6 +26,10 @@ MENTIONS = ("Site édité par FLEURS MARTIN, SARL au capital de 1 000 €, sièg
             "Hébergeur : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930.")
 ECHANTILLON = ["V01A-fleuriste.html", "B11-plombier-urgence.html", "D2-trattoria-photos.html", "C8-barbier.html", "V53A-osteopathe.html", "V56A-psychologue.html", "V60A-reflexologue.html", "vitrine", "mosaique"]
 
+# HOO-259, lot 2 : ces métiers doivent afficher leurs honoraires ; sans tarifs, le site est refusé (voulu). Les essais les donnent.
+HONORAIRES = {"kine", "infirmier", "sagefemme"}
+TARIF = {"o-tarifs": True, "af-prix-write": True, "af-pn-0": "Séance", "af-pp-0": "30"}
+
 
 def choisir():
     v = os.environ.get("HOOD_MODELES")
@@ -64,6 +68,8 @@ async def main():
                       "tel": "02 35 12 34 56", "s1": "Premier service", "s2": "Deuxième service", "s3": "Troisième service", "s4": "Quatrième service", "af-num-pro": "10001234567"}
             if metier == "autre":
                 champs["metierAutre"] = "Atelier de test"
+            if metier in HONORAIRES:
+                champs.update(TARIF)
             r = await demander(page, {"hood": "construire", "id": "s%d" % n, "champs": champs, "photos": [], "mentions": MENTIONS})
             if not r.get("ok"):
                 pb.append(f"[{modele}] refusé : " + "; ".join(r.get("problemes") or [])[:300])

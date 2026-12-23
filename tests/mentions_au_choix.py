@@ -2,7 +2,7 @@
 le client choisit les siennes pendant la composition du site.
 
 Vérifie, sur tous les modèles :
-1. la liste proposée à chaque métier est celle des étiquettes de ses seuls modèles ;
+1. la liste proposée à chaque métier est celle des étiquettes de ses seuls modèles, plus ses cases à lui (EN_PLUS, HOO-291) ;
 2. rien n'est coché d'avance ; cocher affiche, changer de métier retire ce qui ne le concerne pas ;
 3. rien de coché : aucune étiquette du modèle, aucun « gratuit » sur le site ;
 4. deux mentions cochées et une mention libre : elles y sont, et elles seules ;
@@ -21,7 +21,7 @@ sys.path.insert(0, ICI)
 src = open(os.path.join(ICI, "cloisonnement.py"), encoding="utf-8").read()
 exec(compile(src[:src.index("\nasync def main()")], "cloisonnement.py", "exec"))  # page_neuve, dossier, tout, demander, choisir
 
-SOIN = re.compile(r"à compléter|^(Ostéopathe|Psychologue|Sophrologue|Hypnothérapeute|Naturopathe|Réflexologue)\b")
+SOIN = re.compile(r"à compléter|^(Ostéopathe|Psychologue|Sophrologue|Hypnothérapeute|Naturopathe|Réflexologue|Masseur-kinésithérapeute|Infirmier|Infirmière|Sage-femme)\b")
 
 
 def etiquettes(modele):
@@ -40,6 +40,9 @@ def affichees(site):
 
 async def main():
     pb, faits = [], 0
+    with open(os.path.join(RACINE, "maquette.html"), encoding="utf-8") as x:
+        s = x.read()
+    EN_PLUS = json.JSONDecoder().raw_decode(s[s.index("const EN_PLUS=") + 14:])[0]  # HOO-291 : les cases ajoutées à un métier
     async with async_playwright() as p:
         options = {"args": ["--no-sandbox"]}
         if os.environ.get("CHROME"):
@@ -62,7 +65,7 @@ async def main():
                 continue
             for x in e["modeles"]:
                 metiers.setdefault(x, m)
-            attendu = {t for x in e["modeles"] for t in etiquettes(x)}
+            attendu = {t for x in e["modeles"] for t in etiquettes(x)} | set(EN_PLUS.get(m, []))
             if set(e["liste"]) != attendu:
                 pb.append(f"[{m}] liste proposée différente de ses modèles : en trop {sorted(set(e['liste']) - attendu)}, manque {sorted(attendu - set(e['liste']))}")
         # 2. À l'écran : cocher, puis changer de métier.

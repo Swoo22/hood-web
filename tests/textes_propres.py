@@ -51,6 +51,8 @@ async def main():
                 continue
             base = {"_metier": metier, "m-" + metier: True, "_modele": modele, "nom": "Fleurs Martin", "ville": "Rouen", "adresse": "12 rue Jeanne d'Arc",
                     "tel": "02 35 12 34 56", "s1": "Premier service", "s2": "Deuxième service", "s3": "Troisième service", "s4": "Quatrième service", "af-num-pro": "10001234567"}
+            if metier in ("kine", "infirmier", "sagefemme"):  # HOO-259 : honoraires obligatoires sur leur site, le client les donne
+                base.update({"o-tarifs": True, "af-prix-write": True, "af-prix-euro": True, "af-pn-0": "Séance", "af-pp-0": "30"})
             if metier == "autre":
                 base["metierAutre"] = "Atelier de test"
             for cas, choix in (("une ligne", ECRIT), ("deux lignes", DEUX), ("sans horaires", {})):
