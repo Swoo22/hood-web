@@ -664,15 +664,15 @@ input.bad,textarea.bad{border-color:var(--danger)}
   const viewS = () => Object.assign({}, S2, st.draft || {});
   function renderPreview(){ const p = $("preview"); if(p) p.innerHTML = siteHtml(viewS(), st.view==="edit"); }
 
-  const OFFER = btn => `<div class="offer"><div class="top"><span class="name">L'Essentiel</span><span class="price">290 € <small>HT, une fois</small></span></div>
-      <div class="then">Puis <b>10 € HT par mois</b>, à partir de la validation de votre site : hébergement, nom de domaine, sécurité. Sans engagement, résiliable chaque mois.</div>
+  const OFFER = btn => `<div class="offer"><div class="top"><span class="name">L'Essentiel</span><span class="price">290 € <small>une fois, premier mois compris</small></span></div>
+      <div class="then">Puis <b>10 € par mois</b>, à partir du 2e mois : hébergement, nom de domaine, sécurité. Sans engagement, résiliable chaque mois. TVA non applicable, article 293 B du CGI.</div>
       <ul><li>Ce site, finalisé avec vos photos et vos textes</li><li>Votre nom de domaine, à votre nom</li><li>5 changements offerts dans les 30 jours après la mise en ligne</li><li>Mise en ligne sous 72 heures après réception de vos dernières informations</li></ul>
       <button type="button" class="btn primary wide" id="pay">${btn}</button>
       ${st.pay ? `<div class="stripe"><b>Prototype.</b> Ici s'ouvre la page de paiement sécurisé. Aucun paiement n'est demandé sur cette page de démonstration.</div>` : ""}</div>`;
 
   function panelHtml(){
     if(st.view==="final") return `<div><h1>Voici <em>votre site</em>.</h1><p class="lead">Fait à partir de vos réponses. S'il vous plaît tel quel, vous pouvez le commander tout de suite.</p></div>
-      ${OFFER("Il me plaît, je commande · 290 € HT ↗")}
+      ${OFFER("Il me plaît, je commande · 290 € ↗")}
       <div class="retouch"><b>Envie de retoucher un détail ?</b><span class="hint">Vous touchez le site pour changer un titre, une photo, un prix ou vos horaires. Chaque endroit a ses règles, pour que le résultat reste beau.</span>
         <button type="button" class="btn line" id="go-edit">Retoucher mon site</button></div>
       <button type="button" class="alt" id="back-q">← Modifier mes réponses</button>`;
@@ -681,7 +681,7 @@ input.bad,textarea.bad{border-color:var(--danger)}
     return `<div><h1>Retouchez <em>votre site</em>.</h1><p class="lead">Touchez un élément marqué « Modifier » sur le site. Vous voyez le résultat tout de suite, et vous validez.</p></div>
       ${ks.length ? `<div class="t">Vos retouches (${ks.length})</div><ul class="rlist">${ks.map(k => `<li><span>${EDT[k].label}</span><button type="button" data-undo="${k}">Annuler</button></li>`).join("")}</ul>`
         : `<div class="empty">Aucune retouche pour l'instant.</div>`}
-      ${OFFER("J'ai fini, je commande · 290 € HT ↗")}
+      ${OFFER("J'ai fini, je commande · 290 € ↗")}
       <button type="button" class="alt" id="to-final">← Revenir à la présentation</button>`;
   }
 
